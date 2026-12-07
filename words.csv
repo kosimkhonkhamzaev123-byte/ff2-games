@@ -1,10 +1,2188 @@
-level,unit,english,uzbek
-Kids 1,1,pencil,qalam
-Kids 1,1,book,kitob
-Kids 1,1,bag,sumka
-Kids 1,2,cat,mushuk
-Kids 1,2,dog,it
-Kids 1,2,bird,qush
-A2,1,weekend,dam olish kunlari
-A2,1,usually,odatda
-A2,1,expensive,qimmat
+﻿level,unit,english,uzbek
+A1,1,address,manzil
+A1,1,alphabet,alifbo
+A1,1,am,(men) …man
+A1,1,and,va
+A1,1,are,(siz/biz/ular) …siz/…miz/…lar
+A1,1,be,boʻlmoq
+A1,1,business,ish (biznes)
+A1,1,city,shahar
+A1,1,country,"mamlakat, davlat"
+A1,1,day,kun
+A1,1,fine,yaxshi
+A1,1,first name,ism (shaxsiy ism)
+A1,1,from,…dan
+A1,1,good morning,xayrli tong
+A1,1,goodbye,xayr
+A1,1,great,ajoyib
+A1,1,hello,salom
+A1,1,here,bu yerda
+A1,1,hi,salom (norasmiy)
+A1,1,holiday,"taʼtil, dam olish"
+A1,1,hotel,mehmonxona
+A1,1,how,qanday
+A1,1,I,men
+A1,1,in,"ichida, …da"
+A1,1,introduce,tanishtirmoq
+A1,1,is,(u) …dir
+A1,1,last name,familiya
+A1,1,letter,harf
+A1,1,map,xarita
+A1,1,meeting,"uchrashuv, yigʻilish"
+A1,1,name,"ism, nom"
+A1,1,no,yoʻq
+A1,1,number,raqam
+A1,1,on,…da (dam olishda)
+A1,1,right,toʻgʻri
+A1,1,phone number,telefon raqami
+A1,1,spell,harflab aytmoq
+A1,1,study,oʻqimoq
+A1,1,thanks,rahmat
+A1,1,that,"u, oʻsha"
+A1,1,too,ham
+A1,1,what,nima
+A1,1,where,qayerda
+A1,1,yes,ha
+A1,1,you,"siz, sen"
+A1,1,your,sizning
+A1,1,one,bir
+A1,1,two,ikki
+A1,1,three,uch
+A1,1,four,toʻrt
+A1,1,five,besh
+A1,1,six,olti
+A1,1,seven,yetti
+A1,1,eight,sakkiz
+A1,1,nine,toʻqqiz
+A1,1,ten,oʻn
+A1,1,Australia,Avstraliya
+A1,1,Brazil,Braziliya
+A1,1,China,Xitoy
+A1,1,Indonesia,Indoneziya
+A1,1,Japan,Yaponiya
+A1,1,Russia,Rossiya
+A1,1,Spain,Ispaniya
+A1,1,Turkey,Turkiya
+A1,1,the UK,Buyuk Britaniya
+A1,1,the USA,AQSH
+A1,2,"a, an",bir (artikl)
+A1,2,about,haqida
+A1,2,airport,aeroport
+A1,2,apple,olma
+A1,2,Argentina,Argentina
+A1,2,bag,sumka
+A1,2,book,kitob
+A1,2,building,bino
+A1,2,bus,avtobus
+A1,2,chef,oshpaz
+A1,2,class,"sinf, guruh"
+A1,2,company,kompaniya
+A1,2,doctor,shifokor
+A1,2,email,elektron xat
+A1,2,engineer,muhandis
+A1,2,English,"inglizcha, ingliz"
+A1,2,friend,doʻst
+A1,2,garden,bogʻ
+A1,2,guy,yigit
+A1,2,hospital,kasalxona
+A1,2,Italian,"italyancha, italyan"
+A1,2,Italy,Italiya
+A1,2,job,ish
+A1,2,key,kalit
+A1,2,language school,til maktabi
+A1,2,laptop,noutbuk
+A1,2,letter,xat
+A1,2,Mexico,Meksika
+A1,2,museum,muzey
+A1,2,near,yaqinida
+A1,2,next to,yonida
+A1,2,nice,yoqimli
+A1,2,notepad,bloknot
+A1,2,nurse,hamshira
+A1,2,object,"buyum, narsa"
+A1,2,o'clock,soat (… da)
+A1,2,office,"ofis, idora"
+A1,2,pen,ruchka
+A1,2,phone,telefon
+A1,2,photo,surat
+A1,2,restaurant,restoran
+A1,2,river,daryo
+A1,2,road,yoʻl
+A1,2,Romania,Ruminiya
+A1,2,school,maktab
+A1,2,shop assistant,sotuvchi
+A1,2,sister,"opa, singil"
+A1,2,square,maydon
+A1,2,station,"bekat, vokzal"
+A1,2,street,koʻcha
+A1,2,student,"talaba, oʻquvchi"
+A1,2,tablet,planshet
+A1,2,taxi driver,taksi haydovchisi
+A1,2,teacher,oʻqituvchi
+A1,2,Thailand,Tailand
+A1,2,there,u yerda
+A1,2,these,bular
+A1,2,this,bu
+A1,2,those,"anavilar, ular"
+A1,2,time,vaqt
+A1,2,train,poyezd
+A1,2,umbrella,soyabon
+A1,2,university,universitet
+A1,2,waiter,ofitsiant
+A1,2,wallet,hamyon
+A1,2,week,hafta
+A1,2,who,kim
+A1,2,eleven,oʻn bir
+A1,2,twelve,oʻn ikki
+A1,2,thirteen,oʻn uch
+A1,2,fourteen,oʻn toʻrt
+A1,2,fifteen,oʻn besh
+A1,2,sixteen,oʻn olti
+A1,2,seventeen,oʻn yetti
+A1,2,eighteen,oʻn sakkiz
+A1,2,nineteen,oʻn toʻqqiz
+A1,2,twenty,yigirma
+A1,2,twenty-one,yigirma bir
+A1,2,twenty-two,yigirma ikki
+A1,2,thirty,oʻttiz
+A1,2,forty,qirq
+A1,2,fifty,ellik
+A1,2,sixty,oltmish
+A1,2,seventy,yetmish
+A1,2,eighty,sakson
+A1,2,ninety,toʻqson
+A1,2,a hundred,yuz
+A1,3,a.m.,tushdan oldin (ertalab)
+A1,3,artist,rassom
+A1,3,bad,"yomon, buzilgan"
+A1,3,bank account,bank hisobi
+A1,3,beautiful,chiroyli
+A1,3,bedroom,yotoqxona
+A1,3,best friend,eng yaqin doʻst
+A1,3,bicycle,velosiped
+A1,3,big,katta
+A1,3,boy,oʻgʻil bola
+A1,3,brother,"aka, uka"
+A1,3,but,lekin
+A1,3,called,… deb ataladigan
+A1,3,car,mashina
+A1,3,cat,mushuk
+A1,3,centre,markaz
+A1,3,cheap,arzon
+A1,3,child,"bola, farzand"
+A1,3,children,bolalar
+A1,3,clever,aqlli
+A1,3,coffee,qahva
+A1,3,cold,sovuq
+A1,3,conference,konferensiya
+A1,3,daughter,qiz (farzand)
+A1,3,dog,it
+A1,3,expensive,qimmat
+A1,3,family,oila
+A1,3,father,ota
+A1,3,film,film
+A1,3,flat,kvartira
+A1,3,for me,men uchun
+A1,3,friendly,"samimiy, doʻstona"
+A1,3,funny,kulgili
+A1,3,girl,qiz bola
+A1,3,good,yaxshi
+A1,3,grandfather,bobo
+A1,3,grandmother,buvi
+A1,3,grandparents,bobo va buvi
+A1,3,happy,"baxtli, xursand"
+A1,3,hard,qiyin
+A1,3,hot,issiq
+A1,3,house,uy
+A1,3,husband,er (turmush oʻrtogʻi)
+A1,3,interesting,qiziqarli
+A1,3,lovely,"yoqimli, ajoyib"
+A1,3,man,erkak
+A1,3,married,turmush qurgan
+A1,3,men,erkaklar
+A1,3,message,xabar yubormoq
+A1,3,mobile phone,mobil telefon
+A1,3,mother,ona
+A1,3,musician,musiqachi
+A1,3,neighbour,qoʻshni
+A1,3,new,yangi
+A1,3,New Zealand,Yangi Zelandiya
+A1,3,of course,albatta
+A1,3,old,eski
+A1,3,old (age),… yoshda
+A1,3,p.m.,tushdan keyin
+A1,3,painting,rasm (surat)
+A1,3,parents,ota-ona
+A1,3,people,odamlar
+A1,3,person,"odam, inson"
+A1,3,pet,uy hayvoni
+A1,3,place,joy
+A1,3,please,iltimos
+A1,3,poor,kambagʻal
+A1,3,possession,"mulk, buyum"
+A1,3,project,loyiha
+A1,3,rich,boy
+A1,3,room,xona
+A1,3,sad,"xafa, gʻamgin"
+A1,3,sea,dengiz
+A1,3,seat,oʻrindiq
+A1,3,shop,doʻkon
+A1,3,sister,"opa, singil"
+A1,3,small,kichik
+A1,3,son,oʻgʻil
+A1,3,song,qoʻshiq
+A1,3,sorry,kechirasiz
+A1,3,TV,televizor
+A1,3,toilet,hojatxona
+A1,3,village,qishloq
+A1,3,wife,"xotin, rafiqa"
+A1,3,woman,ayol
+A1,3,women,ayollar
+A1,3,world,dunyo
+A1,3,young,yosh
+A1,4,a lot,koʻp
+A1,4,actor,aktyor
+A1,4,art,sanʼat
+A1,4,at the weekend,dam olish kunlari
+A1,4,baseball,beysbol
+A1,4,basketball,basketbol
+A1,4,beach,plyaj
+A1,4,bookshop,kitob doʻkoni
+A1,4,bus,avtobus
+A1,4,call,qoʻngʻiroq qilmoq
+A1,4,card games,karta oʻyinlari
+A1,4,cent,sent
+A1,4,charity,xayriya tashkiloti
+A1,4,check emails,elektron pochtani tekshirmoq
+A1,4,comics,komikslar
+A1,4,customer,mijoz
+A1,4,cycle,velosipedda yurmoq
+A1,4,Denmark,Daniya
+A1,4,department store,univermag
+A1,4,different,"turli, boshqacha"
+A1,4,dollar,dollar
+A1,4,drive,mashina haydamoq
+A1,4,early,erta
+A1,4,electronics shop,elektronika doʻkoni
+A1,4,euro,yevro
+A1,4,factory,"zavod, fabrika"
+A1,4,favourite,sevimli
+A1,4,ferry,parom
+A1,4,finish work,ishni tugatmoq
+A1,4,get dressed,kiyinmoq
+A1,4,get home,uyga yetib kelmoq
+A1,4,get up,(uyqudan) turmoq
+A1,4,go,bormoq
+A1,4,go abroad,chet elga bormoq
+A1,4,go out,koʻchaga chiqmoq (sayr qilmoq)
+A1,4,go to bed,uxlashga yotmoq
+A1,4,go to work,ishga bormoq
+A1,4,guitar,gitara
+A1,4,have,"… bor boʻlmoq, ega boʻlmoq"
+A1,4,have a bath,vannada yuvinmoq
+A1,4,have a shower,dush qabul qilmoq
+A1,4,have breakfast,nonushta qilmoq
+A1,4,have dinner,kechki ovqatni yemoq
+A1,4,help,yordam bermoq
+A1,4,in my free time,boʻsh vaqtimda
+A1,4,journey,"yoʻl, safar"
+A1,4,Kenya,Keniya
+A1,4,like,yoqtirmoq
+A1,4,live,yashamoq
+A1,4,lives,hayotlar
+A1,4,motorbike,mototsikl
+A1,4,named,… ismli
+A1,4,need,kerak boʻlmoq
+A1,4,newspaper,gazeta
+A1,4,over there,ana u yerda
+A1,4,park,"bogʻ, park"
+A1,4,pence,pens
+A1,4,pharmacy,dorixona
+A1,4,play,oʻynamoq
+A1,4,pound,funt
+A1,4,public transport,jamoat transporti
+A1,4,read,"oʻqimoq (kitob, gazeta)"
+A1,4,same,bir xil
+A1,4,similar,oʻxshash
+A1,4,sometimes,baʼzan
+A1,4,South Africa,Janubiy Afrika
+A1,4,South Korea,Janubiy Koreya
+A1,4,start work,ishni boshlamoq
+A1,4,study,oʻqimoq (tahsil olmoq)
+A1,4,Switzerland,Shveysariya
+A1,4,teach,"dars bermoq, oʻrgatmoq"
+A1,4,tennis,tennis
+A1,4,text message,SMS xabar
+A1,4,ticket,chipta
+A1,4,together,birga
+A1,4,train,poyezd
+A1,4,Vietnam,Vyetnam
+A1,4,walk,piyoda yurmoq
+A1,4,watch,tomosha qilmoq
+A1,4,work,ishlamoq
+A1,4,writer,yozuvchi
+A1,4,Monday,dushanba
+A1,4,Tuesday,seshanba
+A1,4,Wednesday,chorshanba
+A1,4,Thursday,payshanba
+A1,4,Friday,juma
+A1,4,Saturday,shanba
+A1,4,Sunday,yakshanba
+A1,5,a piece of,bir boʻlak
+A1,5,adult,katta yoshli
+A1,5,always,doim
+A1,5,amazing,ajoyib
+A1,5,announcement,eʼlon
+A1,5,architecture,meʼmorchilik
+A1,5,arm,qoʻl
+A1,5,bank,bank
+A1,5,bare feet,yalangoyoq
+A1,5,basic,asosiy
+A1,5,because,chunki
+A1,5,black,qora
+A1,5,blue,koʻk
+A1,5,body,tana
+A1,5,Bolivia,Boliviya
+A1,5,bowler hat,kotelok shlyapa
+A1,5,brown,jigarrang
+A1,5,busy,band
+A1,5,buy,sotib olmoq
+A1,5,casual,oddiy (kundalik)
+A1,5,change,oʻzgarmoq
+A1,5,cinema,kinoteatr
+A1,5,close,yopilmoq
+A1,5,clothes,kiyim-kechak
+A1,5,colour,rang
+A1,5,colourful,rang-barang
+A1,5,comment,izoh
+A1,5,designer,dizayner
+A1,5,dress,koʻylak (ayollar)
+A1,5,eat,yemoq
+A1,5,Europe,Yevropa
+A1,5,every day,har kuni
+A1,5,example,misol
+A1,5,exciting,hayajonli
+A1,5,face,yuz
+A1,5,fake tan,qoraytiruvchi krem
+A1,5,famous,mashhur
+A1,5,fashion,moda
+A1,5,feature,xususiyat
+A1,5,first floor,ikkinchi qavat (Britaniyada)
+A1,5,floor,qavat
+A1,5,flower,gul
+A1,5,foot,oyoq (tovon va panja)
+A1,5,France,Fransiya
+A1,5,go shopping,xarid qilgani bormoq
+A1,5,good quality,sifatli
+A1,5,green,yashil
+A1,5,grey,kulrang
+A1,5,hair,soch
+A1,5,hand,qoʻl (kaft)
+A1,5,head,bosh
+A1,5,important,muhim
+A1,5,in the week,hafta ichida (ish kunlari)
+A1,5,Indian,hind
+A1,5,information,maʼlumot
+A1,5,interesting,qiziqarli
+A1,5,jacket,kurtka
+A1,5,jeans,jinsi shim
+A1,5,jumper,jemper
+A1,5,late,kech
+A1,5,leather,charm
+A1,5,leave,joʻnab ketmoq
+A1,5,leg,oyoq
+A1,5,location,joylashuv
+A1,5,long,uzun
+A1,5,lunch,tushlik
+A1,5,magazine,jurnal
+A1,5,make arrangements,kelishib olmoq
+A1,5,midday,tush payti
+A1,5,modern,zamonaviy
+A1,5,music,musiqa
+A1,5,never,hech qachon
+A1,5,next,keyingi
+A1,5,night,tun
+A1,5,often,tez-tez
+A1,5,open,ochilmoq
+A1,5,opening times,ish vaqti
+A1,5,orange,toʻq sariq
+A1,5,outside,tashqarida
+A1,5,popular,"ommabop, mashhur"
+A1,5,public,hamma (jamoatchilik)
+A1,5,really,"juda, haqiqatan"
+A1,5,reason,sabab
+A1,5,red,qizil
+A1,5,shawl,roʻmol
+A1,5,shirt,koʻylak (erkaklar)
+A1,5,shoes,poyabzal
+A1,5,skin,teri
+A1,5,skirt,yubka
+A1,5,smart,chiroyli (rasmiy)
+A1,5,speak,gapirmoq
+A1,5,sports,sport
+A1,5,stadium,stadion
+A1,5,strange,gʻalati
+A1,5,strong,kuchli
+A1,5,style,uslub
+A1,5,sun,quyosh
+A1,5,swimming pool,suzish havzasi
+A1,5,team,jamoa
+A1,5,think,oʻylamoq
+A1,5,top,kofta (ustki kiyim)
+A1,5,town,shaharcha
+A1,5,traditional,anʼanaviy
+A1,5,trainers,krossovka
+A1,5,travel,sayohat qilmoq
+A1,5,trousers,shim
+A1,5,T-shirt,futbolka
+A1,5,type,tur
+A1,5,unusual,gʻayrioddiy
+A1,5,useful,foydali
+A1,5,usually,odatda
+A1,5,wear,kiymoq
+A1,5,white,oq
+A1,5,why,nega
+A1,5,wind,shamol
+A1,5,wood,yogʻoch
+A1,5,yellow,sariq
+A1,6,access,kirish imkoniyati
+A1,6,air conditioning,konditsioner
+A1,6,all,hamma
+A1,6,another,boshqa
+A1,6,area,"hudud, joy"
+A1,6,arrive,yetib kelmoq
+A1,6,bakery,novvoyxona
+A1,6,balcony,balkon
+A1,6,bath,vanna
+A1,6,bathroom,vannaxona
+A1,6,bed,karavot
+A1,6,bedroom,yotoqxona
+A1,6,book,band qilmoq
+A1,6,broken,buzilgan
+A1,6,café,kafe
+A1,6,car park,avtoturargoh
+A1,6,chair,stul
+A1,6,check-in,roʻyxatdan oʻtish
+A1,6,checkout,mehmonxonadan chiqish
+A1,6,clean,toza
+A1,6,code,kod
+A1,6,cupboard,shkaf
+A1,6,dining room,ovqatlanish xonasi
+A1,6,dirty,iflos
+A1,6,drink,ichimlik
+A1,6,each,har bir
+A1,6,facilities,qulayliklar
+A1,6,festival,festival
+A1,6,fishing,baliq ovi
+A1,6,for hours,soatlab
+A1,6,forest,oʻrmon
+A1,6,free parking,bepul avtoturargoh
+A1,6,fridge,muzlatgich
+A1,6,give,bermoq
+A1,6,golf course,golf maydoni
+A1,6,guest,mehmon
+A1,6,gym,sport zali
+A1,6,have a reservation,oldindan band qilgan boʻlmoq
+A1,6,heater,isitgich
+A1,6,instructions,koʻrsatmalar
+A1,6,internet,internet
+A1,6,iron,dazmol
+A1,6,ironing board,dazmol taxtasi
+A1,6,kitchen,oshxona
+A1,6,lift,lift
+A1,6,like me,men kabi
+A1,6,link,havola
+A1,6,living room,mehmonxona (yashash xonasi)
+A1,6,local,mahalliy
+A1,6,love,"sevmoq, juda yoqtirmoq"
+A1,6,lucky,omadli
+A1,6,microwave,mikrotoʻlqinli pech
+A1,6,mini-bar,mini-bar
+A1,6,minute,daqiqa
+A1,6,mountain,togʻ
+A1,6,noisy,shovqinli
+A1,6,password,parol
+A1,6,pizza,pitsa
+A1,6,problem,muammo
+A1,6,quiet,"tinch, sokin"
+A1,6,reception,qabulxona
+A1,6,receptionist,qabulxona xodimi
+A1,6,refreshments,yengil taom va ichimliklar
+A1,6,safe,seyf
+A1,6,send,yubormoq
+A1,6,shower,dush
+A1,6,sofa,divan
+A1,6,staff,xodimlar
+A1,6,supermarket,supermarket
+A1,6,switch,oʻchirgich (tugma)
+A1,6,table,stol
+A1,6,tea,choy
+A1,6,theatre,teatr
+A1,6,theme,mavzu
+A1,6,toilet,hojatxona
+A1,6,towels,sochiqlar
+A1,6,tree house,daraxt ustidagi uy
+A1,6,try,urinib koʻrmoq
+A1,6,TV,televizor
+A1,6,visitor,tashrif buyuruvchi
+A1,6,water,suv
+A1,6,website,veb-sayt
+A1,6,Wi-fi,Wi-Fi
+A1,7,a bottle of,bir shisha
+A1,7,ability,qobiliyat
+A1,7,advert,"eʼlon, reklama"
+A1,7,Algeria,Jazoir
+A1,7,animal,hayvon
+A1,7,badly,yomon
+A1,7,behaviour,xulq-atvor
+A1,7,bird,qush
+A1,7,bored,zerikkan
+A1,7,boring,zerikarli
+A1,7,box,quti
+A1,7,computer skills,kompyuter koʻnikmalari
+A1,7,contact,bogʻlanmoq
+A1,7,cook,ovqat pishirmoq
+A1,7,cost,narxi … boʻlmoq
+A1,7,dance,raqs tushmoq
+A1,7,dolphin,delfin
+A1,7,each other,bir-biri
+A1,7,electric piano,elektr pianino
+A1,7,enthusiastic,gʻayratli
+A1,7,fast,tez
+A1,7,fly,uchmoq
+A1,7,foreign language,chet tili
+A1,7,go on Facebook / Twitter,Facebook / Twitterga kirmoq
+A1,7,go out with friends,doʻstlar bilan sayrga chiqmoq
+A1,7,go to the cinema,kinoga bormoq
+A1,7,go to the theatre,teatrga bormoq
+A1,7,goldfish,oltin baliq
+A1,7,gorilla,gorilla
+A1,7,guide,gid
+A1,7,hate,yomon koʻrmoq
+A1,7,hobby,"xobbi, qiziqish"
+A1,7,interest,qiziqish
+A1,7,interested in,… ga qiziqadigan
+A1,7,know,bilmoq
+A1,7,Lebanon,Livan
+A1,7,listen to music,musiqa tinglamoq
+A1,7,lost,adashgan
+A1,7,make things,narsalar yasamoq
+A1,7,nobody,hech kim
+A1,7,paintbrush,moʻyqalam
+A1,7,parrot,toʻtiqush
+A1,7,picture,rasm
+A1,7,play sport,sport bilan shugʻullanmoq
+A1,7,play video games,video oʻyin oʻynamoq
+A1,7,post,post (ijtimoiy tarmoqda)
+A1,7,record,yozib olmoq
+A1,7,remember,eslab qolmoq
+A1,7,research,tadqiqot
+A1,7,ride,minmoq (haydamoq)
+A1,7,run,yugurmoq
+A1,7,seat,oʻrindiq
+A1,7,shop online,onlayn xarid qilmoq
+A1,7,sign,"ishora, belgi"
+A1,7,sing,qoʻshiq aytmoq
+A1,7,skill,koʻnikma
+A1,7,slowly,sekin
+A1,7,social media,ijtimoiy tarmoqlar
+A1,7,Spanish,"ispancha, ispan tili"
+A1,7,swim,suzmoq
+A1,7,swimmer,suzuvchi
+A1,7,take photos,suratga olmoq
+A1,7,thirsty,chanqagan
+A1,7,tourist,sayyoh
+A1,7,translator,tarjimon
+A1,7,type,klaviaturada yozmoq
+A1,7,typist,matn teruvchi
+A1,7,Uruguay,Urugvay
+A1,7,video,video
+A1,7,volunteer,koʻngilli
+A1,7,watch sport,sport tomosha qilmoq
+A1,7,well,yaxshi
+A1,7,work in the garden,bogʻda ishlamoq
+A1,7,write,yozmoq
+A1,8,accident,baxtsiz hodisa
+A1,8,actress,aktrisa
+A1,8,adventure,sarguzasht
+A1,8,article,maqola
+A1,8,astronaut,kosmonavt
+A1,8,birthday,tugʻilgan kun
+A1,8,boss,boshliq
+A1,8,carpenter,duradgor
+A1,8,century,asr
+A1,8,characters,qahramonlar
+A1,8,collect,yigʻmoq
+A1,8,die,"vafot etmoq, oʻlmoq"
+A1,8,document,hujjat
+A1,8,dream,orzu
+A1,8,foundation,jamgʻarma
+A1,8,glider,planer
+A1,8,grow up,ulgʻaymoq
+A1,8,horse,ot
+A1,8,last (year),oʻtgan (yil)
+A1,8,leader,"rahbar, yetakchi"
+A1,8,party,"ziyofat, bayram"
+A1,8,real,haqiqiy
+A1,8,return,qaytmoq
+A1,8,scientist,olim
+A1,8,storyteller,"hikoyanavis, ertakchi"
+A1,8,tale,ertak
+A1,8,yesterday,kecha
+A1,8,first,birinchi
+A1,8,second,ikkinchi
+A1,8,third,uchinchi
+A1,8,fourth,toʻrtinchi
+A1,8,fifth,beshinchi
+A1,8,sixth,oltinchi
+A1,8,seventh,yettinchi
+A1,8,eighth,sakkizinchi
+A1,8,ninth,toʻqqizinchi
+A1,8,tenth,oʻninchi
+A1,8,eleventh,oʻn birinchi
+A1,8,twelfth,oʻn ikkinchi
+A1,8,twentieth,yigirmanchi
+A1,8,twenty-first,yigirma birinchi
+A1,8,twenty-third,yigirma uchinchi
+A1,8,thirtieth,oʻttizinchi
+A1,8,thirty-first,oʻttiz birinchi
+A1,8,January,yanvar
+A1,8,February,fevral
+A1,8,March,mart
+A1,8,April,aprel
+A1,8,May,may
+A1,8,June,iyun
+A1,8,July,iyul
+A1,8,August,avgust
+A1,8,September,sentabr
+A1,8,October,oktabr
+A1,8,November,noyabr
+A1,8,December,dekabr
+A1,9,a day off,dam olish kuni
+A1,9,ago,oldin
+A1,9,atmosphere,muhit
+A1,9,autumn,kuz
+A1,9,bill,hisob (chek)
+A1,9,cloudy,bulutli
+A1,9,cold,sovuq
+A1,9,come,kelmoq
+A1,9,comedian,hajvchi (komik)
+A1,9,cost,narx
+A1,9,difficult,qiyin
+A1,9,ending,"yakun, oxiri"
+A1,9,event,"voqea, tadbir"
+A1,9,excuse,bahona
+A1,9,fall,"yiqilmoq, tushmoq"
+A1,9,fall in love,sevib qolmoq
+A1,9,forget,unutmoq
+A1,9,get,(transportga) chiqmoq
+A1,9,get ill,kasal boʻlib qolmoq
+A1,9,happen,sodir boʻlmoq
+A1,9,have a good time,yaxshi vaqt oʻtkazmoq
+A1,9,headache,bosh ogʻrigʻi
+A1,9,horror film,qoʻrqinchli film
+A1,9,hot,issiq
+A1,9,huge,ulkan
+A1,9,illness,kasallik
+A1,9,in fact,aslida
+A1,9,keep (warm),(issiq) saqlamoq
+A1,9,knife,pichoq
+A1,9,lose,yoʻqotmoq
+A1,9,meat,goʻsht
+A1,9,meet,"uchrashmoq, tanishmoq"
+A1,9,memory,xotira
+A1,9,millionaire,millioner
+A1,9,miss (the train),(poyezddan) qolib ketmoq
+A1,9,mistake,xato
+A1,9,rainy,yomgʻirli
+A1,9,realize,"anglamoq, tushunib yetmoq"
+A1,9,receipt,chek (kvitansiya)
+A1,9,retirement,nafaqa
+A1,9,see,koʻrmoq
+A1,9,sell,sotmoq
+A1,9,service,xizmat
+A1,9,sleep,uxlamoq
+A1,9,snowy,qorli
+A1,9,spring,bahor
+A1,9,stormy,boʻronli
+A1,9,story,hikoya
+A1,9,subtropical,subtropik
+A1,9,summer,yoz
+A1,9,sunny,quyoshli
+A1,9,temperature,harorat
+A1,9,terrible,dahshatli
+A1,9,throw away,tashlab yubormoq
+A1,9,tip,choychaqa
+A1,9,waitress,ofitsiant (ayol)
+A1,9,warm,iliq
+A1,9,weather,ob-havo
+A1,9,winter,qish
+A1,10,a cup of,bir piyola
+A1,10,a kind of,… ning bir turi
+A1,10,apple juice,olma sharbati
+A1,10,biscuit,pechenye
+A1,10,burger,burger
+A1,10,buy a house,uy sotib olmoq
+A1,10,cake,tort
+A1,10,chance,imkoniyat
+A1,10,change jobs,ish joyini almashtirmoq
+A1,10,chips,kartoshka fri
+A1,10,coffee,qahva
+A1,10,croissant,kruassan
+A1,10,cupcake,keks
+A1,10,dessert,shirinlik (desert)
+A1,10,doughnut,ponchik
+A1,10,drink,ichimlik
+A1,10,during,davomida
+A1,10,environment,atrof-muhit
+A1,10,filling,ichi (toʻldirma)
+A1,10,finish school,maktabni tugatmoq
+A1,10,flight,"reys, parvoz"
+A1,10,food,ovqat
+A1,10,have a baby,farzand koʻrmoq
+A1,10,hot dog,hot-dog
+A1,10,in three days,uch kundan keyin
+A1,10,international,xalqaro
+A1,10,invitation,taklif
+A1,10,island,orol
+A1,10,join,qoʻshilmoq
+A1,10,learn a new language,yangi til oʻrganmoq
+A1,10,menu,menyu
+A1,10,milk,sut
+A1,10,move abroad,chet elga koʻchib ketmoq
+A1,10,next (month),kelasi (oy)
+A1,10,orange juice,apelsin sharbati
+A1,10,order (n),buyurtma
+A1,10,order (v),buyurtma bermoq
+A1,10,organization,tashkilot
+A1,10,probably,ehtimol
+A1,10,rice,guruch
+A1,10,salad,salat
+A1,10,sandwich,sendvich
+A1,10,sing,qoʻshiq aytmoq
+A1,10,snack,yengil tamaddi
+A1,10,special,maxsus
+A1,10,sweet,shirin
+A1,10,tea,choy
+A1,10,the day after tomorrow,indinga
+A1,10,this evening,bugun kechqurun
+A1,10,today,bugun
+A1,10,tomorrow,ertaga
+A1,10,tour,"sayohat, ekskursiya"
+A1,10,water,suv
+A1,10,would like,… istardim
+A2,1,American,amerikalik
+A2,1,Arabic,arab
+A2,1,artist,rassom
+A2,1,aunt,"xola, amma"
+A2,1,boss,boshliq
+A2,1,British,britaniyalik
+A2,1,brother,"aka, uka"
+A2,1,brother-in-law,"qaynaga, pochcha, kuyov (aka-uka)"
+A2,1,business management,biznesni boshqarish
+A2,1,car mechanic,avtomexanik
+A2,1,child,"bola, farzand"
+A2,1,children,bolalar
+A2,1,Chinese,xitoylik
+A2,1,communicate,muloqot qilmoq
+A2,1,country,mamlakat
+A2,1,cousin,"amakivachcha, xolavachcha"
+A2,1,daughter,qiz (farzand)
+A2,1,designer,dizayner
+A2,1,Emirati,amirlik (BAA fuqarosi)
+A2,1,family name,familiya (oila nomi)
+A2,1,father,ota
+A2,1,fluent,ravon (gapiradigan)
+A2,1,French,fransuz
+A2,1,genetic,genetik
+A2,1,granddaughter,nevara (qiz)
+A2,1,grandfather,bobo
+A2,1,grandmother,buvi
+A2,1,grandson,nevara (oʻgʻil)
+A2,1,Greek,grek
+A2,1,Hungarian,venger
+A2,1,husband,er (turmush oʻrtogʻi)
+A2,1,introduce,tanishtirmoq
+A2,1,Italian,italyan
+A2,1,Japanese,yapon
+A2,1,last name,familiya
+A2,1,Lebanese,livanlik
+A2,1,married,"uylangan, turmush qurgan"
+A2,1,Mexican,meksikalik
+A2,1,mother,ona
+A2,1,nationality,"millat, fuqarolik"
+A2,1,neighbour,qoʻshni
+A2,1,nephew,jiyan (oʻgʻil)
+A2,1,niece,jiyan (qiz)
+A2,1,Nigerian,nigeriyalik
+A2,1,Pakistani,pokistonlik
+A2,1,Polish,polyak
+A2,1,Portuguese,portugal
+A2,1,restaurant,restoran
+A2,1,Russian,rus
+A2,1,saxophone,saksofon
+A2,1,single,turmush qurmagan
+A2,1,sister,"opa, singil"
+A2,1,son,oʻgʻil
+A2,1,Spanish,ispan
+A2,1,stepfather,oʻgay ota
+A2,1,supermarket,supermarket
+A2,1,Turkish,turk
+A2,1,twin,egizak
+A2,1,typical,odatiy
+A2,1,uncle,"amaki, togʻa"
+A2,1,unemployed,ishsiz
+A2,1,Urdu,urdu tili
+A2,1,Vietnamese,vyetnamlik
+A2,1,wife,"xotin, rafiqa"
+A2,2,agree (with),(… bilan) rozi boʻlmoq
+A2,2,alone,yolgʻiz
+A2,2,ask (for),(… ni) soʻramoq
+A2,2,astronaut,kosmonavt
+A2,2,beach,plyaj
+A2,2,body clock,biologik soat
+A2,2,break,tanaffus
+A2,2,breakfast,nonushta
+A2,2,canteen,oshxona (yemakxona)
+A2,2,cereal,yorma (donli nonushta)
+A2,2,class,dars
+A2,2,dangerous,xavfli
+A2,2,dirty,iflos
+A2,2,discount,chegirma
+A2,2,expert,mutaxassis
+A2,2,eyesight,koʻrish qobiliyati
+A2,2,feel well,oʻzini yaxshi his qilmoq
+A2,2,free,bepul
+A2,2,free time,boʻsh vaqt
+A2,2,fresh air,toza havo
+A2,2,get up,(uyqudan) turmoq
+A2,2,go,bormoq
+A2,2,go clubbing,klubga bormoq
+A2,2,half past,… yarim (soat)
+A2,2,have dinner,kechki ovqat qilmoq
+A2,2,have lunch,tushlik qilmoq
+A2,2,hungry,och (qorni och)
+A2,2,idea,"fikr, gʻoya"
+A2,2,journey,"yoʻl, safar"
+A2,2,lab,laboratoriya
+A2,2,late,kech qolgan
+A2,2,listen,tinglamoq
+A2,2,meeting,"uchrashuv, yigʻilish"
+A2,2,noisy,shovqinli
+A2,2,outside,tashqarisida
+A2,2,pay,toʻlamoq
+A2,2,penguin,pingvin
+A2,2,perfect,mukammal
+A2,2,physics,fizika
+A2,2,plan,reja
+A2,2,professor,professor
+A2,2,public transport,jamoat transporti
+A2,2,quarter past,… dan chorak oʻtdi
+A2,2,quarter to,… ga chorak bor
+A2,2,read,oʻqimoq
+A2,2,reply,javob
+A2,2,rise,chiqmoq (quyosh)
+A2,2,sandwich,sendvich
+A2,2,scientific,ilmiy
+A2,2,scientist,olim
+A2,2,seal,tyulen
+A2,2,shop,doʻkon
+A2,2,shower,dush
+A2,2,sickness,"kasallik, koʻngil aynishi"
+A2,2,sleeping bag,uxlash xaltasi
+A2,2,soup,shoʻrva
+A2,2,space,koinot
+A2,2,spacesuit,skafandr
+A2,2,start,boshlanmoq
+A2,2,stop,toʻxtamoq
+A2,2,student card,talabalik guvohnomasi
+A2,2,think (about),(… haqida) oʻylamoq
+A2,2,tired,charchagan
+A2,2,title,unvon
+A2,2,toast,qovurilgan non (tost)
+A2,2,trainee,stajyor
+A2,2,volcano,vulqon
+A2,2,wait,kutmoq
+A2,2,wake up,uygʻonmoq
+A2,2,wall,devor
+A2,2,watch a film,film koʻrmoq
+A2,2,watch TV,televizor koʻrmoq
+A2,2,work,ishlamoq
+A2,2,zoology,zoologiya
+A2,3,address,manzil
+A2,3,administrator,maʼmur (administrator)
+A2,3,again,"yana, qayta"
+A2,3,airline,aviakompaniya
+A2,3,answer,javob
+A2,3,author,muallif
+A2,3,baker,novvoy
+A2,3,beginner,boshlovchi (yangi oʻrganuvchi)
+A2,3,builder,quruvchi
+A2,3,bus driver,avtobus haydovchisi
+A2,3,businessman,ishbilarmon (erkak)
+A2,3,businesswoman,ishbilarmon (ayol)
+A2,3,calm,xotirjam
+A2,3,chef,oshpaz
+A2,3,cleaner,farrosh
+A2,3,clever,aqlli
+A2,3,colleague,hamkasb
+A2,3,company,kompaniya
+A2,3,dancer,"raqqosa, raqqos"
+A2,3,dentist,tish shifokori
+A2,3,driver,haydovchi
+A2,3,earn,pul topmoq
+A2,3,factory,zavod
+A2,3,farmer,fermer
+A2,3,fix,tuzatmoq
+A2,3,forest,oʻrmon
+A2,3,forget,unutmoq
+A2,3,hairdresser,sartarosh
+A2,3,important,muhim
+A2,3,inside,ichkarida
+A2,3,internet,internet
+A2,3,journalist,jurnalist
+A2,3,later,keyinroq
+A2,3,lonely,yolgʻiz (tanho)
+A2,3,lookout,kuzatuvchi (qoʻriqchi)
+A2,3,lucky,omadli
+A2,3,magazine,jurnal
+A2,3,manager,menejer
+A2,3,money,pul
+A2,3,MP3 player,MP3 pleyer
+A2,3,musician,musiqachi
+A2,3,nurse,hamshira
+A2,3,office worker,ofis xodimi
+A2,3,painter,"rassom, boʻyoqchi"
+A2,3,part-time,yarim stavkada
+A2,3,photographer,fotograf
+A2,3,piano,pianino
+A2,3,pilot,uchuvchi
+A2,3,place of work,ish joyi
+A2,3,police officer,politsiyachi
+A2,3,retired,nafaqadagi
+A2,3,salary,maosh
+A2,3,silent,ovozsiz (jim)
+A2,3,singer,qoʻshiqchi
+A2,3,student,talaba
+A2,3,teacher,oʻqituvchi
+A2,3,ticket,chipta
+A2,3,tower,minora
+A2,3,uniform,forma
+A2,3,unusual,gʻayrioddiy
+A2,3,well-paid,yaxshi maoshli
+A2,3,winner,gʻolib
+A2,3,work freelance,mustaqil ishlamoq (frilans)
+A2,3,work long hours,uzoq soat ishlamoq
+A2,3,writer,yozuvchi
+A2,4,above,ustida (tepasida)
+A2,4,airport,aeroport
+A2,4,armchair,kreslo
+A2,4,bank,bank
+A2,4,bathroom,vannaxona
+A2,4,bed,karavot
+A2,4,bedroom,yotoqxona
+A2,4,behind,orqasida
+A2,4,between,oʻrtasida
+A2,4,big,katta
+A2,4,booking form,band qilish shakli
+A2,4,bookshop,kitob doʻkoni
+A2,4,building,bino
+A2,4,campsite,lager joyi (kemping)
+A2,4,capital,"poytaxt, markaz"
+A2,4,carpet,gilam
+A2,4,cheap,arzon
+A2,4,chemist,dorixona
+A2,4,cinema,kinoteatr
+A2,4,clean,toza
+A2,4,cooker,plita
+A2,4,dining room,ovqatlanish xonasi
+A2,4,dishwasher,idish yuvish mashinasi
+A2,4,easy,oson
+A2,4,expensive,qimmat
+A2,4,fantastic,ajoyib
+A2,4,flat,kvartira
+A2,4,fridge,muzlatgich
+A2,4,furniture,mebel
+A2,4,garage,garaj
+A2,4,hairdresser’s,sartaroshxona
+A2,4,hospital,kasalxona
+A2,4,housemate,uydosh
+A2,4,in front of,oldida
+A2,4,instructions,koʻrsatmalar
+A2,4,kitchen,oshxona
+A2,4,launderette,kir yuvish shoxobchasi
+A2,4,lazy,dangasa
+A2,4,library,kutubxona
+A2,4,light,yorugʻ
+A2,4,living room,yashash xonasi
+A2,4,market,bozor
+A2,4,messy,tartibsiz
+A2,4,mine,kon (shaxta)
+A2,4,museum,muzey
+A2,4,next to,yonida
+A2,4,old,"eski, qadimiy"
+A2,4,old-fashioned,eskicha
+A2,4,on,ustida
+A2,4,opal,opal (qimmatbaho tosh)
+A2,4,opposite,roʻparasida
+A2,4,organized,tartibli
+A2,4,palace,saroy
+A2,4,passport,pasport
+A2,4,post office,pochta
+A2,4,railway station,temir yoʻl vokzali
+A2,4,scarf,"sharf, roʻmol"
+A2,4,shelf,tokcha (javon)
+A2,4,sink,chanoq (rakovina)
+A2,4,studio flat,bir xonali kvartira (studiya)
+A2,4,swimming pool,suzish havzasi
+A2,4,table,stol
+A2,4,temple,ibodatxona
+A2,4,terrible,dahshatli
+A2,4,theatre,teatr
+A2,4,tidy,"ozoda, tartibli"
+A2,4,toilet,hojatxona
+A2,4,tour,"sayohat, ekskursiya"
+A2,4,tourist,sayyoh
+A2,4,tourist information centre,sayyohlar axborot markazi
+A2,4,town,shahar(cha)
+A2,4,travel,sayohat qilmoq
+A2,4,ugly,xunuk
+A2,4,under,ostida
+A2,4,underground,yer osti
+A2,4,visit,tashrif buyurmoq
+A2,4,washing machine,kir yuvish mashinasi
+A2,4,window,deraza
+A2,5,baker's,novvoyxona
+A2,5,boring,zerikarli
+A2,5,butcher's,qassobxona
+A2,5,button,tugma
+A2,5,careful,ehtiyotkor
+A2,5,carefully,ehtiyotkorlik bilan
+A2,5,cash,naqd pul
+A2,5,changing room,kiyim almashtirish xonasi
+A2,5,clear,tiniq
+A2,5,clearly,aniq
+A2,5,coat,palto
+A2,5,correct,toʻgʻri
+A2,5,correctly,toʻgʻri (xatosiz)
+A2,5,dangerously,xavfli tarzda
+A2,5,designer shoes,brend poyabzal
+A2,5,disappointed,hafsalasi pir boʻlgan
+A2,5,dress,koʻylak (ayollar)
+A2,5,gloves,qoʻlqop
+A2,5,good,yaxshi (… ga usta)
+A2,5,great,ajoyib
+A2,5,hat,shlyapa
+A2,5,heavy,ogʻir
+A2,5,hoodie,xudi (kapyushonli kofta)
+A2,5,information,maʼlumot
+A2,5,jacket,kurtka
+A2,5,jeans,jinsi shim
+A2,5,jewellery,zargarlik buyumlari
+A2,5,meat,goʻsht
+A2,5,newsagent’s,gazeta-jurnal doʻkoni
+A2,5,online,onlayn
+A2,5,poor,yomon (sifatsiz)
+A2,5,postcard,otkritka
+A2,5,quiet,"jim, kamgap"
+A2,5,quietly,"sekin, past ovozda"
+A2,5,rainwater,yomgʻir suvi
+A2,5,reading glasses,oʻqish koʻzoynagi
+A2,5,receipt,chek
+A2,5,recommend,tavsiya qilmoq
+A2,5,relax,dam olmoq
+A2,5,return,qaytarmoq
+A2,5,sales,chegirmalar mavsumi
+A2,5,serious,jiddiy
+A2,5,shopping centre,savdo markazi
+A2,5,shorts,shorti
+A2,5,simple,oddiy
+A2,5,skirt,yubka
+A2,5,slow,"sekin, sust"
+A2,5,slowly,asta-sekin
+A2,5,socks,paypoq
+A2,5,spend,sarflamoq
+A2,5,strong,kuchli
+A2,5,suit,kostyum
+A2,5,tie,galstuk
+A2,5,trainers,krossovka
+A2,5,trousers,shim
+A2,5,T-shirt,futbolka
+A2,5,umbrella,soyabon
+A2,5,value,qiymat (narx-sifat)
+A2,5,vending machine,savdo avtomati
+A2,5,virtual,virtual
+A2,5,wedding,toʻy
+A2,5,well,yaxshi
+A2,5,worth,arziydigan
+A2,6,a bit,biroz
+A2,6,believe,ishonmoq
+A2,6,bobsleigh,bobsley
+A2,6,call,qoʻngʻiroq qilmoq
+A2,6,change,oʻzgarmoq
+A2,6,classroom,sinfxona
+A2,6,collect,olib ketmoq
+A2,6,copy,nusxa koʻchirmoq (taqlid qilmoq)
+A2,6,decide,qaror qilmoq
+A2,6,fashion designer,moda dizayneri
+A2,6,finish,tugatmoq
+A2,6,founder,asoschi
+A2,6,ice skater,konkichi
+A2,6,interesting,qiziqarli
+A2,6,label,brend (tamgʻa)
+A2,6,like,yoqtirmoq
+A2,6,live,yashamoq
+A2,6,look,qaramoq
+A2,6,love,sevmoq
+A2,6,modern art,zamonaviy sanʼat
+A2,6,move,koʻchmoq
+A2,6,naughty,"shoʻx, tentak"
+A2,6,notice,payqamoq
+A2,6,open,ochmoq
+A2,6,play,oʻynamoq
+A2,6,popular,mashhur
+A2,6,post,joʻnatmoq (pochta orqali)
+A2,6,prepare,tayyorlamoq
+A2,6,product,mahsulot
+A2,6,quite,ancha
+A2,6,really,"haqiqatan, juda"
+A2,6,receive,olmoq (qabul qilmoq)
+A2,6,return,qaytarmoq
+A2,6,sculpture,haykal
+A2,6,shout,baqirmoq
+A2,6,start,boshlamoq
+A2,6,study,oʻqimoq
+A2,6,successful,muvaffaqiyatli
+A2,6,talk,gaplashmoq
+A2,6,thank,minnatdorchilik bildirmoq
+A2,6,use,foydalanmoq
+A2,6,very,juda
+A2,6,want,xohlamoq
+A2,6,watch,tomosha qilmoq
+A2,7,app,ilova
+A2,7,athletics,yengil atletika
+A2,7,ban,taqiqlamoq
+A2,7,basketball,basketbol
+A2,7,borrow,qarzga olmoq
+A2,7,bring,olib kelmoq
+A2,7,bucket,chelak
+A2,7,come,kelmoq
+A2,7,cycle,velosipedda yurmoq
+A2,7,do,qilmoq
+A2,7,drink,ichmoq
+A2,7,eat,yemoq
+A2,7,fit,sogʻlom (baquvvat)
+A2,7,football,futbol
+A2,7,gadget,gadjet (moslama)
+A2,7,go fishing,baliq oviga bormoq
+A2,7,gym,sport zali
+A2,7,habit,odat
+A2,7,healthy,sogʻlom
+A2,7,hero,qahramon
+A2,7,jog,yugurmoq (jogging)
+A2,7,judo,dzyudo
+A2,7,learn,oʻrganmoq
+A2,7,lend,qarzga bermoq
+A2,7,lift,lift
+A2,7,lightning,chaqmoq
+A2,7,local,mahalliy
+A2,7,lose,yoʻqotmoq (vazn tashlamoq)
+A2,7,marathon,marafon
+A2,7,mayor,shahar hokimi
+A2,7,opinion,fikr
+A2,7,paper clip,qogʻoz qisqich
+A2,7,physical,jismoniy
+A2,7,progress,taraqqiyot
+A2,7,reduce,kamaytirmoq
+A2,7,research,tadqiqot
+A2,7,ride,minmoq
+A2,7,routine,kun tartibi
+A2,7,run,yugurmoq
+A2,7,sleep,uxlamoq
+A2,7,studio,studiya
+A2,7,subtitle,subtitr
+A2,7,swim,suzmoq
+A2,7,take,… dan foydalanmoq (olmoq)
+A2,7,tennis,tennis
+A2,7,thunderstorm,momaqaldiroqli boʻron
+A2,7,violent,"zoʻravon, shafqatsiz"
+A2,7,walk,piyoda yurmoq
+A2,7,win,yutmoq
+A2,7,yoga,yoga
+A2,8,air-conditioned,konditsionerli
+A2,8,amazing,ajoyib
+A2,8,apartment,kvartira
+A2,8,art gallery,sanʼat galereyasi
+A2,8,bike,velosiped
+A2,8,bus,avtobus
+A2,8,car,mashina
+A2,8,city break,qisqa shahar sayohati
+A2,8,colourful,rang-barang
+A2,8,countryside,qishloq joylar
+A2,8,culture,madaniyat
+A2,8,dinner,kechki ovqat
+A2,8,employee,xodim
+A2,8,environment,atrof-muhit
+A2,8,get,olmoq (minmoq)
+A2,8,get around,aylanib yurmoq
+A2,8,group,guruh
+A2,8,guest house,mehmon uyi
+A2,8,guide,gid
+A2,8,helmet,dubulgʻa
+A2,8,hold,ushlamoq
+A2,8,lie,yotmoq
+A2,8,map,xarita
+A2,8,miss,qolib ketmoq (ulgurmay qolmoq)
+A2,8,mountain,togʻ
+A2,8,passenger,yoʻlovchi
+A2,8,platform,platforma
+A2,8,queue,navbat
+A2,8,railway,temir yoʻl
+A2,8,rainforest,tropik oʻrmon
+A2,8,rent,ijaraga olmoq
+A2,8,return,borib-kelish chiptasi
+A2,8,ruins,xarobalar
+A2,8,seat belt,xavfsizlik kamari
+A2,8,sightseeing,diqqatga sazovor joylarni koʻrish
+A2,8,single,bir tomonlama chipta
+A2,8,street life,koʻcha hayoti
+A2,8,sunrise,quyosh chiqishi
+A2,8,taxi,taksi
+A2,8,text message,SMS xabar
+A2,8,tip,choychaqa
+A2,8,tradition,anʼana
+A2,8,train,poyezd
+A2,8,trek,piyoda sayohat qilmoq
+A2,9,bake,pishirmoq (pechda)
+A2,9,beef,mol goʻshti
+A2,9,boil,qaynatmoq
+A2,9,bowl,kosa
+A2,9,bread,non
+A2,9,castle,qasr
+A2,9,chicken,tovuq goʻshti
+A2,9,chop,toʻgʻramoq
+A2,9,cube,kub (boʻlak)
+A2,9,delicious,mazali
+A2,9,food processor,oshxona kombayni
+A2,9,fork,sanchqi
+A2,9,fruit,meva
+A2,9,fry,qovurmoq
+A2,9,frying pan,tova
+A2,9,honey,asal
+A2,9,ingredient,masalliq
+A2,9,jam,murabbo
+A2,9,kettle,choynak (elektr)
+A2,9,knife,pichoq
+A2,9,lemon,limon
+A2,9,lemonade,limonad
+A2,9,main course,asosiy taom
+A2,9,microwave,mikrotoʻlqinli pech
+A2,9,mix,aralashtirmoq
+A2,9,mushroom,qoʻziqorin
+A2,9,noodles,lagmon (ugra)
+A2,9,olive,zaytun
+A2,9,oven,duxovka
+A2,9,pasta,makaron
+A2,9,pear,nok
+A2,9,plate,likopcha
+A2,9,prepare,tayyorlamoq
+A2,9,ready-made,tayyor (sotib olingan)
+A2,9,rice,guruch
+A2,9,roast,qovurmoq (pechda)
+A2,9,rooftop,tom ustidagi
+A2,9,salad,salat
+A2,9,saucepan,kastryulka
+A2,9,secret,sir
+A2,9,spoon,qoshiq
+A2,9,starter,ishtaha ochar (birinchi taom)
+A2,9,survey,soʻrovnoma
+A2,9,sweet,shirin
+A2,9,sweetcorn,makkajoʻxori
+A2,9,takeaway food,olib ketiladigan ovqat
+A2,9,unhealthy,zararli (sogʻliq uchun)
+A2,9,vegetable,sabzavot
+A2,9,view,manzara
+A2,9,wonderful,ajoyib
+A2,9,yoghurt,yogurt
+A2,10,accent,talaffuz (aksent)
+A2,10,blow,esmoq
+A2,10,busy,gavjum
+A2,10,camp,lager
+A2,10,climate,iqlim
+A2,10,close,yaqin
+A2,10,cloudy,bulutli
+A2,10,coast,qirgʻoq
+A2,10,compass,kompas
+A2,10,crazy,aqldan ozgan (telba)
+A2,10,deep,chuqur
+A2,10,desert,choʻl
+A2,10,dry,quruq
+A2,10,east,sharq
+A2,10,equipment,jihozlar
+A2,10,first-aid kit,birinchi yordam qutichasi
+A2,10,foggy,tumanli
+A2,10,freeze,muzlamoq
+A2,10,freezing,juda sovuq
+A2,10,hard worker,mehnatkash
+A2,10,high,yuqori
+A2,10,hot,issiq
+A2,10,icy,muzli
+A2,10,island,orol
+A2,10,jungle,changalzor (jungli)
+A2,10,lake,koʻl
+A2,10,large,katta
+A2,10,lighter,zajigalka
+A2,10,low,past
+A2,10,mild,moʻtadil
+A2,10,north,shimol
+A2,10,oasis,voha
+A2,10,rain,yomgʻir
+A2,10,rainy,yomgʻirli
+A2,10,river,daryo
+A2,10,sandy,qumli
+A2,10,score,ball (natija)
+A2,10,shine,charaqlamoq
+A2,10,sleeper,uxlovchi
+A2,10,snow,qor
+A2,10,snowy,qorli
+A2,10,south,janub
+A2,10,storm,boʻron
+A2,10,stove,oʻchoq (plita)
+A2,10,sunny,quyoshli
+A2,10,survival,omon qolish
+A2,10,survive,omon qolmoq
+A2,10,temperature,harorat
+A2,10,tent,chodir
+A2,10,thunder,momaqaldiroq
+A2,10,torch,qoʻl chiroq
+A2,10,traffic,tirbandlik (transport harakati)
+A2,10,tropical,tropik
+A2,10,warm,iliq
+A2,10,waterfall,sharshara
+A2,10,weather,ob-havo
+A2,10,weather forecast,ob-havo maʼlumoti
+A2,10,west,gʻarb
+A2,10,wet,nam (yomgʻirli)
+A2,10,windy,shamolli
+A2,10,worker,ishchi
+A2,11,annually,har yili
+A2,11,award,mukofotlamoq
+A2,11,awful,dahshatli
+A2,11,bark,vovullamoq
+A2,11,brilliant,ajoyib (iqtidorli)
+A2,11,celebrate,nishonlamoq
+A2,11,charity,xayriya
+A2,11,coach,murabbiy
+A2,11,common,keng tarqalgan
+A2,11,community,jamiyat (mahalla)
+A2,11,constantly,doimiy ravishda
+A2,11,crucial,hal qiluvchi
+A2,11,delighted,juda xursand
+A2,11,dietician,parhezshunos
+A2,11,elderly,keksa
+A2,11,excellent,aʼlo
+A2,11,fail,yiqilmoq (imtihondan oʻtolmaslik)
+A2,11,focus,eʼtibor qaratmoq
+A2,11,help,yordam bermoq
+A2,11,homeless,uysiz
+A2,11,huge,ulkan
+A2,11,improve,yaxshilamoq
+A2,11,individual,shaxs
+A2,11,look after,qarab turmoq (gʻamxoʻrlik qilmoq)
+A2,11,lovely,yoqimli
+A2,11,massive,juda katta
+A2,11,maximum,maksimum
+A2,11,member,aʼzo
+A2,11,organize,tashkil qilmoq
+A2,11,paint,boʻyamoq
+A2,11,plant,ekmoq
+A2,11,player,oʻyinchi
+A2,11,repair,taʼmirlamoq
+A2,11,resident,aholi (yashovchi)
+A2,11,scared,qoʻrqqan
+A2,11,soil,tuproq
+A2,11,tax,soliq
+A2,11,teach,oʻrgatmoq
+A2,11,team,jamoa
+A2,11,tiny,juda kichkina
+A2,11,worried,xavotirdagi
+A2,12,acrobat,akrobat
+A2,12,action film,jangari film
+A2,12,album,albom
+A2,12,animation,multfilm
+A2,12,ate (past simple of eat),yedi
+A2,12,autistic,autizmli
+A2,12,band,guruh (musiqa)
+A2,12,began (past simple of begin),boshladi
+A2,12,begun (past participle of begin),boshlangan
+A2,12,black and white,oq-qora
+A2,12,blind,koʻr
+A2,12,bought (past simple of buy),sotib oldi
+A2,12,broke (past simple of break),sindirdi
+A2,12,broken (past participle of break),singan
+A2,12,circus,sirk
+A2,12,clap,qarsak chalmoq
+A2,12,collection,toʻplam (kolleksiya)
+A2,12,comedy,komediya
+A2,12,concert,konsert
+A2,12,deaf,kar
+A2,12,drama,drama
+A2,12,drank (past simple of drink),ichdi
+A2,12,driven (past participle of drive),haydagan
+A2,12,drove (past simple of drive),haydadi
+A2,12,drum,baraban
+A2,12,drunk (past participle of drink),ichgan
+A2,12,eaten (past participle of eat),yegan
+A2,12,experience,tajriba
+A2,12,favourite,sevimli
+A2,12,future,kelajak
+A2,12,gallery,galereya
+A2,12,gave (past simple of give),berdi
+A2,12,given (past participle of give),bergan
+A2,12,gone (past participle of go),ketgan
+A2,12,grew (past simple of grow),oʻsdi
+A2,12,grown (past participle of grow),oʻsgan
+A2,12,hang on,kutib turmoq
+A2,12,heard (past participle of hear),eshitgan
+A2,12,helicopter,vertolyot
+A2,12,horror film,qoʻrqinchli film
+A2,12,illness,kasallik
+A2,12,independence,mustaqillik
+A2,12,instrument,cholgʻu asbobi
+A2,12,lesson,dars
+A2,12,love story,sevgi hikoyasi
+A2,12,met (past participle of meet),uchrashgan
+A2,12,music festival,musiqa festivali
+A2,12,musical,myuzikl
+A2,12,opera,opera
+A2,12,painting lesson,rasm chizish darsi
+A2,12,play,spektakl
+A2,12,prefer,afzal koʻrmoq
+A2,12,prize,mukofot
+A2,12,ran (past simple of run),yugurdi
+A2,12,romantic film,romantik film
+A2,12,saw (past simple of see),koʻrdi
+A2,12,scary,qoʻrqinchli
+A2,12,science fiction film,ilmiy-fantastik film
+A2,12,seen (past participle of see),koʻrgan
+A2,12,set (past participle of set),… da sodir boʻladigan (voqea joyi)
+A2,12,spoke (past simple of speak),gapirdi
+A2,12,spoken (past participle of speak),gapirgan
+A2,12,stage,sahna
+A2,12,star,bosh rolni ijro etmoq
+A2,12,surprise,kutilmagan voqea (syurpriz)
+A2,12,went (past simple of go),bordi
+A2,12,woke up (past simple of wake up),uygʻondi
+A2,12,woken (past participle of wake),uygʻongan
+A2,12,written (past participle of write),yozgan
+A2,12,wrote (past simple of write),yozdi
+B1,1,aerobics,aerobika
+B1,1,blog,blog
+B1,1,busy,band (serqatnov)
+B1,1,camping,kemping (chodirda dam olish)
+B1,1,cards,karta oʻyini
+B1,1,chat,suhbatlashmoq
+B1,1,chess,shaxmat
+B1,1,cloudy,bulutli
+B1,1,coffee,qahva
+B1,1,cold,sovuq
+B1,1,computer game,kompyuter oʻyini
+B1,1,damp,"nam, rutubatli"
+B1,1,dream,tush (uyqudagi)
+B1,1,early,erta
+B1,1,equal,teng
+B1,1,exercise,jismoniy mashq
+B1,1,family,oila
+B1,1,film (n),film
+B1,1,film (v),suratga olmoq (video)
+B1,1,fun,qiziqarli vaqt (zavq)
+B1,1,golf,golf
+B1,1,gym,sport zali
+B1,1,homework,uy vazifasi
+B1,1,hot,issiq
+B1,1,housework,uy yumushlari
+B1,1,humid,nam (dim havo)
+B1,1,indoors,uy ichida
+B1,1,karate,karate
+B1,1,late,kech
+B1,1,lie-in,kech turish (uzoq uxlash)
+B1,1,light,yengil (oz)
+B1,1,lightning,chaqmoq
+B1,1,look,"qarash, koʻzdan kechirish"
+B1,1,make a list,roʻyxat tuzmoq
+B1,1,make plans,reja tuzmoq
+B1,1,meal,ovqat (taom)
+B1,1,nasty,"yoqimsiz, xavfli"
+B1,1,outdoors,ochiq havoda
+B1,1,period,davr (muddat)
+B1,1,photograph,fotosurat
+B1,1,pleasant,yoqimli
+B1,1,pleasure,"zavq, rohat"
+B1,1,post,joylamoq (internetga)
+B1,1,promise,vaʼda
+B1,1,psychologist,psixolog
+B1,1,record (n),qayd (yozuv)
+B1,1,record (v),yozib olmoq
+B1,1,relationship,munosabat
+B1,1,relative,qarindosh
+B1,1,reviewer,taqrizchi
+B1,1,running,yugurish
+B1,1,shopping,xarid qilish
+B1,1,snowfall,qor yogʻishi
+B1,1,spend time,vaqt oʻtkazmoq
+B1,1,stay in,uyda qolmoq
+B1,1,swimming,suzish
+B1,1,text,SMS xabar
+B1,1,time,vaqt
+B1,1,to-do list,bajariladigan ishlar roʻyxati
+B1,1,trip,sayohat
+B1,1,uncomfortable,noqulay
+B1,1,walk,sayr (piyoda yurish)
+B1,1,work,ish
+B1,2,architect,meʼmor
+B1,2,block,toʻsmoq
+B1,2,café,kafe
+B1,2,candle,sham
+B1,2,CCTV camera,kuzatuv kamerasi
+B1,2,chest of drawers,tortmali komod
+B1,2,cloth,latta (mato)
+B1,2,collect,yigʻmoq
+B1,2,crowded,odam gavjum
+B1,2,destroy,vayron qilmoq
+B1,2,dull,"zerikarli, xira"
+B1,2,dustpan and brush,xokandoz va supurgi
+B1,2,duvet,koʻrpa
+B1,2,fast lane,tezyurar yoʻlak
+B1,2,fine,jarima solmoq
+B1,2,flower stall,gul rastasi
+B1,2,house swap,uy almashish
+B1,2,household possessions,uy-roʻzgʻor buyumlari
+B1,2,house-sit,egasi yoʻqligida uyga qarab turmoq
+B1,2,industry,sanoat
+B1,2,lively,"jonli, gavjum"
+B1,2,location,"joy, manzil"
+B1,2,market place,bozor maydoni
+B1,2,maze,labirint
+B1,2,microwave oven,mikrotoʻlqinli pech
+B1,2,mirror,koʻzgu
+B1,2,narrow,tor
+B1,2,navigation,navigatsiya (yoʻl topish)
+B1,2,on business,ish yuzasidan
+B1,2,on holiday,taʼtilda
+B1,2,on public transport,jamoat transportida
+B1,2,on the internet,internetda
+B1,2,on the way,yoʻlda
+B1,2,on time,oʻz vaqtida
+B1,2,pan,"kastryulka, tova"
+B1,2,parking space,mashina qoʻyish joyi
+B1,2,pavement artist,trotuar rassomi
+B1,2,pedestrian area,piyodalar hududi
+B1,2,play area,bolalar maydonchasi
+B1,2,project,loyiha
+B1,2,publisher,nashriyot
+B1,2,rage,gʻazab
+B1,2,recycle,qayta ishlamoq
+B1,2,robot,robot
+B1,2,rubbish,axlat
+B1,2,rug,gilamcha
+B1,2,safe,xavfsiz
+B1,2,satellite dish,sunʼiy yoʻldosh antennasi
+B1,2,sheet,choyshab
+B1,2,shop display,doʻkon vitrinasi
+B1,2,shopper,xaridor
+B1,2,solution,yechim
+B1,2,souvenir seller,suvenir sotuvchi
+B1,2,stall,rasta (savdo joyi)
+B1,2,statue,haykal
+B1,2,strange,gʻalati
+B1,2,street cleaner,koʻcha supuruvchi
+B1,2,street performer,koʻcha artisti
+B1,2,student accommodation,talabalar turar joyi
+B1,2,tap,jumrak
+B1,2,towel,sochiq
+B1,2,tower block,koʻp qavatli uy
+B1,2,truck,yuk mashinasi
+B1,2,wardrobe,kiyim shkafi
+B1,2,wash basin,qoʻl yuvgich (rakovina)
+B1,3,achievement,yutuq
+B1,3,angrily,jahl bilan
+B1,3,angry,jahldor (jahli chiqqan)
+B1,3,anxious,xavotirli
+B1,3,avoid,qochmoq (chetlab oʻtmoq)
+B1,3,backwards,orqaga
+B1,3,balloon,havo shari
+B1,3,behaviour,xulq-atvor
+B1,3,bother,bezovta qilmoq
+B1,3,calmly,xotirjam
+B1,3,capsule,kapsula
+B1,3,climb,tirmashib chiqmoq
+B1,3,confused,sarosimaga tushgan
+B1,3,cook,oshpaz
+B1,3,dive,shoʻngʻimoq
+B1,3,drop,tushirib yubormoq
+B1,3,easily,osonlik bilan
+B1,3,eater,ovqat yeydigan odam
+B1,3,embarrassed,uyalgan
+B1,3,excited,hayajonlangan
+B1,3,exhausted,holdan toygan
+B1,3,eye contact,koʻz bilan aloqa
+B1,3,fall,"yiqilmoq, tushmoq"
+B1,3,fluently,ravon
+B1,3,forwards,oldinga
+B1,3,frightened,qoʻrqib ketgan
+B1,3,guilty,aybdor
+B1,3,headphones,quloqchinlar
+B1,3,in a good mood,kayfiyati yaxshi
+B1,3,intercom,domofon
+B1,3,into,… ning ichiga
+B1,3,jump,sakramoq
+B1,3,land,qoʻnmoq
+B1,3,lift (v),koʻtarmoq
+B1,3,lift (n),lift
+B1,3,loudly,baland ovozda
+B1,3,nervous,"asabiy, hayajonli"
+B1,3,nicely,yoqimli tarzda
+B1,3,nightmare,dahshatli tush
+B1,3,out of,… dan tashqariga
+B1,3,over,… ga tomon (ustidan)
+B1,3,parachute,parashyut
+B1,3,pleased,mamnun
+B1,3,politely,xushmuomalalik bilan
+B1,3,pull out,tortib chiqarmoq
+B1,3,quickly,tez
+B1,3,reader,kitobxon (oʻquvchi)
+B1,3,rescue team,qutqaruv guruhi
+B1,3,round and round,aylanib-aylanib
+B1,3,runner,yuguruvchi
+B1,3,skydiving,parashyutdan sakrash
+B1,3,smartly,ozoda (did bilan)
+B1,3,snowboarding,snoubording
+B1,3,stranger,notanish odam
+B1,3,straw,trubochka (somon)
+B1,3,stressed,stressdagi
+B1,3,take off,uchib ketmoq (havoga koʻtarilmoq)
+B1,3,through,… orqali
+B1,3,towards,… tomon
+B1,3,traffic lights,svetofor
+B1,3,traveller,sayohatchi
+B1,3,typist,matn teruvchi
+B1,3,video camera,videokamera
+B1,3,walker,piyoda yuruvchi
+B1,4,about,taxminan
+B1,4,arrive,yetib kelmoq
+B1,4,attack,hujum qilmoq
+B1,4,become,… boʻlib qolmoq
+B1,4,blog,blog yuritmoq
+B1,4,boxer,bokschi
+B1,4,buy,sotib olmoq
+B1,4,challenge,sinov (qiyin vazifa)
+B1,4,change career,kasbni oʻzgartirmoq
+B1,4,choose,tanlamoq
+B1,4,concert hall,konsert zali
+B1,4,conductor,dirijyor
+B1,4,deal with,hal qilmoq
+B1,4,do online banking,onlayn bank xizmatidan foydalanmoq
+B1,4,download,yuklab olmoq
+B1,4,engaged,unashtirilgan
+B1,4,get married,turmush qurmoq
+B1,4,go online,internetga kirmoq
+B1,4,go to,… ga bormoq
+B1,4,have a baby / children,farzand koʻrmoq
+B1,4,in (your) late twenties,yigirma yoshlarning oxirida
+B1,4,in (your) sixties,oltmish yoshlarda
+B1,4,learn to swim,suzishni oʻrganmoq
+B1,4,leave home / school,uydan ketmoq / maktabni bitirmoq
+B1,4,live with,… bilan yashamoq
+B1,4,log on / out,tizimga kirmoq / chiqmoq
+B1,4,mid,… ning oʻrtasida (mid-twenties)
+B1,4,middle-aged,oʻrta yoshli
+B1,4,moment,lahza
+B1,4,move house or flat,uy koʻchmoq
+B1,4,obtain,olmoq (qoʻlga kiritmoq)
+B1,4,pass your exams / driving test,imtihondan / haydovchilik imtihonidan oʻtmoq
+B1,4,perform,ijro etmoq
+B1,4,pianist,pianinochi
+B1,4,present,sovgʻa
+B1,4,read / listen to the news,yangiliklarni oʻqimoq / tinglamoq
+B1,4,receive,olmoq
+B1,4,repetitive strain injury (RSI),takroriy zoʻriqish jarohati
+B1,4,retire,nafaqaga chiqmoq
+B1,4,review,taqriz (sharh)
+B1,4,seafront,dengiz boʻyi
+B1,4,share,baham koʻrmoq (birga yashamoq)
+B1,4,shop online,onlayn xarid qilmoq
+B1,4,social media,ijtimoiy tarmoqlar
+B1,4,take up,… bilan shugʻullana boshlamoq
+B1,4,talk,maʼruza (nutq)
+B1,4,teenager,oʻsmir
+B1,4,travel,sayohat qilmoq (bormoq)
+B1,4,tweet,tvit yozmoq
+B1,4,update,yangilamoq
+B1,4,use,foydalanish qobiliyati
+B1,4,vase,guldon
+B1,4,vegetarian cookbook,vegetarian taomlar kitobi
+B1,5,advice,maslahat
+B1,5,afford,… ga puli yetmoq
+B1,5,antique,antiqa
+B1,5,balance,balans (hisobdagi pul)
+B1,5,bank account,bank hisobi
+B1,5,benefit,foyda
+B1,5,bill,hisob
+B1,5,borrowed,qarzga olingan
+B1,5,brand new,yangi (mutlaqo)
+B1,5,bright,yorqin
+B1,5,buyer,xaridor
+B1,5,change,mayda pul
+B1,5,coin,tanga
+B1,5,collection,toʻplam
+B1,5,comfort (n),qulaylik
+B1,5,comfort (v),yupatmoq
+B1,5,comfortable,qulay
+B1,5,compute,hisoblamoq
+B1,5,condition,holat
+B1,5,credit card,kredit karta
+B1,5,crime,jinoyatchilik
+B1,5,dark,toʻq
+B1,5,debt,qarz
+B1,5,decide,qaror qilmoq
+B1,5,developing world,rivojlanayotgan mamlakatlar
+B1,5,digit,raqam
+B1,5,digital,raqamli
+B1,5,disappointment,hafsala pir boʻlishi
+B1,5,economy,iqtisodiyot
+B1,5,enjoy,zavqlanmoq
+B1,5,enjoyable,yoqimli (zavqli)
+B1,5,equip,jihozlamoq (tayyorlamoq)
+B1,5,essential,juda zarur
+B1,5,fashionable,zamonaviy (moda)
+B1,5,fee,toʻlov
+B1,5,heavy,ogʻir
+B1,5,large,katta
+B1,5,leather,charm
+B1,5,lent,qarzga berilgan
+B1,5,metal,metall
+B1,5,minimalist,minimalist (oddiy)
+B1,5,mosquito,chivin
+B1,5,note,pul qogʻozi (banknota)
+B1,5,owe,qarzdor boʻlmoq
+B1,5,pale,och (rang)
+B1,5,pay back,qarzni qaytarmoq
+B1,5,personal,shaxsiy
+B1,5,plastic,plastmassa
+B1,5,possess,ega boʻlmoq
+B1,5,possessions,mol-mulk
+B1,5,purse,hamyon (ayollar)
+B1,5,refund,pulni qaytarish
+B1,5,rent,ijara haqi
+B1,5,repellent,qaytaruvchi vosita
+B1,5,revolution,inqilob
+B1,5,save up,pul yigʻmoq
+B1,5,scooter,skuter
+B1,5,shiny,yaltiroq
+B1,5,special,alohida (maxsus)
+B1,5,statistic,statistika
+B1,5,stress (n),stress
+B1,5,stress (v),taʼkidlamoq
+B1,5,stressful,asabiylashtiruvchi
+B1,5,suitable,mos
+B1,5,thin,yupqa
+B1,5,time capsule,vaqt kapsulasi
+B1,5,transfer,oʻtkazmoq (pul)
+B1,5,useful,foydali
+B1,5,valuable,qimmatbaho
+B1,5,wallet,hamyon
+B1,6,adopt,asrab olmoq
+B1,6,bad manners,odobsizlik
+B1,6,best-selling,eng koʻp sotilgan
+B1,6,characteristic,xususiyat
+B1,6,confident,oʻziga ishongan
+B1,6,couple,juftlik (er-xotin)
+B1,6,creative,ijodkor
+B1,6,dishonest,insofsiz
+B1,6,disorganized,tartibsiz
+B1,6,extrovert,ekstrovert (kirishimli)
+B1,6,fair,adolatli
+B1,6,father-in-law,qaynota
+B1,6,flatmate,kvartiradosh
+B1,6,friendly,samimiy
+B1,6,get divorced,ajrashmoq
+B1,6,hard-working,mehnatkash
+B1,6,honest,halol
+B1,6,impatient,sabrsiz
+B1,6,impolite,qoʻpol (odobsiz)
+B1,6,impossible,imkonsiz
+B1,6,introvert,introvert (odamovi)
+B1,6,mother-in-law,qaynona
+B1,6,necessary,zarur
+B1,6,patient,sabrli
+B1,6,possible,mumkin
+B1,6,related,qarindosh
+B1,6,romantic,romantik
+B1,6,separate,ajralmoq
+B1,6,shy,uyatchan
+B1,6,slurp,shaltillatib ichmoq
+B1,6,smart,aqlli
+B1,6,sociable,kirishimli
+B1,6,stupid,ahmoq
+B1,6,twins,egizaklar
+B1,6,unfair,adolatsiz
+B1,6,unfriendly,nosamimiy
+B1,6,unkind,beshafqat (mehrsiz)
+B1,6,unlucky,omadsiz
+B1,6,unnecessary,keraksiz
+B1,6,unpleasant,yoqimsiz
+B1,6,unsociable,odamovi
+B1,6,untidy,tartibsiz (ozoda emas)
+B1,6,usual,odatiy
+B1,6,workplace,ish joyi
+B1,7,accommodation,turar joy
+B1,7,advantages,afzalliklar
+B1,7,amazed,hayratlangan
+B1,7,annoyed,gʻashi kelgan
+B1,7,annoying,gʻashga tegadigan
+B1,7,apply,ariza bermoq
+B1,7,basic,oddiy (zarur narsalar bilan)
+B1,7,book in advance,oldindan band qilmoq
+B1,7,book your flight,reysni band qilmoq
+B1,7,bored,zerikkan
+B1,7,bus pass,avtobus abonementi
+B1,7,code,kod
+B1,7,confusing,chalkash
+B1,7,convenient,qulay
+B1,7,currency,valyuta
+B1,7,cycle lane,velosiped yoʻlagi
+B1,7,development,rivojlanish
+B1,7,diesel,dizel
+B1,7,efficient,samarali
+B1,7,embarrassing,uyaltiradigan
+B1,7,exciting,hayajonli
+B1,7,fare,yoʻl haqi
+B1,7,fascinated,maftun boʻlgan
+B1,7,fascinating,maftunkor
+B1,7,float,suzmoq (havoda turmoq)
+B1,7,foreign,xorijiy
+B1,7,frightening,qoʻrqinchli
+B1,7,fuel,yoqilgʻi
+B1,7,greener,ekologik tozaroq
+B1,7,guidebook,yoʻlboshchi kitob
+B1,7,high-speed,tezyurar
+B1,7,hire,ijaraga olmoq
+B1,7,hostel,yotoqxona (xostel)
+B1,7,in advance,oldindan
+B1,7,insurance,sugʻurta
+B1,7,last minute,soʻnggi daqiqa
+B1,7,line,yoʻnalish (liniya)
+B1,7,luggage,yuk (bagaj)
+B1,7,main road,katta yoʻl
+B1,7,petrol,benzin
+B1,7,planner,rejalashtiruvchi
+B1,7,pollution,ifloslanish
+B1,7,predict,bashorat qilmoq
+B1,7,reality,haqiqat (reallik)
+B1,7,registration form,roʻyxatdan oʻtish shakli
+B1,7,regular,muntazam
+B1,7,relaxed,xotirjam
+B1,7,relaxing,tinchlantiruvchi
+B1,7,reliable,ishonchli
+B1,7,remote,uzoq (chekka)
+B1,7,replace,almashtirmoq
+B1,7,self-catering,oʻzi ovqat tayyorlaydigan (oshxonali)
+B1,7,souvenir,suvenir (esdalik)
+B1,7,surprised,hayron boʻlgan
+B1,7,surprising,ajablanarli
+B1,7,thermometer,termometr
+B1,7,tiring,charchatadigan
+B1,7,track,relslar (yoʻl)
+B1,7,traffic jam,tirbandlik
+B1,7,worried,xavotirlangan
+B1,7,worrying,xavotirli
+B1,8,achieve,erishmoq
+B1,8,after-school,darsdan keyingi
+B1,8,art,sanʼat
+B1,8,atmosphere,muhit
+B1,8,blossom,gul (daraxt guli)
+B1,8,communication skills,muloqot koʻnikmalari
+B1,8,connection,bogʻliqlik
+B1,8,course,kurs
+B1,8,creatively,ijodiy tarzda
+B1,8,decision,qaror
+B1,8,degree,daraja (oliy maʼlumot)
+B1,8,diploma,diplom
+B1,8,economics,iqtisod
+B1,8,education,taʼlim
+B1,8,emotion,his-tuygʻu
+B1,8,entrance exam,kirish imtihoni
+B1,8,explain,tushuntirmoq
+B1,8,fields,maydonlar (shakldagi)
+B1,8,fully-qualified,toʻliq malakali
+B1,8,grade,baho
+B1,8,history,tarix
+B1,8,imagination,tasavvur
+B1,8,ironing,dazmollash
+B1,8,IT,axborot texnologiyalari
+B1,8,languages,tillar
+B1,8,learning skills,oʻrganish koʻnikmalari
+B1,8,literature,adabiyot
+B1,8,map reading,xarita oʻqish
+B1,8,Master’s degree,magistr darajasi
+B1,8,maths,matematika
+B1,8,mistake,xato
+B1,8,myth,afsona (notoʻgʻri tushuncha)
+B1,8,next of kin,eng yaqin qarindosh
+B1,8,organ,aʼzo (tana aʼzosi)
+B1,8,organize,tashkil qilmoq
+B1,8,PE,jismoniy tarbiya
+B1,8,photocopy,nusxa koʻchirmoq
+B1,8,practical skills,amaliy koʻnikmalar
+B1,8,private school,xususiy maktab
+B1,8,probably,ehtimol
+B1,8,promotion,lavozim oshishi
+B1,8,psychology,psixologiya
+B1,8,qualification,malaka
+B1,8,remember,eslamoq
+B1,8,science,fan (tabiiy fanlar)
+B1,8,search engine,qidiruv tizimi
+B1,8,signal,signal (aloqa)
+B1,8,solve,hal qilmoq
+B1,8,spelling,imlo
+B1,8,state school,davlat maktabi
+B1,8,strict,qattiqqoʻl
+B1,8,study,tadqiqot
+B1,8,success,muvaffaqiyat
+B1,8,system,tizim
+B1,8,take care,gʻamxoʻrlik qilmoq
+B1,8,tell jokes,hazil aytmoq
+B1,8,terrible,juda yomon (noqobil)
+B1,8,train,tahsil olmoq (oʻqimoq)
+B1,8,understand,tushunmoq
+B1,9,active,faol
+B1,9,already,allaqachon
+B1,9,argument,janjal (bahs)
+B1,9,assignment,topshiriq
+B1,9,believe in,… ga ishonmoq
+B1,9,belong to,… ga tegishli boʻlmoq
+B1,9,bump,urishtirmoq (tegizmoq)
+B1,9,cancer,saraton
+B1,9,ceremony,marosim
+B1,9,cheek,yonoq
+B1,9,chest,koʻkrak
+B1,9,chin,iyak
+B1,9,clap,qarsak chalmoq
+B1,9,congratulate,tabriklamoq
+B1,9,consist of,… dan iborat boʻlmoq
+B1,9,cycling,velosipedda yurish
+B1,9,depend (on),(… ga) bogʻliq boʻlmoq
+B1,9,depressed,tushkun
+B1,9,diabetes,qand kasalligi
+B1,9,diet,parhez
+B1,9,disease,kasallik
+B1,9,dream of,… ni orzu qilmoq
+B1,9,easy,oson
+B1,9,elbow,tirsak
+B1,9,experiment,tajriba
+B1,9,fist,musht
+B1,9,fitness,jismoniy tayyorgarlik
+B1,9,forehead,peshona
+B1,9,gentle,yengil (mayin)
+B1,9,germs,mikroblar
+B1,9,graduation,bitiruv
+B1,9,greet,salomlashmoq
+B1,9,greeting,salomlashish
+B1,9,handshake,qoʻl berib koʻrishish
+B1,9,happen,sodir boʻlmoq
+B1,9,health,sogʻliq
+B1,9,hug,quchoqlamoq
+B1,9,impression,taassurot
+B1,9,informal,norasmiy
+B1,9,junk food,zararli ovqat (fastfud)
+B1,9,kiss,oʻpmoq
+B1,9,lip,lab
+B1,9,medical,tibbiy
+B1,9,mental health,ruhiy salomatlik
+B1,9,natural,tabiiy
+B1,9,nod,bosh irgʻamoq
+B1,9,painkiller,ogʻriq qoldiruvchi dori
+B1,9,peace,tinchlik
+B1,9,philosophy,falsafa
+B1,9,press,bosmoq
+B1,9,reserve,band qilmoq
+B1,9,respect,hurmat
+B1,9,ridiculous,kulgili (bemaʼni)
+B1,9,rude,qoʻpol
+B1,9,shake hands,qoʻl berib koʻrishmoq
+B1,9,shoulder,yelka
+B1,9,sleeve,yeng
+B1,9,smile,tabassum qilmoq
+B1,9,stick,chiqarmoq (tilni)
+B1,9,succeed in,… da muvaffaqiyat qozonmoq
+B1,9,thumb,bosh barmoq
+B1,9,tongue,til (aʼzo)
+B1,9,touch,tegmoq
+B1,9,trend,trend (yoʻnalish)
+B1,9,virus,virus
+B1,9,weapon,qurol
+B1,9,weight-lifting,ogʻir atletika
+B1,9,work for,… da ishlamoq
+B1,10,alcoholic drink,spirtli ichimlik
+B1,10,apple juice,olma sharbati
+B1,10,bake,pishirmoq (pechda)
+B1,10,best before,… gacha isteʼmol qilish tavsiya etiladi
+B1,10,bitter,achchiq (taxir)
+B1,10,boiled,qaynatilgan
+B1,10,bottle,shisha
+B1,10,box,quti
+B1,10,can,banka (temir)
+B1,10,cardboard,karton
+B1,10,carton,karton quti (paket)
+B1,10,charge,pul olmoq (haq olmoq)
+B1,10,chocolate,shokolad
+B1,10,consumer,isteʼmolchi
+B1,10,curry,karri
+B1,10,dessert,shirinlik (desert)
+B1,10,different,turli
+B1,10,dish,taom
+B1,10,doggy bag,ortgan ovqat uchun paket
+B1,10,figure,raqam
+B1,10,flavour,taʼm (lazzat)
+B1,10,frozen,muzlatilgan
+B1,10,fry,qovurmoq
+B1,10,funny,gʻalati (kulgili)
+B1,10,herb,koʻkat (ziravor oʻt)
+B1,10,honey,asal
+B1,10,jar,shisha idish (banka)
+B1,10,kind of,… ning bir turi
+B1,10,lamb,qoʻzi goʻshti
+B1,10,leave,qoldirmoq
+B1,10,left,chap
+B1,10,mark,dogʻ; baho
+B1,10,olives,zaytunlar
+B1,10,packet,paket (quticha)
+B1,10,plain,oddiy (ziravorsiz)
+B1,10,preserve,saqlamoq (konservalamoq)
+B1,10,pretty (adj),chiroyli
+B1,10,pretty (adv),ancha (juda)
+B1,10,raspberry,malina
+B1,10,raw,xom
+B1,10,sauce,sous
+B1,10,savoury,shoʻr (shirin boʻlmagan)
+B1,10,serve,tortmoq (dasturxonga)
+B1,10,several,bir nechta
+B1,10,shocking,dahshatli (hayratlanarli)
+B1,10,snack,yengil tamaddi
+B1,10,sour,nordon
+B1,10,sparkling water,gazli suv
+B1,10,spice,ziravor
+B1,10,spicy,achchiq (ziravorli)
+B1,10,spinach,ismaloq
+B1,10,stew,dimlama
+B1,10,strawberry,qulupnay
+B1,10,tagine,tajin (marokash taomi)
+B1,10,taste,taʼm
+B1,10,taste buds,taʼm bilish soʻrgʻichlari
+B1,10,texture,tuzilish (teksturasi)
+B1,10,thick,"qalin, quyuq"
+B1,10,tin,konserva bankasi
+B1,10,tobacco,tamaki
+B1,10,tomato,pomidor
+B1,10,toothpaste,tish pastasi
+B1,10,transportation,tashish
+B1,10,tube,tyubik
+B1,10,use by,… gacha ishlatilsin (muddati)
+B1,10,wasteful,isrofgar
+B1,11,abroad,chet elda
+B1,11,article,maqola
+B1,11,attachment,ilova (biriktirilgan fayl)
+B1,11,benefit,foyda koʻrmoq
+B1,11,bunch,dasta
+B1,11,carry on,davom etmoq
+B1,11,continent,qitʼa
+B1,11,coral reef,marjon rifi
+B1,11,crash,halokat
+B1,11,cure,davo
+B1,11,election,saylov
+B1,11,erupt,otilmoq (vulqon)
+B1,11,expensive,qimmat
+B1,11,extreme,keskin (ekstremal)
+B1,11,financial,moliyaviy
+B1,11,find out,bilib olmoq
+B1,11,flock,toʻda (qushlar galasi)
+B1,11,flood,suv toshqini
+B1,11,forest fire,oʻrmon yongʻini
+B1,11,give up,tashlamoq (voz kechmoq)
+B1,11,global,global (jahon)
+B1,11,global warming,global isish
+B1,11,grow up,ulgʻaymoq
+B1,11,home-made,uyda tayyorlangan
+B1,11,hunger,ochlik
+B1,11,hurricane,dovul
+B1,11,intelligent,aqlli
+B1,11,invention,ixtiro
+B1,11,issue,muammo (masala)
+B1,11,man-made,sunʼiy (inson yaratgan)
+B1,11,milestone,muhim bosqich
+B1,11,natural disaster,tabiiy ofat
+B1,11,powerful,kuchli
+B1,11,put down,qoʻymoq (yerga)
+B1,11,put on,semirmoq (vazn qoʻshmoq)
+B1,11,reach,yetib bormoq
+B1,11,report,xabar bermoq
+B1,11,robbery,talonchilik
+B1,11,sculptor,haykaltarosh
+B1,11,secure,xavfsiz
+B1,11,set up,tashkil qilmoq (ochmoq)
+B1,11,spread,tarqalmoq
+B1,11,steal,oʻgʻirlamoq
+B1,11,strike,ish tashlash
+B1,11,telegraph,telegraf
+B1,11,up to date,zamonaviy (yangi)
+B1,11,weekly,har hafta
+B1,11,wire,sim (kabel)
+B1,12,accountant,buxgalter
+B1,12,administration,maʼmuriyat
+B1,12,advertising campaign,reklama kampaniyasi
+B1,12,arm wrestle,bilak kuchi bellashuvi
+B1,12,building site,qurilish maydoni
+B1,12,business,ish (faoliyat)
+B1,12,candidate,nomzod
+B1,12,client,mijoz
+B1,12,construction,qurilish
+B1,12,corporate,korporativ
+B1,12,court,sud
+B1,12,customer,mijoz (xaridor)
+B1,12,day-to-day,kundalik
+B1,12,engineering,muhandislik
+B1,12,enquiry,soʻrov
+B1,12,entertain,xursand qilmoq (mehmon qilmoq)
+B1,12,health care,sogʻliqni saqlash
+B1,12,in a hurry,shoshilib
+B1,12,in a mess,tartibsiz holatda
+B1,12,in charge of,… ga masʼul
+B1,12,in detail,batafsil
+B1,12,in the middle,… ning oʻrtasida
+B1,12,in trouble,muammoga duch kelgan
+B1,12,inventor,ixtirochi
+B1,12,judge,sudya
+B1,12,laboratory,laboratoriya
+B1,12,law,huquq (qonun)
+B1,12,light bulb,lampochka
+B1,12,medical research,tibbiy tadqiqot
+B1,12,negative,salbiy
+B1,12,neutral,betaraf
+B1,12,nurse,hamshira
+B1,12,office,ofis
+B1,12,open-plan,ochiq rejali (devorsiz)
+B1,12,paperwork,qogʻozbozlik (hujjatlar)
+B1,12,personal assistant (PA),shaxsiy yordamchi
+B1,12,politics,siyosat
+B1,12,positive,ijobiy
+B1,12,presentation,taqdimot
+B1,12,productivity,samaradorlik
+B1,12,profession,kasb
+B1,12,real-life,real hayotdagi
+B1,12,recruit,ishga olmoq
+B1,12,report,hisobot
+B1,12,software developer,dasturchi
+B1,12,staff,xodimlar
+B1,12,study,oʻqimoq (oʻrganmoq)
+B1,12,tattoo,tatuirovka
+B1,12,zone,hudud (zona)
