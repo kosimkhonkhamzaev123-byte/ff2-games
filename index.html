@@ -194,6 +194,23 @@ const Store = {
   },
 };
 const state = { stars: 0, level: null, unit: "all" };
+
+// ------------------------------------------------------------ results for the teacher (Google Sheet)
+const RESULTS_URL = "https://script.google.com/macros/s/AKfycbxfbJKjGswG-iXwedc5TQCmEy2GyemiX-hJjQztQbEzvsCUnNzTGslqIt96jeXoPnSR/exec";
+function report(activity, extra) {
+  // Only real Telegram users: the sheet checks this signature, so results can't be faked.
+  if (!inTelegram || !/^https:/.test(RESULTS_URL)) return;
+  const units = levelUnits(state.level);
+  const unit = state.unit === "all" ? (units.length > 1 ? "All units" : "") : (units[+state.unit] || {}).title || "";
+  const body = JSON.stringify(Object.assign({
+    initData: tg.initData, activity, level: levelLabel(state.level), unit,
+    direction: state.dir === "uz" ? "Uzbek → English" : "English → Uzbek",
+  }, extra || {}));
+  try {
+    fetch(RESULTS_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true })
+      .catch(() => {});
+  } catch (e) {}
+}
 function addStars(n) { state.stars += n; Store.set("stars", String(state.stars)); }
 
 // ------------------------------------------------------------ courses and words
@@ -416,6 +433,7 @@ function results({ game, line, stars, mistakes }) {
 
 // ------------------------------------------------------------ 📚 flashcards
 function flashcards() {
+  report("Flashcards");
   const d = DIRS[state.dir] || DIRS.en;
   const words = unitWords();
   let order = words.map((_, i) => i), pos = 0;
@@ -458,7 +476,12 @@ function quiz() {
       buttons.find(b => b.textContent === right).classList.add("good");
       if (ok) { score++; haptic("success"); animate(btn, "pop"); }
       else { mistakes.push(q.w); btn.classList.add("bad"); animate(btn, "shake"); haptic("error"); }
-      setTimeout(() => { i++; i < qs.length ? render() : results({ game, line: `${score}/${qs.length}`, stars: starsFor(score / qs.length), mistakes }); }, ok ? 800 : 1500);
+      setTimeout(() => {
+        i++;
+        if (i < qs.length) return render();
+        report("Quiz", { score, total: qs.length, mistakes: mistakes.map(w => w.en) });
+        results({ game, line: `${score}/${qs.length}`, stars: starsFor(score / qs.length), mistakes });
+      }, ok ? 800 : 1500);
     };
     mount(h("div", {},
       topBar(`📝 ${unitTitle()}`, level, h("div", { class: "score" }, `⭐ ${score}`)),
