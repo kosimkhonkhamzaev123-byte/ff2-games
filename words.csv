@@ -1,11 +1,10 @@
-unit,english,uzbek
-1,pencil,qalam
-1,book,kitob
-1,bag,sumka
-1,ruler,chizgʻich
-1,rubber,oʻchirgʻich
-2,cat,mushuk
-2,dog,it
-2,bird,qush
-2,fish,baliq
-2,horse,ot
+level,unit,english,uzbek
+Kids 1,1,pencil,qalam
+Kids 1,1,book,kitob
+Kids 1,1,bag,sumka
+Kids 1,2,cat,mushuk
+Kids 1,2,dog,it
+Kids 1,2,bird,qush
+A2,1,weekend,dam olish kunlari
+A2,1,usually,odatda
+A2,1,expensive,qimmat
