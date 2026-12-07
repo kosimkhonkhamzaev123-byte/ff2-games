@@ -196,48 +196,6 @@ const Store = {
 const state = { stars: 0, level: null, unit: "all" };
 function addStars(n) { state.stars += n; Store.set("stars", String(state.stars)); }
 
-// ------------------------------------------------------------ sound
-const Speech = {
-  voice: null, cache: {},
-  init() {
-    if (!("speechSynthesis" in window)) return;
-    const pick = () => {
-      const vs = speechSynthesis.getVoices() || [];
-      this.voice = vs.find(v => /en[-_]GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
-    };
-    pick();
-    try { speechSynthesis.addEventListener("voiceschanged", pick); } catch (e) {}
-  },
-  say(text) {
-    if (this.voice) {
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.voice = this.voice; u.lang = this.voice.lang; u.rate = 0.85;
-        speechSynthesis.speak(u);
-        return;
-      } catch (e) {}
-    }
-    this.fallback(text);
-  },
-  async fallback(text) {
-    // Some phones have no built-in voice: use a free dictionary recording instead.
-    const w = norm(text);
-    if (!(w in this.cache)) {
-      try {
-        const r = await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/" + encodeURIComponent(w));
-        const j = await r.json();
-        const files = (Array.isArray(j) ? j : []).flatMap(e => (e.phonetics || []).map(p => p.audio)).filter(Boolean);
-        this.cache[w] = files.find(f => /-uk\./.test(f)) || files[0] || null;
-      } catch (e) { this.cache[w] = null; }
-    }
-    if (this.cache[w]) new Audio(this.cache[w]).play().catch(() => toast("🔇 Sound is not available"));
-    else toast("🔇 No sound for this word");
-  },
-};
-Speech.init();
-const soundBtn = text => h("button", { class: "sound", "aria-label": "Listen", onclick: () => { haptic("tap"); Speech.say(text); } }, "🔊");
-
 // ------------------------------------------------------------ courses and words
 const COURSES = [
   { id: "kids", icon: "🧒", name: "Kids", ds: "Level 1 · Level 2 · Level 3", color: "var(--orange)",
@@ -392,6 +350,10 @@ const GAMES = [
   { id: "flash", icon: "📚", name: "Flashcards", desc: "Learn the words", color: "var(--blue)", min: 1, run: flashcards },
   { id: "quiz", icon: "📝", name: "Quiz", desc: "Test yourself", color: "var(--purple)", min: 2, run: quiz },
 ];
+const DIRS = {
+  en: { from: "en", to: "uz", label: "🇬🇧 English → 🇺🇿 Uzbek", fromName: "🇬🇧 ENGLISH", toName: "🇺🇿 OʻZBEKCHA", ask: "What is it in Uzbek? · Oʻzbekchasi qanday?" },
+  uz: { from: "uz", to: "en", label: "🇺🇿 Uzbek → 🇬🇧 English", fromName: "🇺🇿 OʻZBEKCHA", toName: "🇬🇧 ENGLISH", ask: "What is it in English? · Inglizchasi qanday?" },
+};
 function level() {
   const units = levelUnits(state.level);
   const c = courseOf(state.level) || { name: "Other words", icon: "📦", levels: [...DATA.keys()].filter(k => !courseOf(k)).map(k => [k, k]) };
@@ -413,10 +375,22 @@ function level() {
       onclick: () => {
         haptic("tap");
         if (unitWords().length < g.min) return toast("This unit needs more words for this game");
-        g.run();
+        direction(g);
       },
     }, h("div", { class: "ic" }, g.icon), h("div", { class: "nm" }, g.name), h("div", { class: "ds" }, g.desc))))
   ), () => course(c));
+}
+
+// Direction: English → Uzbek or Uzbek → English
+function direction(game) {
+  mount(h("div", {},
+    topBar(`${game.icon} ${unitTitle()}`, level),
+    h("div", { class: "label" }, "WHICH WAY? · QAYSI YOʻNALISH?"),
+    h("div", { class: "opts" }, Object.entries(DIRS).map(([key, d]) => h("button", {
+      class: "opt", style: "padding:24px 16px;font-size:21px",
+      onclick: () => { haptic("tap"); state.dir = key; game.run(); },
+    }, d.label)))
+  ), level);
 }
 
 function starsFor(ratio) { return ratio >= .9 ? 3 : ratio >= .7 ? 2 : ratio >= .5 ? 1 : 0; }
@@ -442,25 +416,25 @@ function results({ game, line, stars, mistakes }) {
 
 // ------------------------------------------------------------ 📚 flashcards
 function flashcards() {
+  const d = DIRS[state.dir] || DIRS.en;
   const words = unitWords();
   let order = words.map((_, i) => i), pos = 0;
   const render = () => {
     const w = words[order[pos]];
     const flip = h("div", { class: "flip", onclick: () => { haptic("tap"); flip.classList.toggle("on"); } },
       h("div", { class: "flip-in" },
-        h("div", { class: "face front" }, h("div", { class: "flag" }, "🇬🇧 ENGLISH"), h("div", { class: "big" }, w.en),
-          h("div", { class: "hint" }, "Tap to see Uzbek · Bosing")),
-        h("div", { class: "face backf" }, h("div", { class: "flag" }, "🇺🇿 OʻZBEKCHA"), h("div", { class: "big" }, w.uz),
-          h("div", { style: "opacity:.85" }, w.en))));
-    const go = d => { haptic("tap"); pos = (pos + d + order.length) % order.length; render(); };
+        h("div", { class: "face front" }, h("div", { class: "flag" }, d.fromName), h("div", { class: "big" }, w[d.from]),
+          h("div", { class: "hint" }, "Tap to flip · Bosing")),
+        h("div", { class: "face backf" }, h("div", { class: "flag" }, d.toName), h("div", { class: "big" }, w[d.to]),
+          h("div", { style: "opacity:.85" }, w[d.from]))));
+    const go = n => { haptic("tap"); pos = (pos + n + order.length) % order.length; render(); };
     mount(h("div", {},
       topBar(`📚 ${unitTitle()}`, level, h("div", { class: "score" }, `${pos + 1}/${order.length}`)),
       progress(pos + 1, order.length),
       flip,
       h("div", { class: "row" },
-        h("button", { class: "btn light", onclick: () => go(-1) }, "◀"),
-        soundBtn(w.en),
-        h("button", { class: "btn light", onclick: () => go(1) }, "▶")),
+        h("button", { class: "btn light", onclick: () => go(-1) }, "◀ Back"),
+        h("button", { class: "btn light", onclick: () => go(1) }, "Next ▶")),
       h("div", { class: "row" },
         h("button", { class: "btn light", onclick: () => { order = shuffle(order); pos = 0; toast("🔀 Shuffled"); render(); } }, "🔀 Shuffle"))
     ), level);
@@ -471,29 +445,26 @@ function flashcards() {
 // ------------------------------------------------------------ 📝 quiz
 function quiz() {
   const game = GAMES[1];
+  const d = DIRS[state.dir] || DIRS.en;
   const words = unitWords();
-  const qs = sample(words, Math.min(10, words.length)).map(w => {
-    const toUz = Math.random() < .5;
-    return { w, ask: toUz ? w.en : w.uz, flag: toUz ? "🇬🇧 → 🇺🇿 What is it in Uzbek?" : "🇺🇿 → 🇬🇧 What is it in English?",
-      side: toUz ? "uz" : "en", opts: options(w, toUz ? "uz" : "en", words) };
-  });
+  const qs = sample(words, Math.min(10, words.length)).map(w => ({ w, opts: options(w, d.to, words) }));
   let i = 0, score = 0; const mistakes = [];
   const render = () => {
-    const q = qs[i];
+    const q = qs[i], right = q.w[d.to];
     const buttons = q.opts.map(o => h("button", { class: "opt", onclick: e => answer(e.currentTarget, o) }, o));
     const answer = (btn, o) => {
       buttons.forEach(b => b.disabled = true);
-      const right = o === q.w[q.side];
-      buttons.find(b => b.textContent === q.w[q.side]).classList.add("good");
-      if (right) { score++; haptic("success"); animate(btn, "pop"); }
+      const ok = o === right;
+      buttons.find(b => b.textContent === right).classList.add("good");
+      if (ok) { score++; haptic("success"); animate(btn, "pop"); }
       else { mistakes.push(q.w); btn.classList.add("bad"); animate(btn, "shake"); haptic("error"); }
-      setTimeout(() => { i++; i < qs.length ? render() : results({ game, line: `${score}/${qs.length}`, stars: starsFor(score / qs.length), mistakes }); }, right ? 800 : 1500);
+      setTimeout(() => { i++; i < qs.length ? render() : results({ game, line: `${score}/${qs.length}`, stars: starsFor(score / qs.length), mistakes }); }, ok ? 800 : 1500);
     };
     mount(h("div", {},
       topBar(`📝 ${unitTitle()}`, level, h("div", { class: "score" }, `⭐ ${score}`)),
       progress(i, qs.length),
-      h("div", { class: "card" }, h("div", { class: "flag" }, q.flag), h("div", { class: "big" }, q.ask),
-        q.side === "uz" ? soundBtn(q.ask) : null),
+      h("div", { class: "card" }, h("div", { class: "flag" }, d.label), h("div", { class: "big" }, q.w[d.from]),
+        h("div", { class: "hint" }, d.ask)),
       h("div", { class: "opts" }, buttons)
     ), level);
   };
