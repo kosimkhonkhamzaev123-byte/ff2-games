@@ -224,6 +224,9 @@
   .maphint { color: var(--muted); font-size: 13px; margin: -4px 2px 12px; }
   .snote { margin-top: 10px; font-weight: 700; color: var(--muted); font-size: 15px; }
   .snote.new { color: #b07d00; font-size: 18px; animation: pop .5s ease-out; }
+  /* 👤 name */
+  .namebtn { margin-left: 8px; border: 0; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .tut .answer { margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -324,7 +327,7 @@ function report(activity, extra) {
   const units = levelUnits(state.level);
   const unit = state.unit === "all" ? (units.length > 1 ? "All units" : "") : (units[+state.unit] || {}).title || "";
   const body = JSON.stringify(Object.assign({
-    initData: tg.initData, activity, level: levelLabel(state.level), unit,
+    initData: tg.initData, activity, level: levelLabel(state.level), unit, name: fullName(),
     direction: state.dir === "uz" ? "Uzbek → English" : "English → Uzbek",
   }, extra || {}));
   try {
@@ -355,6 +358,45 @@ function starNote({ old, gained }, stars) {
   if (gained) return h("div", { class: "snote new" }, `+${gained} new ⭐ · Total: ${state.stars} ⭐`);
   if (old === 3) return h("div", { class: "snote" }, "You already have ⭐⭐⭐ here — try another unit for more stars!");
   return h("div", { class: "snote" }, "Your best here: ", starRow(old), ` — beat it to win more stars`);
+}
+
+// ------------------------------------------------------------ 👤 the student's name (asked once, can be changed once)
+// Sent with every result so the teacher sees real names; the teacher can still correct them in the Sheet.
+let NAME = null; // { first, last, changes }
+const fullName = () => NAME ? `${NAME.first} ${NAME.last}`.trim() : "";
+function askName(isChange) {
+  const tidy = v => v.trim().replace(/\s+/g, " ").replace(/[^\p{L}\p{M}ʻʼ'’\- ]/gu, "").slice(0, 25);
+  const cap = v => v.charAt(0).toUpperCase() + v.slice(1);
+  const field = (ph, val, hint) => h("input", { class: "answer", placeholder: ph, maxlength: "25", value: val || "",
+    autocomplete: "off", autocapitalize: "words", enterkeyhint: hint });
+  const first = field("First name · Ism", NAME && NAME.first, "next");
+  const last = field("Surname · Familiya", NAME && NAME.last, "done");
+  const save = () => {
+    const f = cap(tidy(first.value)), l = cap(tidy(last.value));
+    if (f.length < 2) { animate(first, "shake"); return toast("Write your first name · Ismingizni yozing"); }
+    if (l.length < 2) { animate(last, "shake"); return toast("Write your surname · Familiyangizni yozing"); }
+    if (NAME && f === NAME.first && l === NAME.last) return home();
+    NAME = { first: f, last: l, changes: NAME ? (NAME.changes || 0) + 1 : 0 };
+    Store.set("name", JSON.stringify(NAME));
+    haptic("success");
+    toast(`Nice to meet you, ${f}! 👋`);
+    home();
+  };
+  first.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); last.focus(); } });
+  last.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); save(); } });
+  mount(h("div", {},
+    isChange ? topBar("✏️ Change your name", home) : null,
+    h("div", { class: "card tut" },
+      h("div", { class: "tut-ic" }, "👋"),
+      h("div", { class: "big" }, "What's your name?"),
+      h("div", { class: "hint" }, "Ismingiz nima? Your teacher will see this name · Ustozingiz shu ismni koʻradi"),
+      first, last,
+      h("div", { class: "hint", style: "margin-top:12px" }, isChange
+        ? "⚠️ You can change your name only once · Ismni faqat bir marta oʻzgartirish mumkin"
+        : "Write your real name, please · Iltimos, haqiqiy ismingizni yozing")),
+    h("button", { class: "btn go", onclick: save }, "✔ Save · Saqlash")
+  ), isChange ? home : null);
+  setTimeout(() => { try { first.focus(); } catch (e) {} }, 300);
 }
 
 // ------------------------------------------------------------ courses and words
@@ -476,9 +518,14 @@ function home() {
      h("div", { class: "arrow" }, "›"));
   mount(h("div", {},
     h("div", { class: "hero" },
-      h("div", { class: "hello" }, user && user.first_name ? `Hi, ${user.first_name}! 👋` : "Hi! 👋"),
+      h("div", { class: "hello" }, NAME ? `Hi, ${NAME.first}! 👋` : user && user.first_name ? `Hi, ${user.first_name}! 👋` : "Hi! 👋"),
       h("div", { class: "sub" }, "Let's learn English words! · Keling, soʻz oʻrganamiz!"),
-      h("div", { class: "pill" }, `⭐ ${state.stars} stars`)),
+      h("div", { class: "pill" }, `⭐ ${state.stars} stars`),
+      NAME ? h("button", { class: "pill namebtn", onclick: () => {
+        haptic("tap");
+        if ((NAME.changes || 0) >= 1) return toast("Ask your teacher to change your name · Ismni ustozingiz oʻzgartiradi");
+        askName(true);
+      } }, `✏️ ${fullName()}`) : null),
     h("div", { class: "label" }, "CHOOSE A COURSE · KURSNI TANLANG"),
     COURSES.map(c => card(c)),
     others.length ? card({ id: "other", icon: "📦", name: "Other words", ds: others.join(" · "), color: "var(--teal)",
@@ -1093,13 +1140,14 @@ function intro(game) {
 
 // ------------------------------------------------------------ start
 (async function start() {
-  const [data, verbs, best, old] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars")]);
+  const [data, verbs, best, old, name] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars"), Store.get("name")]);
   DATA = data;
   VERBS = verbs;
   try { BEST = JSON.parse(best || "{}") || {}; } catch (e) { BEST = {}; }
   OLD_STARS = parseInt(old, 10) || 0; // the old "stars" total is read, never changed
   state.stars = totalStars();
-  home();
+  try { const n = JSON.parse(name || "null"); if (n && n.first) NAME = n; } catch (e) {}
+  if (NAME) home(); else askName(false); // first time: ask the student's name before anything else
 })();
 </script>
 </body>
