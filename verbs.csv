@@ -1,4 +1,31 @@
 ﻿level,uzbek,infinitive,past simple,past participle
+A1,boʻlmoq,be,was/were,
+A1,sindirmoq,break,broke,
+A1,sotib olmoq,buy,bought,
+A1,qila olmoq (-a olmoq),can,could,
+A1,kelmoq,come,came,
+A1,ichmoq,drink,drank,
+A1,haydamoq (mashina),drive,drove,
+A1,yemoq,eat,ate,
+A1,"yiqilmoq, tushmoq",fall,fell,
+A1,unutmoq,forget,forgot,
+A1,"qoʻlga kiritmoq, olmoq",get,got,
+A1,bermoq,give,gave,
+A1,bormoq,go,went,
+A1,ega boʻlmoq (bor boʻlmoq),have,had,
+A1,bilmoq,know,knew,
+A1,oʻrganmoq,learn,learnt/learned,
+A1,"tark etmoq, ketmoq",leave,left,
+A1,yoʻqotmoq,lose,lost,
+A1,uchrashmoq,meet,met,
+A1,oʻqimoq,read,read,
+A1,"minmoq (otga, velosipedga)",ride,rode,
+A1,aytmoq,say,said,
+A1,koʻrmoq,see,saw,
+A1,sotmoq,sell,sold,
+A1,uxlamoq,sleep,slept,
+A1,gapirmoq,speak,spoke,
+A1,"olib ketmoq, olmoq",take,took,
 A2,boʻlmoq,be,was/were,been
 A2,"aylanmoq, boʻlib qolmoq",become,became,become
 A2,boshlamoq,begin,began,begun
@@ -59,3 +86,72 @@ A2,tushunmoq,understand,understood,understood
 A2,kiymoq (kiyim),wear,wore,worn
 A2,"yutmoq, gʻolib boʻlmoq",win,won,won
 A2,yozmoq,write,wrote,written
+B1,boʻlmoq,be,was/were,been
+B1,"aylanmoq, boʻlib qolmoq",become,became,become
+B1,boshlamoq,begin,began,begun
+B1,sindirmoq,break,broke,broken
+B1,olib kelmoq,bring,brought,brought
+B1,qurmoq,build,built,built
+B1,sotib olmoq,buy,bought,bought
+B1,qila olmoq (-a olmoq),can,could,been able to
+B1,"tutmoq, ushlamoq",catch,caught,caught
+B1,tanlamoq,choose,chose,chosen
+B1,kelmoq,come,came,come
+B1,narxi boʻlmoq (qancha turadi),cost,cost,cost
+B1,kesmoq,cut,cut,cut
+B1,qilmoq,do,did,done
+B1,ichmoq,drink,drank,drunk
+B1,haydamoq (mashina),drive,drove,driven
+B1,yemoq,eat,ate,eaten
+B1,"yiqilmoq, tushmoq",fall,fell,fallen
+B1,his qilmoq,feel,felt,felt
+B1,"urishmoq, jang qilmoq",fight,fought,fought
+B1,topmoq,find,found,found
+B1,uchmoq,fly,flew,flown
+B1,unutmoq,forget,forgot,forgotten
+B1,muzlamoq,freeze,froze,frozen
+B1,"qoʻlga kiritmoq, olmoq",get,got,got
+B1,bermoq,give,gave,given
+B1,bormoq,go,went,gone/been
+B1,oʻsmoq,grow,grew,grown
+B1,ega boʻlmoq (bor boʻlmoq),have,had,had
+B1,eshitmoq,hear,heard,heard
+B1,urmoq,hit,hit,hit
+B1,saqlamoq,keep,kept,kept
+B1,bilmoq,know,knew,known
+B1,oʻrganmoq,learn,learnt/learned,learnt/learned
+B1,"tark etmoq, ketmoq",leave,left,left
+B1,qarzga bermoq,lend,lent,lent
+B1,ruxsat bermoq,let,let,let
+B1,yoʻqotmoq,lose,lost,lost
+B1,"yasamoq, tayyorlamoq",make,made,made
+B1,uchrashmoq,meet,met,met
+B1,toʻlamoq,pay,paid,paid
+B1,qoʻymoq,put,put,put
+B1,oʻqimoq,read,read,read
+B1,"minmoq (otga, velosipedga)",ride,rode,ridden
+B1,"jiringlamoq, qoʻngʻiroq qilmoq",ring,rang,rung
+B1,yugurmoq,run,ran,run
+B1,aytmoq,say,said,said
+B1,koʻrmoq,see,saw,seen
+B1,sotmoq,sell,sold,sold
+B1,yubormoq,send,sent,sent
+B1,yopmoq,shut,shut,shut
+B1,kuylamoq,sing,sang,sung
+B1,oʻtirmoq,sit,sat,sat
+B1,uxlamoq,sleep,slept,slept
+B1,gapirmoq,speak,spoke,spoken
+B1,"sarflamoq (vaqt, pul)",spend,spent,spent
+B1,tik turmoq,stand,stood,stood
+B1,oʻgʻirlamoq,steal,stole,stolen
+B1,suzmoq,swim,swam,swum
+B1,"olib ketmoq, olmoq",take,took,taken
+B1,oʻrgatmoq,teach,taught,taught
+B1,"aytib bermoq, hikoya qilmoq",tell,told,told
+B1,oʻylamoq,think,thought,thought
+B1,"otmoq, uloqtirmoq",throw,threw,thrown
+B1,tushunmoq,understand,understood,understood
+B1,"uygʻonmoq, uygʻotmoq",wake,woke,woken
+B1,kiymoq (kiyim),wear,wore,worn
+B1,"yutmoq, gʻolib boʻlmoq",win,won,won
+B1,yozmoq,write,wrote,written

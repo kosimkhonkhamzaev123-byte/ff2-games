@@ -496,7 +496,7 @@ function level() {
         state.unit = "all";
         direction(g);
       },
-    }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, g.name), h("div", { class: "ds" }, g.desc)))))
+    }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, gameName(g)), h("div", { class: "ds" }, gameDesc(g))))))
   ), () => course(c));
 }
 
@@ -814,7 +814,8 @@ function parseVerbs(text) {
   for (const line of rows.slice(1)) {
     const f = split(line);
     const lv = levelKey(il >= 0 ? f[il] : "Other") || "Other";
-    const v = { uz: f[iz], forms: [f[i1], f[i2], f[i3]] };
+    const v = { uz: f[iz], forms: [f[i1], f[i2]] };
+    if (f[i3]) v.forms.push(f[i3]); // A1 lists only infinitive + past simple
     if (!v.uz || v.forms.some(x => !x)) continue;
     if (!data.has(lv)) data.set(lv, []);
     data.get(lv).push(v);
@@ -829,6 +830,11 @@ async function loadVerbs() {
   return new Map();
 }
 const levelVerbs = () => VERBS.get(state.level) || [];
+const verbForms = () => Math.min(3, ...levelVerbs().map(v => v.forms.length)); // 2 for A1, 3 for A2/B1
+const gameName = g => g.verbs ? `${verbForms()} Forms` : g.name;
+const gameDesc = g => g.verbs ? "Irregular verbs · " + ["V1", "V2", "V3"].slice(0, verbForms()).join(" ") : g.desc;
+// How a form is shown to students (pronunciation hint where the spelling hides it)
+const showForm = (form, f) => f > 0 && form === "read" ? "read /red/" : form;
 // Spelling matters here (bought ≠ brought), so no "almost": only capitals, spaces and
 // "to" are ignored, and either form is fine where there are two (was/were, learnt/learned).
 function checkForm(typed, answer) {
@@ -843,17 +849,18 @@ function threeForms() {
   const game = GAMES[3];
   const verbs = levelVerbs();
   const qs = sample(verbs, Math.min(FORMS_LENGTH, verbs.length));
-  const marks = []; // per verb: [{ typed, ok }, x3]
+  const nf = verbForms(), last = nf - 1, names = FORM_NAMES.slice(0, nf);
+  const marks = []; // per verb: [{ typed, ok }, one per form]
   let i = 0, k = 0, done = false;
 
   // Built once; only the text changes, so the phone keyboard stays open between boxes.
   const scoreEl = h("div", { class: "score" });
   const barFill = h("i");
   const prompt = h("div", { class: "big" });
-  const boxes = FORM_NAMES.map((name, n) => {
+  const boxes = names.map((name, n) => {
     const input = h("input", {
       class: "answer form", type: "text", autocomplete: "off", autocorrect: "off", autocapitalize: "none",
-      spellcheck: "false", enterkeyhint: n < 2 ? "next" : "done", placeholder: `${n + 1}. ${name}`,
+      spellcheck: "false", enterkeyhint: n < last ? "next" : "done", placeholder: `${n + 1}. ${name}`,
     });
     const fix = h("div", { class: "fix" });
     input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
@@ -892,15 +899,15 @@ function threeForms() {
     checkBtn.disabled = skipBtn.disabled = true;
     const ok = result === "right";
     marks[i][k] = { typed: box.input.value.trim(), ok };
-    if (k < 2) box.input.readOnly = true; // the last box keeps focus so the keyboard stays up for the next verb
+    if (k < last) box.input.readOnly = true; // the last box keeps focus so the keyboard stays up for the next verb
     box.row.classList.remove("now");
     if (ok) { haptic("success"); box.input.classList.add("good"); animate(box.input, "pop"); }
     else {
       haptic("error"); box.input.classList.add("bad"); animate(box.input, "shake");
-      box.fix.textContent = `${timedOut ? "⏰ " : ""}✔ ${answer}`;
+      box.fix.textContent = `${timedOut ? "⏰ " : ""}✔ ${showForm(answer, k)}`;
     }
     scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${right()}`;
-    if (k < 2) {
+    if (k < last) {
       // Go straight to the next box (keeps the phone keyboard open) and restart the timer for it.
       k++;
       return activate();
@@ -913,42 +920,42 @@ function threeForms() {
     }, marks[i].every(m => m.ok) ? 1000 : 2200);
   };
   const finish = () => {
-    const total = qs.length * 3, score = right();
+    const total = qs.length * nf, score = right();
     const mistakes = [];
     qs.forEach((v, n) => marks[n].forEach((m, f) => {
       if (!m.ok) mistakes.push(f === 0 ? `${v.forms[0]} (V1)` : `${v.forms[0]}: ${v.forms[f]} (V${f + 1})`);
     }));
-    report("3 Forms", { score, total, mistakes, unit: "Irregular verbs", direction: "Uzbek → English" });
-    formsResults({ game, qs, marks, score, total });
+    report(`${nf} Forms`, { score, total, mistakes, unit: "Irregular verbs", direction: "Uzbek → English" });
+    formsResults({ game, qs, marks, score, total, nf });
   };
 
   mount(h("div", {},
     topBar(`🔁 ${levelLabel(state.level)} · Irregular verbs`, level, scoreEl),
     h("div", { class: "bar" }, barFill),
     timer.el,
-    h("div", { class: "card" }, h("div", { class: "flag" }, "🇺🇿 OʻZBEKCHA → 🇬🇧 3 FORMS"), prompt,
-      h("div", { class: "hint" }, "Write the 3 forms · 3 ta shaklini yozing")),
+    h("div", { class: "card" }, h("div", { class: "flag" }, `🇺🇿 OʻZBEKCHA → 🇬🇧 ${nf} FORMS`), prompt,
+      h("div", { class: "hint" }, `Write the ${nf} forms · ${nf} ta shaklini yozing`)),
     h("div", { class: "forms" }, boxes.map(b => b.row)),
     h("div", { class: "row" }, checkBtn, skipBtn)
   ), level);
   show();
 }
 
-function formsResults({ game, qs, marks, score, total }) {
+function formsResults({ game, qs, marks, score, total, nf }) {
   const stars = starsFor(score / total);
   addStars(stars);
   haptic(stars >= 2 ? "success" : "warning");
   if (stars === 3) confetti();
   const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
-  const byForm = FORM_NAMES.map((name, f) => h("div", { class: "fstat" },
+  const byForm = FORM_NAMES.slice(0, nf).map((name, f) => h("div", { class: "fstat" },
     h("b", {}, `${marks.filter(m => m[f].ok).length}/${qs.length}`), h("span", {}, name)));
   const rows = qs.map((v, n) => {
     const got = marks[n].filter(m => m.ok).length;
-    return h("div", { class: "vrow" + (got === 3 ? " all" : "") },
+    return h("div", { class: "vrow" + (got === nf ? " all" : "") },
       h("div", { class: "vuz" }, v.uz),
       h("div", { class: "vforms" }, v.forms.map((form, f) => h("span", { class: marks[n][f].ok ? "ok" : "no" },
-        (marks[n][f].ok ? "✅ " : "❌ ") + form))),
-      h("div", { class: "vgot" }, `${got}/3`));
+        (marks[n][f].ok ? "✅ " : "❌ ") + showForm(form, f)))),
+      h("div", { class: "vgot" }, `${got}/${nf}`));
   });
   mount(h("div", {},
     topBar(`🔁 ${levelLabel(state.level)} · Irregular verbs`, level),
@@ -956,7 +963,7 @@ function formsResults({ game, qs, marks, score, total }) {
       h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
       h("div", { class: "big" }, `${score}/${total}`),
       h("div", { class: "hint" }, `verb forms right · ${Math.round(100 * score / total)}% · ${cheer}`),
-      h("div", { class: "fstats" }, byForm),
+      h("div", { class: "fstats", style: `grid-template-columns:repeat(${nf},1fr)` }, byForm),
       h("div", { class: "vlist" }, rows),
       h("div", { class: "row" },
         h("button", { class: "btn", onclick: game.run }, "🔁 Play again"),
@@ -986,11 +993,11 @@ const TUTORIALS = {
     ["🟡", "One small spelling mistake = “Almost” (still correct)", "Bitta kichik imlo xatosi — “Almost” (baribir toʻgʻri)"],
     ["🔤", "Capital letters and oʻ / o' don't matter", "Katta-kichik harf va oʻ / o' farqi yoʻq"],
   ],
-  forms: n => [
+  forms: (n, nf = verbForms()) => [
     ["🇺🇿", `${n} verbs in Uzbek`, `Oʻzbek tilida ${n} ta feʼl`],
-    ["✍️", "Write the 3 forms, one box at a time", "3 ta shaklini birma-bir yozing", "demo"],
+    ["✍️", `Write the ${nf} forms, one box at a time`, `${nf} ta shaklini birma-bir yozing`, "demo"],
     ["⏰", `${FORM_SECONDS} seconds for each form — the timer starts again for every box`, `Har bir shaklga ${FORM_SECONDS} soniya — har bir katakda vaqt qaytadan boshlanadi`],
-    ["✅", `Every form is 1 point: ${n} verbs = ${n * 3} points`, `Har bir shakl — 1 ball: ${n} ta feʼl = ${n * 3} ball`],
+    ["✅", `Every form is 1 point: ${n} verbs = ${n * nf} points`, `Har bir shakl — 1 ball: ${n} ta feʼl = ${n * nf} ball`],
     ["❗", "Spelling must be exact (bought ≠ brought)", "Imlo aniq boʻlishi kerak (bought ≠ brought)"],
   ],
 };
@@ -1001,13 +1008,13 @@ function intro(game) {
   const d = DIRS[state.dir] || DIRS.en;
   const demo = () => h("div", { class: "demo" },
     h("span", { class: "duz" }, "bormoq"), h("span", { class: "darr" }, "→"),
-    ["go", "went", "gone"].map((w, i) => h("span", { class: "dbox", style: `animation-delay:${0.8 + i * 0.6}s` }, w)));
+    ["go", "went", "gone"].slice(0, verbForms()).map((w, i) => h("span", { class: "dbox", style: `animation-delay:${0.8 + i * 0.6}s` }, w)));
   const back = game.verbs ? level : () => direction(game);
   mount(h("div", {},
     topBar(`${game.icon} ${game.verbs ? levelLabel(state.level) + " · Irregular verbs" : unitTitle()}`, back),
     h("div", { class: "card tut" },
       h("div", { class: "tut-ic" }, game.icon),
-      h("div", { class: "big" }, game.name),
+      h("div", { class: "big" }, gameName(game)),
       h("div", { class: "hint" }, "How to play · Qanday oʻynaladi"),
       game.verbs ? null : h("div", { class: "flag", style: "margin-top:10px" }, d.label),
       h("ol", { class: "steps" }, steps.map(([ic, en, uz, extra], i) => h("li", { style: `animation-delay:${0.1 + i * 0.12}s` },
