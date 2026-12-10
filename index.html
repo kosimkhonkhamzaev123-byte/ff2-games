@@ -336,10 +336,11 @@ function report(activity, extra) {
 // Replaying a unit only adds stars when the student beats their own best there,
 // so the total grows by finishing new units and improving weak ones.
 let BEST = {};
+let OLD_STARS = 0; // stars won before the best-score system (kept so nobody loses them)
 const SCORED = ["quiz", "write", "forms"];
 const bestKey = (gameId, unit = state.unit, lvl = state.level) => `${lvl}|${gameId === "forms" ? "verbs" : unit}|${gameId}`;
 const bestOf = (gameId, unit, lvl) => BEST[bestKey(gameId, unit, lvl)] || 0;
-const totalStars = () => Object.values(BEST).reduce((a, b) => a + b, 0);
+const totalStars = () => OLD_STARS + Object.values(BEST).reduce((a, b) => a + b, 0);
 const levelStars = lvl => Object.entries(BEST).filter(([k]) => k.startsWith(lvl + "|")).reduce((a, [, v]) => a + v, 0);
 function saveBest(gameId, stars) {
   const key = bestKey(gameId), old = BEST[key] || 0;
@@ -1092,10 +1093,11 @@ function intro(game) {
 
 // ------------------------------------------------------------ start
 (async function start() {
-  const [data, verbs, best] = await Promise.all([loadWords(), loadVerbs(), Store.get("best")]);
+  const [data, verbs, best, old] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars")]);
   DATA = data;
   VERBS = verbs;
   try { BEST = JSON.parse(best || "{}") || {}; } catch (e) { BEST = {}; }
+  OLD_STARS = parseInt(old, 10) || 0; // the old "stars" total is read, never changed
   state.stars = totalStars();
   home();
 })();
