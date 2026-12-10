@@ -198,6 +198,19 @@
   body.kb .fnum { margin-top: 7px; width: 30px; height: 30px; }
   body.kb .feedback { margin-top: 6px; min-height: 22px; }
   body.kb .row { margin-top: 10px; }
+  /* Unit choice screen */
+  .ubtn { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card); border-radius: 18px;
+    padding: 14px; box-shadow: var(--shadow); border: 3px solid transparent; }
+  .ubtn:active { transform: scale(.97); }
+  .ubtn.all { margin-bottom: 12px; padding: 18px 16px; }
+  .ubtn.on { border-color: var(--purple); }
+  .ubtn .unum { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--bg); color: var(--purple);
+    display: grid; place-items: center; font-weight: 900; font-size: 22px; }
+  .ubtn.all .unum { background: #e9fbf6; }
+  .ubtn .utx { display: flex; flex-direction: column; min-width: 0; }
+  .ubtn .utx b { font-size: 17px; }
+  .ubtn .utx small { color: var(--muted); font-size: 13px; }
+  .ugrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 </style>
 </head>
 <body>
@@ -470,37 +483,52 @@ const DIRS = {
   uz: { from: "uz", to: "en", label: "🇺🇿 Uzbek → 🇬🇧 English", fromName: "🇺🇿 OʻZBEKCHA", toName: "🇬🇧 ENGLISH", ask: "What is it in English? · Inglizchasi qanday?" },
 };
 function level() {
-  const units = levelUnits(state.level);
   const c = courseOf(state.level) || { name: "Other words", icon: "📦", levels: [...DATA.keys()].filter(k => !courseOf(k)).map(k => [k, k]) };
-  const chip = (key, label) => h("button", {
-    class: "chip" + (state.unit === key ? " on" : ""),
-    onclick: () => { haptic("tap"); state.unit = key; level(); },
-  }, label);
   mount(h("div", {},
     topBar(levelLabel(state.level), () => course(c)),
-    units.length > 1 || (units[0] && units[0].name) ? [
-      h("div", { class: "label" }, "CHOOSE A UNIT · BOʻLIMNI TANLANG"),
-      h("div", { class: "chips" },
-        units.length > 1 ? chip("all", `🌍 All units · ${levelWords(state.level).length}`) : null,
-        units.map((u, i) => chip(String(i), `${u.title} · ${u.words.length}`))),
-    ] : null,
-    h("div", { class: "label" }, "PRACTISE · MASHQ QILING"),
+    h("div", { class: "label" }, "CHOOSE A GAME · OʻYINNI TANLANG"),
     h("div", { class: "grid" }, GAMES.filter(g => !g.verbs || levelVerbs().length).map(g => h("button", {
       class: "tile" + (g.wide ? " wide" : ""), style: `--c:${g.color}`,
       onclick: () => {
         haptic("tap");
-        if (g.verbs) return intro(g); // uses the level's verb list, not the unit words
-        if (unitWords().length < g.min) return toast("This unit needs more words for this game");
+        if (g.verbs) return intro(g); // uses the level's verb list, not the units
+        if (hasUnits()) return unitPick(g);
+        state.unit = "all";
         direction(g);
       },
     }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, g.name), h("div", { class: "ds" }, g.desc)))))
   ), () => course(c));
 }
 
+// Unit: after the game, choose one unit or all units
+const hasUnits = () => { const u = levelUnits(state.level); return u.length > 1 || !!(u[0] && u[0].name); };
+function unitPick(game) {
+  const units = levelUnits(state.level);
+  const pick = (key, words) => () => {
+    haptic("tap");
+    if (words < game.min) return toast("This unit needs more words for this game");
+    state.unit = key;
+    direction(game);
+  };
+  const all = levelWords(state.level).length;
+  mount(h("div", {},
+    topBar(`${game.icon} ${game.name} · ${levelLabel(state.level)}`, level),
+    h("div", { class: "label" }, "CHOOSE A UNIT · BOʻLIMNI TANLANG"),
+    units.length > 1 ? h("button", { class: "ubtn all" + (state.unit === "all" ? " on" : ""), onclick: pick("all", all) },
+      h("span", { class: "unum" }, "🌍"), h("span", { class: "utx" }, h("b", {}, "All units · Barcha boʻlimlar"), h("small", {}, `${all} words · soʻz`))) : null,
+    h("div", { class: "ugrid" }, units.map((u, i) => {
+      const num = (u.title.match(/\d+/) || [""])[0];
+      return h("button", { class: "ubtn" + (state.unit === String(i) ? " on" : ""), onclick: pick(String(i), u.words.length) },
+        h("span", { class: "unum" }, num || "📘"),
+        h("span", { class: "utx" }, h("b", {}, u.title), h("small", {}, `${u.words.length} words`)));
+    }))
+  ), level);
+}
+
 // Direction: English → Uzbek or Uzbek → English
 function direction(game) {
   mount(h("div", {},
-    topBar(`${game.icon} ${unitTitle()}`, level),
+    topBar(`${game.icon} ${unitTitle()}`, hasUnits() ? () => unitPick(game) : level),
     h("div", { class: "label" }, "WHICH WAY? · QAYSI YOʻNALISH?"),
     h("div", { class: "opts" }, Object.entries(DIRS).map(([key, d]) => h("button", {
       class: "opt", style: "padding:24px 16px;font-size:21px",
