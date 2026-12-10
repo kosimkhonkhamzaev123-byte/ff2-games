@@ -211,6 +211,19 @@
   .ubtn .utx b { font-size: 17px; }
   .ubtn .utx small { color: var(--muted); font-size: 13px; }
   .ugrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  /* ⭐ star map */
+  .srow, .ustars { white-space: nowrap; }
+  .srow .off, .ustars .off { color: #c9c5e0; }
+  .ustars { font-size: 13px; letter-spacing: 1px; margin-top: 3px; }
+  .ubtn.done3 { background: #f2fcf8; }
+  .tstars { margin-left: auto; align-self: flex-start; font-size: 13px; font-weight: 800; color: #7b5d00;
+    background: #fff4cf; padding: 3px 8px; border-radius: 99px; white-space: nowrap; }
+  .tile { position: relative; }
+  .tile:not(.wide) .tstars { position: absolute; top: 10px; right: 10px; }
+  .lstars { font-size: 13px; font-weight: 800; margin-top: 4px; opacity: .9; }
+  .maphint { color: var(--muted); font-size: 13px; margin: -4px 2px 12px; }
+  .snote { margin-top: 10px; font-weight: 700; color: var(--muted); font-size: 15px; }
+  .snote.new { color: #b07d00; font-size: 18px; animation: pop .5s ease-out; }
 </style>
 </head>
 <body>
@@ -319,7 +332,29 @@ function report(activity, extra) {
       .catch(() => {});
   } catch (e) {}
 }
-function addStars(n) { state.stars += n; Store.set("stars", String(state.stars)); }
+// ------------------------------------------------------------ ⭐ stars: best result per level / unit / game (max 3 each)
+// Replaying a unit only adds stars when the student beats their own best there,
+// so the total grows by finishing new units and improving weak ones.
+let BEST = {};
+const SCORED = ["quiz", "write", "forms"];
+const bestKey = (gameId, unit = state.unit, lvl = state.level) => `${lvl}|${gameId === "forms" ? "verbs" : unit}|${gameId}`;
+const bestOf = (gameId, unit, lvl) => BEST[bestKey(gameId, unit, lvl)] || 0;
+const totalStars = () => Object.values(BEST).reduce((a, b) => a + b, 0);
+const levelStars = lvl => Object.entries(BEST).filter(([k]) => k.startsWith(lvl + "|")).reduce((a, [, v]) => a + v, 0);
+function saveBest(gameId, stars) {
+  const key = bestKey(gameId), old = BEST[key] || 0;
+  if (stars > old) { BEST[key] = stars; Store.set("best", JSON.stringify(BEST)); }
+  state.stars = totalStars();
+  return { old, gained: Math.max(0, stars - old) };
+}
+// "⭐⭐☆" with the empty stars greyed out
+const starRow = (n, cls = "srow") => h("span", { class: cls }, "⭐".repeat(n), h("span", { class: "off" }, "☆".repeat(3 - n)));
+// What the result screen says about stars
+function starNote({ old, gained }, stars) {
+  if (gained) return h("div", { class: "snote new" }, `+${gained} new ⭐ · Total: ${state.stars} ⭐`);
+  if (old === 3) return h("div", { class: "snote" }, "You already have ⭐⭐⭐ here — try another unit for more stars!");
+  return h("div", { class: "snote" }, "Your best here: ", starRow(old), ` — beat it to win more stars`);
+}
 
 // ------------------------------------------------------------ courses and words
 const COURSES = [
@@ -465,7 +500,8 @@ function course(c) {
           state.level = key; state.unit = levelUnits(key).length > 1 ? "all" : "0";
           level();
         },
-      }, h("div", { class: "big" }, label), h("div", { class: "cnt" }, n ? `${n} words` : "Coming soon"));
+      }, h("div", { class: "big" }, label), h("div", { class: "cnt" }, n ? `${n} words` : "Coming soon"),
+         n ? h("div", { class: "lstars" }, `⭐ ${levelStars(key)}`) : null);
     }))
   ), home);
 }
@@ -496,8 +532,17 @@ function level() {
         state.unit = "all";
         direction(g);
       },
-    }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, gameName(g)), h("div", { class: "ds" }, gameDesc(g))))))
+    }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, gameName(g)), h("div", { class: "ds" }, gameDesc(g))),
+       SCORED.includes(g.id) ? h("div", { class: "tstars" }, gameStars(g)) : null)))
   ), () => course(c));
+}
+
+// "⭐ 7/39": stars collected in this game on this level, out of the stars available
+function gameStars(g) {
+  if (g.verbs) return `⭐ ${bestOf("forms")}/3`;
+  const units = levelUnits(state.level);
+  const keys = units.map((u, i) => String(i)).concat(units.length > 1 ? ["all"] : []);
+  return `⭐ ${keys.reduce((a, k) => a + bestOf(g.id, k), 0)}/${keys.length * 3}`;
 }
 
 // Unit: after the game, choose one unit or all units
@@ -511,16 +556,19 @@ function unitPick(game) {
     direction(game);
   };
   const all = levelWords(state.level).length;
+  const scored = SCORED.includes(game.id);
+  const stars = key => scored ? starRow(bestOf(game.id, key), "ustars") : null;
   mount(h("div", {},
-    topBar(`${game.icon} ${game.name} · ${levelLabel(state.level)}`, level),
+    topBar(`${game.icon} ${game.name} · ${levelLabel(state.level)}`, level, scored ? h("div", { class: "score" }, gameStars(game)) : null),
     h("div", { class: "label" }, "CHOOSE A UNIT · BOʻLIMNI TANLANG"),
+    scored ? h("div", { class: "maphint" }, "⭐ Up to 3 stars in every unit — only your best result counts · Har bir boʻlimda 3 tagacha yulduz") : null,
     units.length > 1 ? h("button", { class: "ubtn all" + (state.unit === "all" ? " on" : ""), onclick: pick("all", all) },
-      h("span", { class: "unum" }, "🌍"), h("span", { class: "utx" }, h("b", {}, "All units · Barcha boʻlimlar"), h("small", {}, `${all} words · soʻz`))) : null,
+      h("span", { class: "unum" }, "🌍"), h("span", { class: "utx" }, h("b", {}, "All units · Barcha boʻlimlar"), h("small", {}, `${all} words · soʻz`), stars("all"))) : null,
     h("div", { class: "ugrid" }, units.map((u, i) => {
       const num = (u.title.match(/\d+/) || [""])[0];
       return h("button", { class: "ubtn" + (state.unit === String(i) ? " on" : ""), onclick: pick(String(i), u.words.length) },
         h("span", { class: "unum" }, num || "📘"),
-        h("span", { class: "utx" }, h("b", {}, u.title), h("small", {}, `${u.words.length} words`)));
+        h("span", { class: "utx" }, h("b", {}, u.title), h("small", {}, `${u.words.length} words`), stars(String(i))));
     }))
   ), level);
 }
@@ -539,7 +587,7 @@ function direction(game) {
 
 function starsFor(ratio) { return ratio >= .9 ? 3 : ratio >= .7 ? 2 : ratio >= .5 ? 1 : 0; }
 function results({ game, line, stars, mistakes }) {
-  addStars(stars);
+  const won = saveBest(game.id, stars);
   haptic(stars >= 2 ? "success" : "warning");
   if (stars === 3) confetti();
   const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
@@ -549,6 +597,7 @@ function results({ game, line, stars, mistakes }) {
       h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
       h("div", { class: "big" }, line),
       h("div", { class: "hint" }, cheer),
+      starNote(won, stars),
       mistakes && mistakes.length ? h("div", { class: "list" },
         h("div", { style: "font-weight:800" }, "📌 Words to practise:"),
         mistakes.map(w => h("div", {}, `${w.en} = ${w.uz}`))) : null,
@@ -943,7 +992,7 @@ function threeForms() {
 
 function formsResults({ game, qs, marks, score, total, nf }) {
   const stars = starsFor(score / total);
-  addStars(stars);
+  const won = saveBest(game.id, stars);
   haptic(stars >= 2 ? "success" : "warning");
   if (stars === 3) confetti();
   const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
@@ -963,6 +1012,7 @@ function formsResults({ game, qs, marks, score, total, nf }) {
       h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
       h("div", { class: "big" }, `${score}/${total}`),
       h("div", { class: "hint" }, `verb forms right · ${Math.round(100 * score / total)}% · ${cheer}`),
+      starNote(won, stars),
       h("div", { class: "fstats", style: `grid-template-columns:repeat(${nf},1fr)` }, byForm),
       h("div", { class: "vlist" }, rows),
       h("div", { class: "row" },
@@ -1042,10 +1092,11 @@ function intro(game) {
 
 // ------------------------------------------------------------ start
 (async function start() {
-  const [data, verbs, stars] = await Promise.all([loadWords(), loadVerbs(), Store.get("stars")]);
+  const [data, verbs, best] = await Promise.all([loadWords(), loadVerbs(), Store.get("best")]);
   DATA = data;
   VERBS = verbs;
-  state.stars = parseInt(stars, 10) || 0;
+  try { BEST = JSON.parse(best || "{}") || {}; } catch (e) { BEST = {}; }
+  state.stars = totalStars();
   home();
 })();
 </script>
