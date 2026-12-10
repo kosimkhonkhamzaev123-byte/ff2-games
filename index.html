@@ -163,6 +163,41 @@
   .vgot { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-weight: 900; font-size: 18px; }
   .vforms { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 14px; }
   .vforms .no { color: var(--red); font-weight: 700; }
+  /* 📖 How to play */
+  .tut .tut-ic { font-size: 54px; line-height: 1; animation: bob 1.6s ease-in-out infinite; }
+  .tut .big { margin-top: 6px; }
+  .steps { list-style: none; padding: 0; margin: 18px 0 0; text-align: left; display: grid; gap: 12px; }
+  .steps li { display: flex; gap: 12px; align-items: flex-start; opacity: 0; animation: rise .4s ease-out forwards; }
+  .steps .sic { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--bg); display: grid; place-items: center; font-size: 22px; }
+  .steps b { display: block; font-size: 16px; }
+  .steps .uz { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .btn.go { display: block; width: 100%; margin-top: 18px; padding: 18px; font-size: 20px; background: var(--green);
+    animation: glow 1.8s ease-in-out infinite; }
+  .demo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-weight: 800; }
+  .demo .duz { background: var(--bg); padding: 6px 10px; border-radius: 10px; }
+  .demo .darr { color: var(--muted); }
+  .demo .dbox { border: 2px solid var(--green); background: #dff8ef; padding: 4px 10px; border-radius: 10px; opacity: 0;
+    animation: rise .35s ease-out forwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-6deg); } }
+  @keyframes glow { 50% { box-shadow: 0 0 0 6px rgba(0, 184, 148, .25), var(--shadow); } }
+  /* Typing games: timer stays on top; with the keyboard open everything gets compact */
+  .timer.ontop { position: sticky; top: 6px; z-index: 5; margin: 0 0 14px; }
+  .timer.ontop + .card { margin-top: 0; }
+  body.kb #app { padding-top: 8px; }
+  body.kb .bar { display: none; }
+  body.kb .timer.ontop { padding: 6px 12px; margin-bottom: 8px; }
+  body.kb .timer.ontop .clock { font-size: 22px; }
+  body.kb .timer.ontop .secs { font-size: 20px; }
+  body.kb .card { padding: 10px 14px; border-radius: 18px; }
+  body.kb .card .big { font-size: 24px; }
+  body.kb .card .hint, body.kb .card .flag { display: none; }
+  body.kb .answer { margin-top: 10px; padding: 11px; }
+  body.kb .forms { margin-top: 10px; gap: 6px; }
+  body.kb .answer.form { margin-top: 0; padding: 9px; font-size: 18px; }
+  body.kb .fnum { margin-top: 7px; width: 30px; height: 30px; }
+  body.kb .feedback { margin-top: 6px; min-height: 22px; }
+  body.kb .row { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -454,7 +489,7 @@ function level() {
       class: "tile" + (g.wide ? " wide" : ""), style: `--c:${g.color}`,
       onclick: () => {
         haptic("tap");
-        if (g.verbs) return g.run(); // uses the level's verb list, not the unit words
+        if (g.verbs) return intro(g); // uses the level's verb list, not the unit words
         if (unitWords().length < g.min) return toast("This unit needs more words for this game");
         direction(g);
       },
@@ -469,7 +504,7 @@ function direction(game) {
     h("div", { class: "label" }, "WHICH WAY? · QAYSI YOʻNALISH?"),
     h("div", { class: "opts" }, Object.entries(DIRS).map(([key, d]) => h("button", {
       class: "opt", style: "padding:24px 16px;font-size:21px",
-      onclick: () => { haptic("tap"); state.dir = key; game.run(); },
+      onclick: () => { haptic("tap"); state.dir = key; intro(game); },
     }, d.label)))
   ), level);
 }
@@ -670,6 +705,7 @@ function writeIt() {
   const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, "✔ Check");
   const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, "🤷 I don't know");
   const timer = makeTimer(WRITE_SECONDS, () => submit(true, true));
+  timer.el.classList.add("ontop"); // typing games: timer on top, so the phone keyboard can't cover it
   input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
 
   const show = () => {
@@ -715,11 +751,11 @@ function writeIt() {
   mount(h("div", {},
     topBar(`✍️ ${unitTitle()}`, level, scoreEl),
     h("div", { class: "bar" }, barFill),
+    timer.el,
     h("div", { class: "card" }, flag, prompt, h("div", { class: "hint" }, d.ask)),
     input,
-    h("div", { class: "row" }, checkBtn, skipBtn),
-    timer.el,
-    note
+    note,
+    h("div", { class: "row" }, checkBtn, skipBtn)
   ), level);
   show();
 }
@@ -799,6 +835,7 @@ function threeForms() {
   const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, "✔ Check");
   const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, "🤷 I don't know");
   const timer = makeTimer(FORM_SECONDS, () => submit(true, true));
+  timer.el.classList.add("ontop");
   const right = () => marks.flat().filter(m => m.ok).length;
 
   const activate = () => {
@@ -836,11 +873,9 @@ function threeForms() {
     }
     scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${right()}`;
     if (k < 2) {
-      // Move the cursor to the next box straight away (keeps the phone keyboard open); the timer restarts a moment later.
+      // Go straight to the next box (keeps the phone keyboard open) and restart the timer for it.
       k++;
-      boxes[k].input.readOnly = false;
-      try { boxes[k].input.focus({ preventScroll: true }); } catch (e) {}
-      return setTimeout(() => { if (boxes[k].input.isConnected) activate(); }, ok ? 250 : 900);
+      return activate();
     }
     setTimeout(() => {
       if (!prompt.isConnected) return; // left the screen
@@ -862,11 +897,11 @@ function threeForms() {
   mount(h("div", {},
     topBar(`🔁 ${levelLabel(state.level)} · Irregular verbs`, level, scoreEl),
     h("div", { class: "bar" }, barFill),
+    timer.el,
     h("div", { class: "card" }, h("div", { class: "flag" }, "🇺🇿 OʻZBEKCHA → 🇬🇧 3 FORMS"), prompt,
       h("div", { class: "hint" }, "Write the 3 forms · 3 ta shaklini yozing")),
     h("div", { class: "forms" }, boxes.map(b => b.row)),
-    h("div", { class: "row" }, checkBtn, skipBtn),
-    timer.el
+    h("div", { class: "row" }, checkBtn, skipBtn)
   ), level);
   show();
 }
@@ -900,6 +935,75 @@ function formsResults({ game, qs, marks, score, total }) {
         h("button", { class: "btn light", onclick: level }, "⬅️ Back")))
   ), level);
 }
+
+// ------------------------------------------------------------ 📖 "How to play" screen before every game
+const TUTORIALS = {
+  flash: () => [
+    ["👀", "You see a word", "Soʻzni koʻrasiz"],
+    ["👆", "Tap the card to see the translation", "Tarjimasini koʻrish uchun kartani bosing"],
+    ["▶️", "Next ▶ and ◀ Back to move, 🔀 to shuffle", "Keyingi ▶ va ◀ Orqaga tugmalari, 🔀 aralashtirish"],
+    ["😌", "No timer and no score — just learn", "Vaqt ham, ball ham yoʻq — shunchaki oʻrganing"],
+  ],
+  quiz: n => [
+    ["📝", `${n} questions`, `${n} ta savol`],
+    ["👆", "Choose the right answer from 4 options", "4 ta javobdan toʻgʻrisini tanlang"],
+    ["⏰", `${QUIZ_SECONDS} seconds for each question — watch the fire 🔥`, `Har bir savolga ${QUIZ_SECONDS} soniya — olovga qarang 🔥`],
+    ["❌", "No answer in time = a mistake", "Vaqtida javob bermasangiz — xato hisoblanadi"],
+    ["⭐", "At the end: your score and words to practise", "Oxirida: natijangiz va takrorlash kerak boʻlgan soʻzlar"],
+  ],
+  write: n => [
+    ["✍️", `${n} words — type the translation`, `${n} ta soʻz — tarjimasini yozing`],
+    ["⌨️", "Press Enter or ✔ Check. Don't know? Tap 🤷", "Enter yoki ✔ Check ni bosing. Bilmasangiz — 🤷 ni bosing"],
+    ["⏰", `${WRITE_SECONDS} seconds for each word`, `Har bir soʻzga ${WRITE_SECONDS} soniya`],
+    ["🟡", "One small spelling mistake = “Almost” (still correct)", "Bitta kichik imlo xatosi — “Almost” (baribir toʻgʻri)"],
+    ["🔤", "Capital letters and oʻ / o' don't matter", "Katta-kichik harf va oʻ / o' farqi yoʻq"],
+  ],
+  forms: n => [
+    ["🇺🇿", `${n} verbs in Uzbek`, `Oʻzbek tilida ${n} ta feʼl`],
+    ["✍️", "Write the 3 forms, one box at a time", "3 ta shaklini birma-bir yozing", "demo"],
+    ["⏰", `${FORM_SECONDS} seconds for each form — the timer starts again for every box`, `Har bir shaklga ${FORM_SECONDS} soniya — har bir katakda vaqt qaytadan boshlanadi`],
+    ["✅", `Every form is 1 point: ${n} verbs = ${n * 3} points`, `Har bir shakl — 1 ball: ${n} ta feʼl = ${n * 3} ball`],
+    ["❗", "Spelling must be exact (bought ≠ brought)", "Imlo aniq boʻlishi kerak (bought ≠ brought)"],
+  ],
+};
+function intro(game) {
+  const n = game.verbs ? Math.min(FORMS_LENGTH, levelVerbs().length)
+    : Math.min(QUIZ_LENGTH, unitWords().length);
+  const steps = (TUTORIALS[game.id] || (() => []))(n);
+  const d = DIRS[state.dir] || DIRS.en;
+  const demo = () => h("div", { class: "demo" },
+    h("span", { class: "duz" }, "bormoq"), h("span", { class: "darr" }, "→"),
+    ["go", "went", "gone"].map((w, i) => h("span", { class: "dbox", style: `animation-delay:${0.8 + i * 0.6}s` }, w)));
+  const back = game.verbs ? level : () => direction(game);
+  mount(h("div", {},
+    topBar(`${game.icon} ${game.verbs ? levelLabel(state.level) + " · Irregular verbs" : unitTitle()}`, back),
+    h("div", { class: "card tut" },
+      h("div", { class: "tut-ic" }, game.icon),
+      h("div", { class: "big" }, game.name),
+      h("div", { class: "hint" }, "How to play · Qanday oʻynaladi"),
+      game.verbs ? null : h("div", { class: "flag", style: "margin-top:10px" }, d.label),
+      h("ol", { class: "steps" }, steps.map(([ic, en, uz, extra], i) => h("li", { style: `animation-delay:${0.1 + i * 0.12}s` },
+        h("span", { class: "sic" }, ic),
+        h("div", {}, h("b", {}, en), h("div", { class: "uz" }, uz), extra === "demo" ? demo() : null))))),
+    h("button", { class: "btn go", onclick: () => { haptic("success"); game.run(); } }, "▶ Start · Boshlash")
+  ), back);
+}
+
+// When the phone keyboard is open the screen gets much shorter: shrink the word card so the
+// timer, the word and the answer boxes all stay visible above the keyboard.
+(function watchKeyboard() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  let tallest = vv.height;
+  const check = () => {
+    tallest = Math.max(tallest, vv.height);
+    const open = vv.height < tallest * 0.78 && document.activeElement && document.activeElement.tagName === "INPUT";
+    document.body.classList.toggle("kb", open);
+  };
+  vv.addEventListener("resize", check);
+  document.addEventListener("focusin", () => setTimeout(check, 350));
+  document.addEventListener("focusout", () => setTimeout(check, 350));
+})();
 
 // ------------------------------------------------------------ start
 (async function start() {
