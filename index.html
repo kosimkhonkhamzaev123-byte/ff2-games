@@ -227,6 +227,42 @@
   /* 👤 name */
   .namebtn { margin-left: 8px; border: 0; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
   .tut .answer { margin-top: 12px; }
+  /* 📘 Grammar */
+  .gtopic { margin-bottom: 10px; }
+  .gtopic .unum { font-size: 15px; width: 50px; color: #00a8a3; background: #e3fbfa; }
+  .grule { text-align: left; }
+  .grule .gtitle { font-size: 24px; font-weight: 900; margin-top: 6px; }
+  .gpoints { padding-left: 20px; margin: 14px 0; display: grid; gap: 10px; }
+  .gpoints b { font-size: 16px; }
+  .gpoints .uz, .steps .uz { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .gtable { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 15px; }
+  .gtable th { background: #e3fbfa; text-align: left; padding: 8px; }
+  .gtable td { border-top: 1px solid var(--line); padding: 8px; font-weight: 700; }
+  .gex { background: var(--bg); border-radius: 16px; padding: 12px 14px; display: grid; gap: 6px; font-size: 16px; }
+  .gq { padding: 18px 16px; }
+  .gtype { color: #00a8a3; margin-bottom: 10px; }
+  .gprompt { font-size: 21px; font-weight: 800; line-height: 1.45; }
+  .gblank { display: inline-block; min-width: 64px; margin: 0 4px; border-bottom: 3px solid var(--purple); color: var(--purple); text-align: center; }
+  .ghint { color: var(--muted); font-weight: 700; font-size: 17px; }
+  .ghelp { font-size: 17px; color: var(--muted); }
+  .garea { margin-top: 14px; }
+  .oline { min-height: 62px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px; border-radius: 18px;
+    border: 3px dashed var(--line); background: var(--card); }
+  .oline.good { border: 3px solid var(--green); background: #dff8ef; }
+  .oline.bad { border: 3px solid var(--red); background: #fde4e1; }
+  .obank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+  .otile, .mword { background: var(--card); padding: 11px 14px; border-radius: 14px; font-size: 18px; font-weight: 800;
+    box-shadow: var(--shadow); border: 2px solid var(--line); }
+  .otile.in { background: #f1efff; border-color: var(--purple); }
+  .otile.used { visibility: hidden; }
+  .opunct { font-size: 22px; font-weight: 900; }
+  .mline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .mword:disabled { opacity: 1; color: var(--ink); }
+  .mword.target { border-color: #e0b100; background: #fff3cd; }
+  .mword.bad { border-color: var(--red); background: #fde4e1; }
+  .mword.fixed { border-color: var(--green); background: #dff8ef; }
+  .feedback.good { color: #08734f; }
+  .feedback.bad { color: #b23b2e; }
 </style>
 </head>
 <body>
@@ -340,13 +376,13 @@ function report(activity, extra) {
 // so the total grows by finishing new units and improving weak ones.
 let BEST = {};
 let OLD_STARS = 0; // stars won before the best-score system (kept so nobody loses them)
-const SCORED = ["quiz", "write", "forms"];
+const SCORED = ["quiz", "write", "forms", "grammar"];
 const bestKey = (gameId, unit = state.unit, lvl = state.level) => `${lvl}|${gameId === "forms" ? "verbs" : unit}|${gameId}`;
 const bestOf = (gameId, unit, lvl) => BEST[bestKey(gameId, unit, lvl)] || 0;
 const totalStars = () => OLD_STARS + Object.values(BEST).reduce((a, b) => a + b, 0);
 const levelStars = lvl => Object.entries(BEST).filter(([k]) => k.startsWith(lvl + "|")).reduce((a, [, v]) => a + v, 0);
-function saveBest(gameId, stars) {
-  const key = bestKey(gameId), old = BEST[key] || 0;
+function saveBest(gameId, stars, unit = state.unit) {
+  const key = bestKey(gameId, unit), old = BEST[key] || 0;
   if (stars > old) { BEST[key] = stars; Store.set("best", JSON.stringify(BEST)); }
   state.stars = totalStars();
   return { old, gained: Math.max(0, stars - old) };
@@ -561,6 +597,7 @@ const GAMES = [
   { id: "quiz", icon: "📝", name: "Quiz", desc: "Choose the answer", color: "var(--purple)", min: 2, run: quiz },
   { id: "write", icon: "✍️", name: "Write it", desc: "Type the answer", color: "var(--orange)", min: 1, run: writeIt },
   { id: "forms", icon: "🔁", name: "3 Forms", desc: "Irregular verbs · V1 V2 V3", color: "var(--pink)", wide: true, verbs: true, run: threeForms },
+  { id: "grammar", icon: "📘", name: "Grammar", desc: "Rules + 4 kinds of practice", color: "var(--teal)", wide: true, gram: true, run: () => grammarTopics() },
 ];
 const DIRS = {
   en: { from: "en", to: "uz", label: "🇬🇧 English → 🇺🇿 Uzbek", fromName: "🇬🇧 ENGLISH", toName: "🇺🇿 OʻZBEKCHA", ask: "What is it in Uzbek? · Oʻzbekchasi qanday?" },
@@ -571,11 +608,12 @@ function level() {
   mount(h("div", {},
     topBar(levelLabel(state.level), () => course(c)),
     h("div", { class: "label" }, "CHOOSE A GAME · OʻYINNI TANLANG"),
-    h("div", { class: "grid" }, GAMES.filter(g => !g.verbs || levelVerbs().length).map(g => h("button", {
+    h("div", { class: "grid" }, GAMES.filter(g => (!g.verbs || levelVerbs().length) && (!g.gram || gramTopics().length)).map(g => h("button", {
       class: "tile" + (g.wide ? " wide" : ""), style: `--c:${g.color}`,
       onclick: () => {
         haptic("tap");
         if (g.verbs) return intro(g); // uses the level's verb list, not the units
+        if (g.gram) return grammarTopics(); // grammar has its own list of topics
         if (hasUnits()) return unitPick(g);
         state.unit = "all";
         direction(g);
@@ -588,6 +626,7 @@ function level() {
 // "⭐ 7/39": stars collected in this game on this level, out of the stars available
 function gameStars(g) {
   if (g.verbs) return `⭐ ${bestOf("forms")}/3`;
+  if (g.gram) { const ts = gramTopics(); return `⭐ ${ts.reduce((a, t) => a + bestOf("grammar", t.id), 0)}/${ts.length * 3}`; }
   const units = levelUnits(state.level);
   const keys = units.map((u, i) => String(i)).concat(units.length > 1 ? ["all"] : []);
   return `⭐ ${keys.reduce((a, k) => a + bestOf(g.id, k), 0)}/${keys.length * 3}`;
@@ -1138,11 +1177,288 @@ function intro(game) {
   document.addEventListener("focusout", () => setTimeout(check, 350));
 })();
 
+// ------------------------------------------------------------ 📘 Grammar: rule card + mixed practice
+// grammar.json: { "A2": [ { id, unit, title, uz, points, examples, table, choose, order, fill, mistake } ] }
+// A round = 4 choose → 3 word order → 3 fill the gap → 2 find the mistake (easy → hard), picked at random.
+let GRAMMAR = {};
+async function loadGrammar() {
+  try {
+    const r = await fetch("grammar.json", { cache: "no-store" });
+    if (r.ok) return await r.json();
+  } catch (e) {}
+  return {};
+}
+const gramTopics = () => GRAMMAR[state.level] || [];
+const G_TYPES = {
+  choose: { icon: "👆", label: "Choose the answer", uz: "Toʻgʻri javobni tanlang", n: 4, sec: 12 },
+  order: { icon: "🧩", label: "Put the words in order", uz: "Soʻzlarni tartib bilan qoʻying", n: 3, sec: 30 },
+  fill: { icon: "✍️", label: "Write the missing word", uz: "Tushib qolgan soʻzni yozing", n: 3, sec: 20 },
+  mistake: { icon: "🔍", label: "Find and fix the mistake", uz: "Xatoni toping va tuzating", n: 2, sec: 25 },
+};
+const gnorm = v => String(v).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s*([.?!])+\s*$/, "")
+  .replace(/\s+/g, " ").replace(/\s+'/g, "'").trim();
+const capFirst = v => v.charAt(0).toUpperCase() + v.slice(1);
+const fillIn = (sentence, ans) => capFirst(sentence.replace("___", ans));
+const blankify = sentence => sentence.split("___").flatMap((part, k) => k ? [h("span", { class: "gblank" }, "?"), part] : [part]);
+// Word tiles for "put in order": the first word loses its capital letter (except I / I'm …, or when marked with ^)
+function orderParts(sentence) {
+  const keep = sentence.startsWith("^");
+  const s = sentence.replace(/^\^/, "");
+  const punct = s.slice(-1), words = s.slice(0, -1).split(" ");
+  const tiles = words.map((w, i) => i === 0 && !keep && !/^I($|')/.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w);
+  return { text: s, punct, tiles };
+}
+
+function grammarTopics() {
+  const game = GAMES.find(g => g.gram);
+  const topics = gramTopics();
+  const units = [...new Set(topics.map(t => t.unit))];
+  mount(h("div", {},
+    topBar(`📘 Grammar · ${levelLabel(state.level)}`, level, h("div", { class: "score" }, gameStars(game))),
+    h("div", { class: "maphint" }, "⭐ Up to 3 stars in every topic — only your best result counts · Har bir mavzuda 3 tagacha yulduz"),
+    units.map(u => [
+      h("div", { class: "label" }, `UNIT ${u} · ${u}-BOʻLIM`),
+      topics.filter(t => t.unit === u).map(t => h("button", {
+        class: "ubtn gtopic", onclick: () => { haptic("tap"); grammarTopic(t); },
+      }, h("span", { class: "unum" }, t.id),
+         h("span", { class: "utx" }, h("b", {}, t.title), h("small", {}, t.uz), starRow(bestOf("grammar", t.id), "ustars")))),
+    ]).flat(2)
+  ), level);
+}
+
+function grammarTopic(t) {
+  const table = t.table && t.table.length ? h("table", { class: "gtable" },
+    t.table.map((row, i) => h("tr", {}, row.map(c => h(i ? "td" : "th", {}, c))))) : null;
+  mount(h("div", {},
+    topBar(`📘 ${t.id} · ${t.title}`, grammarTopics, h("div", { class: "score" }, starRow(bestOf("grammar", t.id)))),
+    h("div", { class: "card grule" },
+      h("div", { class: "flag" }, "📖 RULE · QOIDA"),
+      h("div", { class: "gtitle" }, t.title),
+      h("div", { class: "hint" }, t.uz),
+      h("ul", { class: "gpoints" }, t.points.map(([en, uz]) => h("li", {}, h("b", {}, en), h("div", { class: "uz" }, uz)))),
+      table,
+      h("div", { class: "gex" }, h("div", { class: "flag" }, "EXAMPLES · MISOLLAR"), t.examples.map(e => h("div", {}, "• " + e)))),
+    h("div", { class: "card tut", style: "margin-top:14px" },
+      h("div", { class: "flag" }, "🎮 HOW TO PLAY · QANDAY OʻYNALADI"),
+      h("ol", { class: "steps" }, Object.values(G_TYPES).map((g, i) => h("li", { style: `animation-delay:${0.1 + i * 0.1}s` },
+        h("span", { class: "sic" }, g.icon),
+        h("div", {}, h("b", {}, `${g.n} × ${g.label}`), h("div", { class: "uz" }, `${g.uz} · ⏰ ${g.sec} s`))))),
+      h("div", { class: "hint", style: "margin-top:12px" }, "12 questions, 1 point each · 12 ta savol, har biri 1 ball")),
+    h("button", { class: "btn go", onclick: () => { haptic("success"); grammarPlay(t); } }, "▶ Start · Boshlash")
+  ), grammarTopics);
+}
+
+function grammarPlay(t) {
+  const qs = [];
+  Object.entries(G_TYPES).forEach(([type, cfg]) =>
+    sample(t[type] || [], Math.min(cfg.n, (t[type] || []).length)).forEach(q => qs.push({ type, q })));
+  let i = 0, score = 0, done = false, timer = null, onTimeout = () => {};
+  const wrong = [], perType = {};
+
+  // The frame is built once; only its parts change (the typing box stays, so the keyboard can stay open).
+  const scoreEl = h("div", { class: "score" });
+  const barFill = h("i");
+  const timerSlot = h("div");
+  const typeEl = h("div", { class: "flag gtype" });
+  const promptEl = h("div", { class: "gprompt" });
+  const area = h("div", { class: "garea" });
+  const note = h("div", { class: "feedback" });
+  const input = h("input", { class: "answer", type: "text", autocomplete: "off", autocorrect: "off",
+    autocapitalize: "none", spellcheck: "false", enterkeyhint: "done", placeholder: "Type here · Shu yerga yozing" });
+  const checkBtn = h("button", { class: "btn green" }, "✔ Check");
+  const skipBtn = h("button", { class: "btn light" }, "🤷 I don't know");
+  const fillBox = h("div", {}, input, h("div", { class: "row" }, checkBtn, skipBtn));
+  let fillSubmit = () => {};
+  input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fillSubmit(); } });
+  checkBtn.addEventListener("click", () => fillSubmit());
+  skipBtn.addEventListener("click", () => fillSubmit(true));
+
+  const finishQ = (ok, shown, timedOut) => {
+    if (done) return;
+    done = true;
+    if (timer) timer.stop();
+    const type = qs[i].type;
+    perType[type] = perType[type] || [0, 0];
+    perType[type][1]++;
+    if (ok) {
+      score++; perType[type][0]++;
+      haptic("success");
+      note.className = "feedback good";
+      note.textContent = "✅ Correct! · Toʻgʻri!";
+    } else {
+      haptic("error");
+      wrong.push({ type, answer: shown });
+      note.className = "feedback bad";
+      note.textContent = `${timedOut ? "⏰ Time's up! " : "❌ "}${shown}`;
+    }
+    scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
+    setTimeout(() => {
+      if (!promptEl.isConnected) return; // left the screen
+      i++;
+      if (i < qs.length) show(); else finish();
+    }, ok ? 1100 : 2800);
+  };
+
+  const RENDER = {
+    choose([sentence, opts]) {
+      const right = opts[0];
+      promptEl.replaceChildren(...blankify(sentence));
+      const btns = shuffle(opts).map(o => h("button", { class: "opt", onclick: e => pick(e.currentTarget, o) }, o));
+      const pick = (btn, o) => {
+        if (done) return;
+        btns.forEach(b => b.disabled = true);
+        btns.find(b => b.textContent === right).classList.add("good");
+        const ok = o === right;
+        if (btn) { if (ok) animate(btn, "pop"); else { btn.classList.add("bad"); animate(btn, "shake"); } }
+        finishQ(ok, fillIn(sentence, right), !btn);
+      };
+      onTimeout = () => pick(null, null);
+      area.replaceChildren(h("div", { class: "opts" }, btns));
+    },
+    order([sentence, alts]) {
+      const { text, punct, tiles } = orderParts(sentence);
+      promptEl.replaceChildren(h("span", { class: "ghelp" }, "Tap the words in the right order · Soʻzlarni toʻgʻri tartibda bosing"));
+      let order = tiles.map((w, k) => k);
+      for (let tries = 0; tries < 6 && order.every((k, j) => k === j); tries++) order = shuffle(order);
+      const built = [];
+      const line = h("div", { class: "oline" });
+      const bank = h("div", { class: "obank" });
+      const bankBtns = {};
+      order.forEach(k => {
+        bankBtns[k] = h("button", { class: "otile", onclick: () => { if (done) return; haptic("tap"); built.push(k); draw(); } }, tiles[k]);
+        bank.append(bankBtns[k]);
+      });
+      const draw = () => {
+        line.replaceChildren(...built.map((k, j) => h("button", {
+          class: "otile in", onclick: () => { if (done) return; built.splice(j, 1); draw(); },
+        }, tiles[k])), h("span", { class: "opunct" }, built.length === tiles.length ? punct : ""));
+        Object.entries(bankBtns).forEach(([k, b]) => b.classList.toggle("used", built.includes(+k)));
+        if (built.length === tiles.length && !done) {
+          const typed = built.map(k => tiles[k]).join(" ");
+          const ok = [text].concat(alts || []).some(a => gnorm(a) === gnorm(typed));
+          line.classList.add(ok ? "good" : "bad");
+          if (!ok) animate(line, "shake");
+          finishQ(ok, text);
+        }
+      };
+      onTimeout = () => { line.classList.add("bad"); finishQ(false, text, true); };
+      draw();
+      area.replaceChildren(line, bank);
+    },
+    fill([sentence, answers, hint]) {
+      promptEl.replaceChildren(...blankify(sentence), hint ? h("span", { class: "ghint" }, ` (${hint})`) : null);
+      if (area.firstChild !== fillBox) area.replaceChildren(fillBox);
+      input.value = ""; input.className = "answer"; input.readOnly = false;
+      checkBtn.disabled = skipBtn.disabled = false;
+      try { input.focus({ preventScroll: true }); } catch (e) {}
+      const shown = fillIn(sentence, answers[0]);
+      fillSubmit = (giveUp, timedOut) => {
+        if (done) return;
+        if (!giveUp && !input.value.trim()) { animate(input, "shake"); return toast("Type your answer · Javobni yozing"); }
+        const ok = !giveUp && answers.some(a => gnorm(a) === gnorm(input.value));
+        input.readOnly = true;
+        checkBtn.disabled = skipBtn.disabled = true;
+        input.classList.add(ok ? "good" : "bad");
+        animate(input, ok ? "pop" : "shake");
+        finishQ(ok, shown, timedOut);
+      };
+      onTimeout = () => fillSubmit(true, true);
+    },
+    mistake([sentence, idx, fix, opts]) {
+      const punct = sentence.slice(-1), words = sentence.slice(0, -1).split(" ");
+      const corrected = words.map((w, k) => k === idx ? fix : w).join(" ") + punct;
+      let firstOk = null;
+      promptEl.replaceChildren(h("span", { class: "ghelp" }, "1️⃣ Tap the wrong word · Notoʻgʻri soʻzni bosing"));
+      const fixBox = h("div", { class: "opts" });
+      const wordBtns = words.map((w, k) => h("button", { class: "mword", onclick: () => tapWord(k) }, w));
+      const tapWord = k => {
+        if (done || firstOk !== null) return;
+        firstOk = k === idx;
+        wordBtns.forEach(b => b.disabled = true);
+        wordBtns[idx].classList.add("target");
+        if (firstOk) { haptic("success"); animate(wordBtns[k], "pop"); }
+        else { haptic("error"); wordBtns[k].classList.add("bad"); animate(wordBtns[k], "shake"); }
+        promptEl.replaceChildren(h("span", { class: "ghelp" }, firstOk
+          ? "2️⃣ Good! Now choose the right word · Endi toʻgʻri soʻzni tanlang"
+          : "2️⃣ The mistake is here 👆 Choose the right word · Toʻgʻri soʻzni tanlang"));
+        fixBox.replaceChildren(...shuffle(opts).map(o => h("button", { class: "opt", onclick: e => pickFix(e.currentTarget, o) }, o)));
+      };
+      const pickFix = (btn, o) => {
+        if (done) return;
+        [...fixBox.children].forEach(b => { b.disabled = true; if (b.textContent === fix) b.classList.add("good"); });
+        if (btn && o !== fix) { btn.classList.add("bad"); animate(btn, "shake"); }
+        wordBtns[idx].textContent = fix;
+        wordBtns[idx].classList.add(o === fix ? "fixed" : "bad");
+        finishQ(firstOk === true && o === fix, corrected, !btn);
+      };
+      onTimeout = () => {
+        if (firstOk === null) { firstOk = false; wordBtns.forEach(b => b.disabled = true); wordBtns[idx].classList.add("target"); }
+        pickFix(null, null);
+      };
+      area.replaceChildren(h("div", { class: "mline" }, wordBtns, h("span", { class: "opunct" }, punct)), fixBox);
+    },
+  };
+
+  const show = () => {
+    const cur = qs[i], cfg = G_TYPES[cur.type];
+    done = false;
+    note.textContent = ""; note.className = "feedback";
+    scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
+    barFill.style.width = `${Math.round(100 * i / qs.length)}%`;
+    typeEl.textContent = `${cfg.icon} ${cfg.label} · ${cfg.uz}`;
+    if (timer) timer.stop();
+    timer = makeTimer(cfg.sec, () => onTimeout());
+    timer.el.classList.add("ontop");
+    timerSlot.replaceChildren(timer.el);
+    RENDER[cur.type](cur.q);
+    timer.start();
+  };
+
+  const finish = () => {
+    const total = qs.length;
+    const stars = starsFor(score / total);
+    const won = saveBest("grammar", stars, t.id);
+    report("Grammar", { score, total, unit: `${t.id} ${t.title}`, direction: "",
+      mistakes: wrong.map(w => w.answer.replace(/,/g, ";")) });
+    haptic(stars >= 2 ? "success" : "warning");
+    if (stars === 3) confetti();
+    const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
+    mount(h("div", {},
+      topBar(`📘 ${t.id} · ${t.title}`, grammarTopics),
+      h("div", { class: "card res" },
+        h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
+        h("div", { class: "big" }, `${score}/${total}`),
+        h("div", { class: "hint" }, cheer),
+        starNote(won, stars),
+        h("div", { class: "fstats", style: "grid-template-columns:repeat(4,1fr)" }, Object.entries(G_TYPES).map(([type, cfg]) =>
+          h("div", { class: "fstat" }, h("b", {}, perType[type] ? `${perType[type][0]}/${perType[type][1]}` : "–"), h("span", {}, cfg.icon)))),
+        wrong.length ? h("div", { class: "list" },
+          h("div", { style: "font-weight:800" }, "📌 Correct answers · Toʻgʻri javoblar:"),
+          wrong.map(w => h("div", {}, `${G_TYPES[w.type].icon} ${w.answer}`))) : null,
+        h("div", { class: "row" },
+          h("button", { class: "btn", onclick: () => grammarPlay(t) }, "🔁 Play again"),
+          h("button", { class: "btn light", onclick: () => grammarTopic(t) }, "📖 Rule"),
+          h("button", { class: "btn light", onclick: grammarTopics }, "⬅️ Topics")))
+    ), grammarTopics);
+  };
+
+  mount(h("div", {},
+    topBar(`📘 ${t.id} · ${t.title}`, grammarTopics, scoreEl),
+    h("div", { class: "bar" }, barFill),
+    timerSlot,
+    h("div", { class: "card gq" }, typeEl, promptEl),
+    area,
+    note
+  ), grammarTopics);
+  show();
+}
+
 // ------------------------------------------------------------ start
 (async function start() {
-  const [data, verbs, best, old, name] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars"), Store.get("name")]);
+  const [data, verbs, best, old, name, grammar] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars"), Store.get("name"), loadGrammar()]);
   DATA = data;
   VERBS = verbs;
+  GRAMMAR = grammar || {};
   try { BEST = JSON.parse(best || "{}") || {}; } catch (e) { BEST = {}; }
   OLD_STARS = parseInt(old, 10) || 0; // the old "stars" total is read, never changed
   state.stars = totalStars();
