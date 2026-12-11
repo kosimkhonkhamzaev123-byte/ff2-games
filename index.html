@@ -261,6 +261,13 @@
   .mword.target { border-color: #e0b100; background: #fff3cd; }
   .mword.bad { border-color: var(--red); background: #fde4e1; }
   .mword.fixed { border-color: var(--green); background: #dff8ef; }
+  .guz { display: block; text-align: center; margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+    background: #fff6d8; color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1.35; }
+  .guzflag { font-size: 18px; margin-right: 6px; }
+  .mline .mword { padding: 9px 12px; font-size: 17px; }
+  .mfix { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+  .mfix .opt { aspect-ratio: 1 / 1; max-height: 92px; padding: 6px; font-size: 18px; font-weight: 800; line-height: 1.15;
+    display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
   .feedback.good { color: #08734f; }
   .feedback.bad { color: #b23b2e; }
 </style>
@@ -1315,9 +1322,10 @@ function grammarPlay(t) {
       onTimeout = () => pick(null, null);
       area.replaceChildren(h("div", { class: "opts" }, btns));
     },
-    order([sentence, alts]) {
+    order([sentence, alts, uz]) {
       const { text, punct, tiles } = orderParts(sentence);
-      promptEl.replaceChildren(h("span", { class: "ghelp" }, "Tap the words in the right order · Soʻzlarni toʻgʻri tartibda bosing"));
+      promptEl.replaceChildren(h("span", { class: "ghelp" }, "Tap the words in the right order · Soʻzlarni toʻgʻri tartibda bosing"),
+        uz ? h("div", { class: "guz" }, h("span", { class: "guzflag" }, "🇺🇿"), h("span", {}, uz)) : null);
       let order = tiles.map((w, k) => k);
       for (let tries = 0; tries < 6 && order.every((k, j) => k === j); tries++) order = shuffle(order);
       const built = [];
@@ -1369,7 +1377,7 @@ function grammarPlay(t) {
       const corrected = words.map((w, k) => k === idx ? fix : w).join(" ") + punct;
       let firstOk = null;
       promptEl.replaceChildren(h("span", { class: "ghelp" }, "1️⃣ Tap the wrong word · Notoʻgʻri soʻzni bosing"));
-      const fixBox = h("div", { class: "opts" });
+      const fixBox = h("div", { class: "opts mfix" });
       const wordBtns = words.map((w, k) => h("button", { class: "mword", onclick: () => tapWord(k) }, w));
       const tapWord = k => {
         if (done || firstOk !== null) return;
@@ -1382,6 +1390,7 @@ function grammarPlay(t) {
           ? "2️⃣ Good! Now choose the right word · Endi toʻgʻri soʻzni tanlang"
           : "2️⃣ The mistake is here 👆 Choose the right word · Toʻgʻri soʻzni tanlang"));
         fixBox.replaceChildren(...shuffle(opts).map(o => h("button", { class: "opt", onclick: e => pickFix(e.currentTarget, o) }, o)));
+        try { fixBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
       };
       const pickFix = (btn, o) => {
         if (done) return;
