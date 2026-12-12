@@ -1205,7 +1205,7 @@ const G_TYPES = {
 const gnorm = v => String(v).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s*([.?!])+\s*$/, "")
   .replace(/\s+/g, " ").replace(/\s+'/g, "'").trim();
 const capFirst = v => v.charAt(0).toUpperCase() + v.slice(1);
-const fillIn = (sentence, ans) => capFirst(sentence.replace("___", ans));
+const fillIn = (sentence, ans) => capFirst(sentence.replace(/([.?!] )___/, (m, p) => p + capFirst(ans)).replace("___", ans));
 const blankify = sentence => sentence.split("___").flatMap((part, k) => k ? [h("span", { class: "gblank" }, "?"), part] : [part]);
 // Word tiles for "put in order": the first word loses its capital letter (except I / I'm …, or when marked with ^)
 function orderParts(sentence) {
