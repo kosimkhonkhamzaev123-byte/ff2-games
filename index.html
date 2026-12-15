@@ -1314,7 +1314,7 @@ function grammarPlay(t) {
   Object.entries(G_TYPES).forEach(([type, cfg]) =>
     sample(t[type] || [], Math.min(cfg.n, (t[type] || []).length)).forEach(q => qs.push({ type, q })));
   let i = 0, score = 0, done = false, timer = null, onTimeout = () => {};
-  const wrong = [], perType = {};
+  const wrong = [], perType = {}, items = []; // items: every question with the student's own answer (for the teacher's sheet)
 
   // The frame is built once; only its parts change (the typing box stays, so the keyboard can stay open).
   const scoreEl = h("div", { class: "score" });
@@ -1334,11 +1334,13 @@ function grammarPlay(t) {
   checkBtn.addEventListener("click", () => fillSubmit());
   skipBtn.addEventListener("click", () => fillSubmit(true));
 
-  const finishQ = (ok, shown, timedOut) => {
+  const finishQ = (ok, shown, timedOut, given, question) => {
     if (done) return;
     done = true;
     if (timer) timer.stop();
     const type = qs[i].type;
+    items.push({ t: type, ok: ok ? 1 : 0, q: String(question || "").slice(0, 120), a: String(shown).slice(0, 120),
+      g: String(given == null ? "" : given).slice(0, 80), tm: timedOut ? 1 : 0 });
     perType[type] = perType[type] || [0, 0];
     perType[type][1]++;
     if (ok) {
@@ -1371,7 +1373,7 @@ function grammarPlay(t) {
         btns.find(b => b.textContent === right).classList.add("good");
         const ok = o === right;
         if (btn) { if (ok) animate(btn, "pop"); else { btn.classList.add("bad"); animate(btn, "shake"); } }
-        finishQ(ok, fillIn(sentence, right), !btn);
+        finishQ(ok, fillIn(sentence, right), !btn, o || "", sentence);
       };
       onTimeout = () => pick(null, null);
       area.replaceChildren(h("div", { class: "opts" }, btns));
@@ -1400,10 +1402,10 @@ function grammarPlay(t) {
           const ok = [text].concat(alts || []).some(a => gnorm(a) === gnorm(typed));
           line.classList.add(ok ? "good" : "bad");
           if (!ok) animate(line, "shake");
-          finishQ(ok, text);
+          finishQ(ok, text, false, typed, uz || text);
         }
       };
-      onTimeout = () => { line.classList.add("bad"); finishQ(false, text, true); };
+      onTimeout = () => { line.classList.add("bad"); finishQ(false, text, true, built.map(k => tiles[k]).join(" "), uz || text); };
       draw();
       area.replaceChildren(line, bank);
     },
@@ -1422,20 +1424,20 @@ function grammarPlay(t) {
         checkBtn.disabled = skipBtn.disabled = true;
         input.classList.add(ok ? "good" : "bad");
         animate(input, ok ? "pop" : "shake");
-        finishQ(ok, shown, timedOut);
+        finishQ(ok, shown, timedOut, giveUp && !timedOut ? "(I don't know)" : input.value.trim(), sentence + (hint ? ` (${hint})` : ""));
       };
       onTimeout = () => fillSubmit(true, true);
     },
     mistake([sentence, idx, fix, opts]) {
       const punct = sentence.slice(-1), words = sentence.slice(0, -1).split(" ");
       const corrected = words.map((w, k) => k === idx ? fix : w).join(" ") + punct;
-      let firstOk = null;
+      let firstOk = null, tapped = null;
       promptEl.replaceChildren(h("span", { class: "ghelp" }, "1️⃣ Tap the wrong word · Notoʻgʻri soʻzni bosing"));
       const fixBox = h("div", { class: "opts mfix" });
       const wordBtns = words.map((w, k) => h("button", { class: "mword", onclick: () => tapWord(k) }, w));
       const tapWord = k => {
         if (done || firstOk !== null) return;
-        firstOk = k === idx;
+        firstOk = k === idx; tapped = words[k];
         wordBtns.forEach(b => b.disabled = true);
         wordBtns[idx].classList.add("target");
         if (firstOk) { haptic("success"); animate(wordBtns[k], "pop"); }
@@ -1452,7 +1454,8 @@ function grammarPlay(t) {
         if (btn && o !== fix) { btn.classList.add("bad"); animate(btn, "shake"); }
         wordBtns[idx].textContent = fix;
         wordBtns[idx].classList.add(o === fix ? "fixed" : "bad");
-        finishQ(firstOk === true && o === fix, corrected, !btn);
+        finishQ(firstOk === true && o === fix, corrected, !btn,
+          (tapped && !firstOk ? `tapped "${tapped}" → ` : "") + (o || ""), sentence);
       };
       onTimeout = () => {
         if (firstOk === null) { firstOk = false; wordBtns.forEach(b => b.disabled = true); wordBtns[idx].classList.add("target"); }
@@ -1482,7 +1485,7 @@ function grammarPlay(t) {
     const stars = starsFor(score / total);
     const won = saveBest("grammar", stars, t.id);
     report("Grammar", { score, total, unit: `${t.id} ${t.title}`, direction: "",
-      mistakes: wrong.map(w => w.answer.replace(/,/g, ";")) });
+      mistakes: wrong.map(w => w.answer.replace(/,/g, ";")), items });
     haptic(stars >= 2 ? "success" : "warning");
     if (stars === 3) confetti();
     const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
