@@ -652,7 +652,7 @@ function course(c) {
 const QUIZ_LENGTH = 20, QUIZ_SECONDS = 8, WRITE_SECONDS = 20;
 const GAMES = [
   { id: "flash", icon: "📚", name: "Flashcards", desc: "Learn the words", color: "var(--blue)", min: 1, wide: true, run: flashcards },
-  { id: "quiz", icon: "📝", name: "Quiz", desc: "Choose the answer", color: "var(--purple)", min: 2, run: quiz },
+  { id: "quiz", icon: "📝", name: "Quiz", desc: "Choose the answer", color: "var(--purple)", min: 2, hideOn: ["B1"], run: quiz },
   { id: "write", icon: "✍️", name: "Write it", desc: "Type the answer", color: "var(--orange)", min: 1, run: writeIt },
   { id: "forms", icon: "🔁", name: "3 Forms", desc: "Irregular verbs · V1 V2 V3", color: "var(--pink)", wide: true, verbs: true, run: threeForms },
   { id: "grammar", icon: "📘", name: "Grammar", desc: "Rules + 4 kinds of practice", color: "var(--teal)", wide: true, gram: true, run: () => grammarTopics() },
@@ -666,8 +666,9 @@ function level() {
   mount(h("div", {},
     topBar(levelLabel(state.level), () => course(c)),
     h("div", { class: "label" }, "CHOOSE A GAME · OʻYINNI TANLANG"),
-    h("div", { class: "grid" }, GAMES.filter(g => (!g.verbs || levelVerbs().length) && (!g.gram || gramTopics().length)).map(g => h("button", {
-      class: "tile" + (g.wide ? " wide" : ""), style: `--c:${g.color}`,
+    h("div", { class: "grid" }, GAMES.filter(g => (!g.verbs || levelVerbs().length) && (!g.gram || gramTopics().length) && !(g.hideOn || []).includes(state.level)).map((g, i, list) => h("button", {
+      // a half-size tile with no half-size neighbour (e.g. Quiz hidden on B1) takes the full width
+      class: "tile" + (g.wide || ((!list[i - 1] || list[i - 1].wide) && (!list[i + 1] || list[i + 1].wide)) ? " wide" : ""), style: `--c:${g.color}`,
       onclick: () => {
         haptic("tap");
         if (g.verbs) return intro(g); // uses the level's verb list, not the units
