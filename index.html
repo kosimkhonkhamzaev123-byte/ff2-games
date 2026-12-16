@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Word Games</title>
+<title>Englishcha</title>
 <meta name="claude:search" content="A colourful English vocabulary app with Uzbek translations, built as a Telegram Mini App. Learners choose Kids (levels 1 to 3) or General English (A1 to C1), pick a level and unit, then practise with flip flashcards or a multiple-choice quiz and earn stars.">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
@@ -23,6 +23,8 @@
   .hero { background: linear-gradient(135deg, var(--purple), #a29bfe); color: #fff;
     border-radius: 26px; padding: 22px 20px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
   .hero::after { content: "🔤"; position: absolute; right: -6px; bottom: -14px; font-size: 92px; opacity: .18; }
+  .brand { display: inline-block; font-size: 13px; font-weight: 900; letter-spacing: .4px; background: rgba(255,255,255,.2);
+    padding: 4px 11px; border-radius: 99px; margin-bottom: 10px; }
   .hello { font-size: 26px; font-weight: 800; }
   .sub { opacity: .9; margin-top: 4px; }
   .pill { display: inline-block; margin-top: 14px; background: rgba(255,255,255,.22);
@@ -296,6 +298,10 @@
   .dirsw button { padding: 10px 6px; border-radius: 13px; font-weight: 800; font-size: 15px; background: transparent; color: var(--muted); }
   .dirsw button.on { background: var(--purple); color: #fff; }
   .dirsw button small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
+  /* home: the credit line sits at the bottom of the screen (or below the cards on a long page) */
+  .homewrap { display: flex; flex-direction: column; min-height: calc(var(--tg-viewport-stable-height, 100vh) - 56px); }
+  .homewrap .credit { margin-top: auto; padding-top: 28px; }
+  .credit { text-align: center; color: var(--muted); font-size: 13px; font-weight: 700; opacity: .75; margin: 28px 0 6px; line-height: 1.5; }
   .helplink { display: block; margin: 16px auto 0; background: transparent; color: var(--purple); font-weight: 800; font-size: 15px;
     padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
   .qbtn { width: 42px; height: 42px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); font-size: 19px; font-weight: 900;
@@ -673,6 +679,7 @@ function home() {
   const ready = COURSES.filter(c => c.levels.some(([k]) => levelWords(k).length));
   mount(h("div", {},
     h("div", { class: "hero" },
+      h("div", { class: "brand" }, flagText("🇬🇧 Englishcha")),
       h("div", { class: "hello" }, NAME ? `Hi, ${NAME.first}! 👋` : user && user.first_name ? `Hi, ${user.first_name}! 👋` : "Hi! 👋"),
       h("div", { class: "sub" }, "Let's learn English! · Keling, ingliz tilini oʻrganamiz!"),
       h("div", { class: "pill" }, `⭐ ${state.stars} stars`),
@@ -690,8 +697,10 @@ function home() {
     h("div", { class: "label" }, myCard ? "ALL COURSES · BARCHA KURSLAR" : "CHOOSE A COURSE · KURSNI TANLANG"),
     ready.map(c => card(c)),
     others.length ? card({ id: "other", icon: "📦", name: "Other words", ds: others.join(" · "), color: "var(--teal)",
-      levels: others.map(k => [k, k]) }) : null
+      levels: others.map(k => [k, k]) }) : null,
+    h("div", { class: "credit" }, "Made by Kosimkhon Khamzaev")
   ), null);
+  document.getElementById("app").firstChild.classList.add("homewrap");
 }
 
 // Course: choose a level
