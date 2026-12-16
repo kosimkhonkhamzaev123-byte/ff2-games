@@ -411,7 +411,7 @@ const Store = {
     if (cloud()) try { tg.CloudStorage.setItem(key, value, () => {}); } catch (e) {}
   },
 };
-const state = { stars: 0, level: null, unit: "all", dir: "en", fromHome: false };
+const state = { stars: 0, level: null, unit: "all", dir: "uz", fromHome: false }; // default: Uzbek → English
 // 📖 "How to play" is shown automatically only the first time a student opens each game
 let SEEN = [];
 const seen = id => SEEN.includes(id);
@@ -787,7 +787,7 @@ function unitPick(game) {
   const stars = key => scored ? starRow(bestOf(game.id, key), "ustars") : null;
   // ⇄ English → Uzbek or Uzbek → English: remembered, changed here with one tap (no extra screen)
   const sw = h("div", { class: "dirsw", role: "radiogroup", "aria-label": "Which way · Qaysi yoʻnalish" });
-  const drawSw = () => sw.replaceChildren(...Object.entries(DIRS).map(([key, d]) => h("button", {
+  const drawSw = () => sw.replaceChildren(...Object.entries(DIRS).reverse().map(([key, d]) => h("button", {
     class: state.dir === key ? "on" : "", role: "radio", "aria-checked": String(state.dir === key),
     onclick: () => { if (state.dir === key) return; haptic("tap"); setDir(key); drawSw(); },
   }, flagText(d.short), h("small", {}, d.shortName))));
@@ -885,7 +885,7 @@ function makeTimer(seconds, onTimeUp) {
 // ------------------------------------------------------------ 📚 flashcards
 function flashcards() {
   report("Flashcards");
-  const d = DIRS[state.dir] || DIRS.en;
+  const d = DIRS[state.dir] || DIRS.uz;
   const words = unitWords();
   let order = words.map((_, i) => i), pos = 0;
   const render = () => {
@@ -916,7 +916,7 @@ function flashcards() {
 // ------------------------------------------------------------ 📝 quiz (choose the answer, 8 seconds each)
 function quiz() {
   const game = GAMES[1];
-  const d = DIRS[state.dir] || DIRS.en;
+  const d = DIRS[state.dir] || DIRS.uz;
   const words = unitWords();
   const qs = sample(words, Math.min(QUIZ_LENGTH, words.length)).map(w => ({ w, opts: options(w, d.to, words) }));
   let i = 0, score = 0; const mistakes = [];
@@ -1001,7 +1001,7 @@ function checkTyped(typed, answer) {
 
 function writeIt() {
   const game = GAMES[2];
-  const d = DIRS[state.dir] || DIRS.en;
+  const d = DIRS[state.dir] || DIRS.uz;
   const words = unitWords();
   const qs = sample(words, Math.min(QUIZ_LENGTH, words.length));
   let i = 0, score = 0, done = false; const mistakes = [];
@@ -1299,7 +1299,7 @@ function intro(game, helpOnly) {
   const n = game.verbs ? Math.min(FORMS_LENGTH, levelVerbs().length)
     : Math.min(QUIZ_LENGTH, unitWords().length);
   const steps = (TUTORIALS[game.id] || (() => []))(n);
-  const d = DIRS[state.dir] || DIRS.en;
+  const d = DIRS[state.dir] || DIRS.uz;
   const demo = () => h("div", { class: "demo" },
     h("span", { class: "duz" }, "bormoq"), h("span", { class: "darr" }, "→"),
     ["go", "went", "gone"].slice(0, verbForms()).map((w, i) => h("span", { class: "dbox", style: `animation-delay:${0.8 + i * 0.6}s` }, w)));
