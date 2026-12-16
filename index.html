@@ -274,6 +274,33 @@
     display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
   .feedback.good { color: #08734f; }
   .feedback.bad { color: #b23b2e; }
+  /* Bilingual buttons: English on top, Uzbek small underneath */
+  .btn small { display: block; font-size: 12px; font-weight: 700; opacity: .8; margin-top: 1px; }
+  .row .btn { min-width: 128px; }
+  /* Flag pictures (flag emoji show as "GB"/"UZ" letters on Windows) */
+  .flagimg { display: inline-block; height: .95em; width: auto; vertical-align: -.12em; border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+  /* 🏠 "My level" shortcut */
+  .mylevel { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-top: 18px;
+    background: linear-gradient(135deg, var(--green), var(--teal)); color: #fff; border-radius: 24px; padding: 20px 18px;
+    box-shadow: 0 8px 22px rgba(0, 160, 130, .28); transition: transform .1s; }
+  .mylevel:active { transform: scale(.97); }
+  .mylevel .ic { font-size: 44px; }
+  .mylevel .nm { font-size: 24px; font-weight: 900; }
+  .mylevel .ds { font-weight: 700; opacity: .92; margin-top: 2px; font-size: 14px; }
+  .mylevel .arrow { margin-left: auto; font-size: 30px; font-weight: 900; }
+  .namebtn { border: 1.5px dashed rgba(255,255,255,.55); }
+  /* ⇄ direction switch (unit screen) */
+  .dirsw { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--card); padding: 6px; border-radius: 18px;
+    box-shadow: var(--shadow); margin-bottom: 14px; }
+  .dirsw button { padding: 10px 6px; border-radius: 13px; font-weight: 800; font-size: 15px; background: transparent; color: var(--muted); }
+  .dirsw button.on { background: var(--purple); color: #fff; }
+  .dirsw button small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
+  .helplink { display: block; margin: 16px auto 0; background: transparent; color: var(--purple); font-weight: 800; font-size: 15px;
+    padding: 8px 12px; text-decoration: underline; text-underline-offset: 3px; }
+  .qbtn { width: 42px; height: 42px; border-radius: 14px; background: var(--card); box-shadow: var(--shadow); font-size: 19px; font-weight: 900;
+    color: var(--purple); flex: none; }
+  .gstart { margin: 0 0 14px; }
 </style>
 </head>
 <body>
@@ -348,6 +375,26 @@ function confetti() {
   }
 }
 
+// 🇬🇧 / 🇺🇿 as small pictures: flag emoji show as the letters "GB" / "UZ" on Windows (Telegram Desktop)
+const FLAG_SVG = {
+  "🇬🇧": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><clipPath id='t'><path d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/></clipPath><path d='M0,0v30h60v-30z' fill='%23012169'/><path d='M0,0L60,30M60,0L0,30' stroke='%23fff' stroke-width='6'/><path d='M0,0L60,30M60,0L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/><path d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/><path d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/></svg>",
+  "🇺🇿": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'><rect width='60' height='30' fill='%231eb53a'/><rect width='60' height='20' fill='%23ce1126'/><rect width='60' height='19.4' fill='%23fff'/><rect width='60' height='10' fill='%230099b5'/><rect y='10' width='60' height='.6' fill='%23ce1126'/><circle cx='9' cy='5' r='3.6' fill='%23fff'/><circle cx='10.4' cy='5' r='3.6' fill='%230099b5'/></svg>",
+};
+const flagText = s => String(s).split(/(🇬🇧|🇺🇿)/).filter(Boolean).map(p => FLAG_SVG[p]
+  ? h("img", { class: "flagimg", alt: p === "🇬🇧" ? "English" : "Uzbek", src: "data:image/svg+xml;utf8," + FLAG_SVG[p] }) : p);
+// Button text in both languages: English, then Uzbek in small letters underneath
+const bi = (en, uz) => [en, h("small", {}, uz)];
+// Leaving a game in the middle: ask first, so a tap on ← by mistake doesn't lose the game
+function confirmLeave(go) {
+  const msg = "Stop the game? Your answers in this game will be lost.\n\nOʻyinni toʻxtatasizmi? Bu oʻyindagi javoblar saqlanmaydi.";
+  try {
+    if (tg && inTelegram && tg.showConfirm && tg.isVersionAtLeast && tg.isVersionAtLeast("6.2")) return tg.showConfirm(msg, ok => { if (ok) go(); });
+  } catch (e) {}
+  if (window.confirm(msg)) go();
+}
+const CHEERS = ["Keep practising! 💪 · Mashq qilishda davom eting!", "Good try! 🙂 · Yaxshi urinish!",
+  "Well done! 👏 · Barakalla!", "Excellent! 🏆 · Ajoyib!"];
+
 // ------------------------------------------------------------ storage (Telegram cloud, else this device)
 const cloud = () => { try { return tg && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast("6.9") && inTelegram; } catch (e) { return false; } };
 const Store = {
@@ -364,7 +411,12 @@ const Store = {
     if (cloud()) try { tg.CloudStorage.setItem(key, value, () => {}); } catch (e) {}
   },
 };
-const state = { stars: 0, level: null, unit: "all" };
+const state = { stars: 0, level: null, unit: "all", dir: "en", fromHome: false };
+// 📖 "How to play" is shown automatically only the first time a student opens each game
+let SEEN = [];
+const seen = id => SEEN.includes(id);
+function markSeen(id) { if (!seen(id)) { SEEN.push(id); Store.set("seen", JSON.stringify(SEEN)); } }
+function setDir(key) { state.dir = key; Store.set("dir", key); }
 
 // ------------------------------------------------------------ results for the teacher (Google Sheet)
 const RESULTS_URL = "https://script.google.com/macros/s/AKfycbxfbJKjGswG-iXwedc5TQCmEy2GyemiX-hJjQztQbEzvsCUnNzTGslqIt96jeXoPnSR/exec";
@@ -402,9 +454,12 @@ function saveBest(gameId, stars, unit = state.unit) {
 const starRow = (n, cls = "srow") => h("span", { class: cls }, "⭐".repeat(n), h("span", { class: "off" }, "☆".repeat(3 - n)));
 // What the result screen says about stars
 function starNote({ old, gained }, stars) {
-  if (gained) return h("div", { class: "snote new" }, `+${gained} new ⭐ · Total: ${state.stars} ⭐`);
-  if (old === 3) return h("div", { class: "snote" }, "You already have ⭐⭐⭐ here — try another unit for more stars!");
-  return h("div", { class: "snote" }, "Your best here: ", starRow(old), ` — beat it to win more stars`);
+  if (gained) return h("div", { class: "snote new" }, `+${gained} new ⭐ · Total: ${state.stars} ⭐`,
+    h("div", { style: "font-size:14px" }, `+${gained} yangi yulduz · Jami: ${state.stars}`));
+  if (old === 3) return h("div", { class: "snote" }, "You already have ⭐⭐⭐ here — try another one for more stars!",
+    h("div", { style: "font-size:13px" }, "Bu yerda 3 yulduz bor — koʻproq yulduz uchun boshqasini sinang!"));
+  return h("div", { class: "snote" }, "Your best here: ", starRow(old), " — beat it to win more stars",
+    h("div", { style: "font-size:13px" }, "Eng yaxshi natijangizdan oshsangiz, yangi yulduz olasiz"));
 }
 
 // ------------------------------------------------------------ 👤 the student's name (asked once, can be changed once)
@@ -412,12 +467,13 @@ function starNote({ old, gained }, stars) {
 let NAME = null; // { first, last, changes }
 const fullName = () => NAME ? `${NAME.first} ${NAME.last}`.trim() : "";
 // 👥 the student's class group (asked once, can be changed once; the teacher can correct it in the Sheet)
-const GROUPS = [["GE-1", "GE-1 (A2)"], ["GE-4", "GE-4 (A1)"]];
+const GROUPS = [["GE-1", "GE-1 (A2)", "A2"], ["GE-4", "GE-4 (A1)", "A1"]]; // key, label, the group's level
+const groupLevel = () => GROUP ? (GROUPS.find(g => g[0] === GROUP.key) || [])[2] : null;
 let GROUP = null; // { key, changes }
 const groupLabel = () => GROUP ? (GROUPS.find(g => g[0] === GROUP.key) || [, GROUP.key])[1] : "";
 function groupSelect() {
   const sel = h("select", { class: "answer empty", "aria-label": "Your group" },
-    h("option", { value: "", disabled: "", selected: "" }, "Choose your group"),
+    h("option", { value: "", disabled: "", selected: "" }, "Choose your group · Guruhni tanlang"),
     GROUPS.map(([key, label]) => h("option", { value: key }, label)));
   if (GROUP) { sel.value = GROUP.key; sel.classList.remove("empty"); }
   sel.addEventListener("change", () => { sel.classList.toggle("empty", !sel.value); haptic("tap"); });
@@ -605,10 +661,20 @@ function home() {
   }, h("div", { class: "ic" }, c.icon),
      h("div", {}, h("div", { class: "nm" }, c.name), h("div", { class: "ds" }, c.ds)),
      h("div", { class: "arrow" }, "›"));
+  // 🎯 The student's own level (from their group) is one tap away
+  const myLv = groupLevel();
+  const myCard = myLv && levelWords(myLv).length ? h("button", {
+    class: "mylevel", onclick: () => { haptic("tap"); openLevel(myLv, true); },
+  }, h("div", { class: "ic" }, "🎯"),
+     h("div", {}, h("div", { class: "nm" }, `My level: ${myLv}`),
+       h("div", { class: "ds" }, `Mening darajam · ⭐ ${levelStars(myLv)}`)),
+     h("div", { class: "arrow" }, "›")) : null;
+  // A course with no words yet (e.g. Kids) is hidden, so nobody ends up on "Coming soon" screens
+  const ready = COURSES.filter(c => c.levels.some(([k]) => levelWords(k).length));
   mount(h("div", {},
     h("div", { class: "hero" },
       h("div", { class: "hello" }, NAME ? `Hi, ${NAME.first}! 👋` : user && user.first_name ? `Hi, ${user.first_name}! 👋` : "Hi! 👋"),
-      h("div", { class: "sub" }, "Let's learn English words! · Keling, soʻz oʻrganamiz!"),
+      h("div", { class: "sub" }, "Let's learn English! · Keling, ingliz tilini oʻrganamiz!"),
       h("div", { class: "pill" }, `⭐ ${state.stars} stars`),
       NAME ? h("button", { class: "pill namebtn", onclick: () => {
         haptic("tap");
@@ -619,9 +685,10 @@ function home() {
         haptic("tap");
         if ((GROUP.changes || 0) >= 1) return toast("Ask your teacher to change your group · Guruhni ustozingiz oʻzgartiradi");
         askGroup(true);
-      } }, `👥 ${groupLabel()}`) : null),
-    h("div", { class: "label" }, "CHOOSE A COURSE · KURSNI TANLANG"),
-    COURSES.map(c => card(c)),
+      } }, `👥 ${groupLabel()} ✏️`) : null),
+    myCard,
+    h("div", { class: "label" }, myCard ? "ALL COURSES · BARCHA KURSLAR" : "CHOOSE A COURSE · KURSNI TANLANG"),
+    ready.map(c => card(c)),
     others.length ? card({ id: "other", icon: "📦", name: "Other words", ds: others.join(" · "), color: "var(--teal)",
       levels: others.map(k => [k, k]) }) : null
   ), null);
@@ -639,8 +706,7 @@ function course(c) {
         onclick: () => {
           haptic("tap");
           if (!n) return toast("Coming soon · Tez orada");
-          state.level = key; state.unit = levelUnits(key).length > 1 ? "all" : "0";
-          level();
+          openLevel(key, false);
         },
       }, h("div", { class: "big" }, label), h("div", { class: "cnt" }, n ? `${n} words` : "Coming soon"),
          n ? h("div", { class: "lstars" }, `⭐ ${levelStars(key)}`) : null);
@@ -651,35 +717,50 @@ function course(c) {
 // Level: choose a unit and a game
 const QUIZ_LENGTH = 20, QUIZ_SECONDS = 8, WRITE_SECONDS = 20;
 const GAMES = [
-  { id: "flash", icon: "📚", name: "Flashcards", desc: "Learn the words", color: "var(--blue)", min: 1, wide: true, run: flashcards },
-  { id: "quiz", icon: "📝", name: "Quiz", desc: "Choose the answer", color: "var(--purple)", min: 2, hideOn: ["B1"], run: quiz },
-  { id: "write", icon: "✍️", name: "Write it", desc: "Type the answer", color: "var(--orange)", min: 1, run: writeIt },
+  { id: "flash", icon: "📚", name: "Flashcards", desc: "Learn the words · Soʻzlarni oʻrganing", color: "var(--blue)", min: 1, wide: true, run: flashcards },
+  { id: "quiz", icon: "📝", name: "Quiz", desc: "Choose the answer · Javobni tanlang", color: "var(--purple)", min: 2, hideOn: ["B1"], run: quiz },
+  { id: "write", icon: "✍️", name: "Write it", desc: "Type the answer · Javobni yozing", color: "var(--orange)", min: 1, run: writeIt },
   { id: "forms", icon: "🔁", name: "3 Forms", desc: "Irregular verbs · V1 V2 V3", color: "var(--pink)", wide: true, verbs: true, run: threeForms },
-  { id: "grammar", icon: "📘", name: "Grammar", desc: "Rules + 4 kinds of practice", color: "var(--teal)", wide: true, gram: true, run: () => grammarTopics() },
+  { id: "grammar", icon: "📘", name: "Grammar", desc: "Rules + practice · Qoida va mashqlar", color: "var(--teal)", wide: true, gram: true, run: () => grammarTopics() },
 ];
+// Open a level's game list (fromHome: came from the "My level" button, so ← goes back home)
+function openLevel(key, fromHome) {
+  state.level = key; state.unit = levelUnits(key).length > 1 ? "all" : "0"; state.fromHome = fromHome;
+  level();
+}
+// Start a game: "How to play" only the first time, after that straight into the game
+function startGame(game) {
+  if (seen(game.id)) return game.run();
+  intro(game);
+}
+// Where ← goes from a game or its results: the unit list (or the game list when there are no units)
+const backToUnits = game => () => (hasUnits() && !game.verbs ? unitPick(game) : level());
 const DIRS = {
-  en: { from: "en", to: "uz", label: "🇬🇧 English → 🇺🇿 Uzbek", fromName: "🇬🇧 ENGLISH", toName: "🇺🇿 OʻZBEKCHA", ask: "What is it in Uzbek? · Oʻzbekchasi qanday?" },
-  uz: { from: "uz", to: "en", label: "🇺🇿 Uzbek → 🇬🇧 English", fromName: "🇺🇿 OʻZBEKCHA", toName: "🇬🇧 ENGLISH", ask: "What is it in English? · Inglizchasi qanday?" },
+  en: { from: "en", to: "uz", label: "🇬🇧 English → 🇺🇿 Uzbek", fromName: "🇬🇧 ENGLISH", toName: "🇺🇿 OʻZBEKCHA", ask: "What is it in Uzbek? · Oʻzbekchasi qanday?",
+    short: "🇬🇧 → 🇺🇿", shortName: "English → Oʻzbekcha" },
+  uz: { from: "uz", to: "en", label: "🇺🇿 Uzbek → 🇬🇧 English", fromName: "🇺🇿 OʻZBEKCHA", toName: "🇬🇧 ENGLISH", ask: "What is it in English? · Inglizchasi qanday?",
+    short: "🇺🇿 → 🇬🇧", shortName: "Oʻzbekcha → English" },
 };
 function level() {
   const c = courseOf(state.level) || { name: "Other words", icon: "📦", levels: [...DATA.keys()].filter(k => !courseOf(k)).map(k => [k, k]) };
+  const back = () => (state.fromHome ? home() : course(c));
   mount(h("div", {},
-    topBar(levelLabel(state.level), () => course(c)),
+    topBar(levelLabel(state.level), back),
     h("div", { class: "label" }, "CHOOSE A GAME · OʻYINNI TANLANG"),
     h("div", { class: "grid" }, GAMES.filter(g => (!g.verbs || levelVerbs().length) && (!g.gram || gramTopics().length) && !(g.hideOn || []).includes(state.level)).map((g, i, list) => h("button", {
       // a half-size tile with no half-size neighbour (e.g. Quiz hidden on B1) takes the full width
       class: "tile" + (g.wide || ((!list[i - 1] || list[i - 1].wide) && (!list[i + 1] || list[i + 1].wide)) ? " wide" : ""), style: `--c:${g.color}`,
       onclick: () => {
         haptic("tap");
-        if (g.verbs) return intro(g); // uses the level's verb list, not the units
+        if (g.verbs) return startGame(g); // uses the level's verb list, not the units
         if (g.gram) return grammarTopics(); // grammar has its own list of topics
         if (hasUnits()) return unitPick(g);
         state.unit = "all";
-        direction(g);
+        startGame(g);
       },
     }, h("div", { class: "ic" }, g.icon), h("div", { class: "tx" }, h("div", { class: "nm" }, gameName(g)), h("div", { class: "ds" }, gameDesc(g))),
        SCORED.includes(g.id) ? h("div", { class: "tstars" }, gameStars(g)) : null)))
-  ), () => course(c));
+  ), back);
 }
 
 // "⭐ 7/39": stars collected in this game on this level, out of the stars available
@@ -697,15 +778,24 @@ function unitPick(game) {
   const units = levelUnits(state.level);
   const pick = (key, words) => () => {
     haptic("tap");
-    if (words < game.min) return toast("This unit needs more words for this game");
+    if (words < game.min) return toast("This unit needs more words for this game · Bu boʻlimda soʻz yetarli emas");
     state.unit = key;
-    direction(game);
+    startGame(game);
   };
   const all = levelWords(state.level).length;
   const scored = SCORED.includes(game.id);
   const stars = key => scored ? starRow(bestOf(game.id, key), "ustars") : null;
+  // ⇄ English → Uzbek or Uzbek → English: remembered, changed here with one tap (no extra screen)
+  const sw = h("div", { class: "dirsw", role: "radiogroup", "aria-label": "Which way · Qaysi yoʻnalish" });
+  const drawSw = () => sw.replaceChildren(...Object.entries(DIRS).map(([key, d]) => h("button", {
+    class: state.dir === key ? "on" : "", role: "radio", "aria-checked": String(state.dir === key),
+    onclick: () => { if (state.dir === key) return; haptic("tap"); setDir(key); drawSw(); },
+  }, flagText(d.short), h("small", {}, d.shortName))));
+  drawSw();
   mount(h("div", {},
     topBar(`${game.icon} ${game.name} · ${levelLabel(state.level)}`, level, scored ? h("div", { class: "score" }, gameStars(game)) : null),
+    h("div", { class: "label" }, "WHICH WAY? · QAYSI YOʻNALISH?"),
+    sw,
     h("div", { class: "label" }, "CHOOSE A UNIT · BOʻLIMNI TANLANG"),
     scored ? h("div", { class: "maphint" }, "⭐ Up to 3 stars in every unit — only your best result counts · Har bir boʻlimda 3 tagacha yulduz") : null,
     units.length > 1 ? h("button", { class: "ubtn all" + (state.unit === "all" ? " on" : ""), onclick: pick("all", all) },
@@ -715,19 +805,8 @@ function unitPick(game) {
       return h("button", { class: "ubtn" + (state.unit === String(i) ? " on" : ""), onclick: pick(String(i), u.words.length) },
         h("span", { class: "unum" }, num || "📘"),
         h("span", { class: "utx" }, h("b", {}, u.title), h("small", {}, `${u.words.length} words`), stars(String(i))));
-    }))
-  ), level);
-}
-
-// Direction: English → Uzbek or Uzbek → English
-function direction(game) {
-  mount(h("div", {},
-    topBar(`${game.icon} ${unitTitle()}`, hasUnits() ? () => unitPick(game) : level),
-    h("div", { class: "label" }, "WHICH WAY? · QAYSI YOʻNALISH?"),
-    h("div", { class: "opts" }, Object.entries(DIRS).map(([key, d]) => h("button", {
-      class: "opt", style: "padding:24px 16px;font-size:21px",
-      onclick: () => { haptic("tap"); state.dir = key; intro(game); },
-    }, d.label)))
+    })),
+    h("button", { class: "helplink", onclick: () => { haptic("tap"); intro(game, true); } }, "❓ How to play · Qanday oʻynaladi")
   ), level);
 }
 
@@ -736,21 +815,30 @@ function results({ game, line, stars, mistakes }) {
   const won = saveBest(game.id, stars);
   haptic(stars >= 2 ? "success" : "warning");
   if (stars === 3) confetti();
-  const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
+  const cheer = CHEERS[stars];
+  const back = backToUnits(game);
+  // ▶ Next unit: one tap to the same game in the next unit
+  const units = levelUnits(state.level);
+  const nextU = state.unit !== "all" && +state.unit + 1 < units.length && units[+state.unit + 1].words.length >= game.min
+    ? +state.unit + 1 : null;
+  const nextBtn = nextU === null ? null : h("button", { class: "btn green", onclick: () => {
+    haptic("tap"); state.unit = String(nextU); game.run();
+  } }, ...bi(`▶ ${units[nextU].title}`, "Keyingi boʻlim"));
   mount(h("div", {},
-    topBar(`${game.icon} ${unitTitle()}`, level),
+    topBar(`${game.icon} ${unitTitle()}`, back),
     h("div", { class: "card res" },
       h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
       h("div", { class: "big" }, line),
       h("div", { class: "hint" }, cheer),
       starNote(won, stars),
-      mistakes && mistakes.length ? h("div", { class: "list" },
-        h("div", { style: "font-weight:800" }, "📌 Words to practise:"),
-        mistakes.map(w => h("div", {}, `${w.en} = ${w.uz}`))) : null,
+      nextBtn ? h("div", { class: "row" }, nextBtn) : null,
       h("div", { class: "row" },
-        h("button", { class: "btn", onclick: game.run }, "🔁 Play again"),
-        h("button", { class: "btn light", onclick: level }, "⬅️ Back")))
-  ), level);
+        h("button", { class: "btn" + (nextBtn ? " light" : ""), onclick: game.run }, ...bi("🔁 Play again", "Yana oʻynash")),
+        h("button", { class: "btn light", onclick: back }, ...bi("⬅️ Units", "Boʻlimlar"))),
+      mistakes && mistakes.length ? h("div", { class: "list" },
+        h("div", { style: "font-weight:800" }, "📌 Words to practise · Takrorlash uchun:"),
+        mistakes.map(w => h("div", {}, `${w.en} = ${w.uz}`))) : null)
+  ), back);
 }
 
 // ------------------------------------------------------------ ⏰ timer: a burning fuse that runs to an alarm clock
@@ -804,21 +892,23 @@ function flashcards() {
     const w = words[order[pos]];
     const flip = h("div", { class: "flip", onclick: () => { haptic("tap"); flip.classList.toggle("on"); } },
       h("div", { class: "flip-in" },
-        h("div", { class: "face front" }, h("div", { class: "flag" }, d.fromName), h("div", { class: "big" }, w[d.from]),
-          h("div", { class: "hint" }, "Tap to flip · Bosing")),
-        h("div", { class: "face backf" }, h("div", { class: "flag" }, d.toName), h("div", { class: "big" }, w[d.to]),
+        h("div", { class: "face front" }, h("div", { class: "flag" }, flagText(d.fromName)), h("div", { class: "big" }, w[d.from]),
+          h("div", { class: "hint" }, "Tap to flip · Aylantirish uchun bosing")),
+        h("div", { class: "face backf" }, h("div", { class: "flag" }, flagText(d.toName)), h("div", { class: "big" }, w[d.to]),
           h("div", { style: "opacity:.85" }, w[d.from]))));
     const go = n => { haptic("tap"); pos = (pos + n + order.length) % order.length; render(); };
+    const back = backToUnits(GAMES[0]);
     mount(h("div", {},
-      topBar(`📚 ${unitTitle()}`, level, h("div", { class: "score" }, `${pos + 1}/${order.length}`)),
+      topBar(`📚 ${unitTitle()}`, back, h("div", { class: "score" }, `${pos + 1}/${order.length}`)),
       progress(pos + 1, order.length),
       flip,
       h("div", { class: "row" },
-        h("button", { class: "btn light", onclick: () => go(-1) }, "◀ Back"),
-        h("button", { class: "btn light", onclick: () => go(1) }, "Next ▶")),
+        h("button", { class: "btn light", onclick: () => go(-1) }, ...bi("◀ Previous", "Oldingi")),
+        h("button", { class: "btn", onclick: () => go(1) }, ...bi("Next ▶", "Keyingi"))),
       h("div", { class: "row" },
-        h("button", { class: "btn light", onclick: () => { order = shuffle(order); pos = 0; toast("🔀 Shuffled"); render(); } }, "🔀 Shuffle"))
-    ), level);
+        h("button", { class: "btn light", onclick: () => { order = shuffle(order); pos = 0; toast("🔀 Shuffled · Aralashtirildi"); render(); } },
+          ...bi("🔀 Shuffle", "Aralashtirish")))
+    ), back);
   };
   render();
 }
@@ -836,6 +926,7 @@ function quiz() {
     const buttons = q.opts.map(o => h("button", { class: "opt", onclick: e => answer(e.currentTarget, o) }, o));
     const note = h("div", { class: "feedback" });
     const timer = makeTimer(QUIZ_SECONDS, () => answer(null, null));
+    timer.el.classList.add("ontop"); // same place as in the other games
     const answer = (btn, o) => {
       if (done) return;
       done = true;
@@ -857,15 +948,16 @@ function quiz() {
         results({ game, line: `${score}/${qs.length}`, stars: starsFor(score / qs.length), mistakes });
       }, ok ? 800 : 1600);
     };
+    const leave = () => confirmLeave(backToUnits(game));
     mount(h("div", {},
-      topBar(`📝 ${unitTitle()}`, level, h("div", { class: "score" }, `${i + 1}/${qs.length} · ⭐ ${score}`)),
+      topBar(`📝 ${unitTitle()}`, leave, h("div", { class: "score" }, `${i + 1}/${qs.length} · ✅ ${score}`)),
       progress(i, qs.length),
-      h("div", { class: "card" }, h("div", { class: "flag" }, d.label), h("div", { class: "big" }, q.w[d.from]),
+      timer.el,
+      h("div", { class: "card" }, h("div", { class: "flag" }, flagText(d.label)), h("div", { class: "big" }, q.w[d.from]),
         h("div", { class: "hint" }, d.ask)),
       h("div", { class: "opts" }, buttons),
-      timer.el,
       note
-    ), level);
+    ), leave);
     timer.start();
   };
   render();
@@ -917,7 +1009,7 @@ function writeIt() {
   // The screen is built once and only its text changes, so the phone keyboard stays open.
   const scoreEl = h("div", { class: "score" });
   const barFill = h("i");
-  const flag = h("div", { class: "flag" }, d.label);
+  const flag = h("div", { class: "flag" }, flagText(d.label));
   const prompt = h("div", { class: "big" });
   const input = h("input", {
     class: "answer", type: "text", autocomplete: "off", autocorrect: "off", autocapitalize: "none",
@@ -925,8 +1017,8 @@ function writeIt() {
     placeholder: d.to === "uz" ? "Oʻzbekcha yozing…" : "Type in English…",
   });
   const note = h("div", { class: "feedback" });
-  const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, "✔ Check");
-  const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, "🤷 I don't know");
+  const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, ...bi("✔ Check", "Tekshirish"));
+  const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, ...bi("🤷 I don't know", "Bilmayman"));
   const timer = makeTimer(WRITE_SECONDS, () => submit(true, true));
   timer.el.classList.add("ontop"); // typing games: timer on top, so the phone keyboard can't cover it
   input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); submit(); } });
@@ -934,7 +1026,7 @@ function writeIt() {
   const show = () => {
     const w = qs[i];
     done = false;
-    scoreEl.textContent = `${i + 1}/${qs.length} · ⭐ ${score}`;
+    scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
     barFill.style.width = `${Math.round(100 * i / qs.length)}%`;
     prompt.textContent = w[d.from];
     note.textContent = ""; note.className = "feedback";
@@ -957,10 +1049,10 @@ function writeIt() {
       note.textContent = "✅ Toʻgʻri! Correct!";
     } else if (result === "almost") {
       score++; haptic("success"); input.classList.add("almost");
-      note.textContent = `🟡 Almost! Spelling: ${answer}`;
+      note.textContent = `🟡 Almost! · Deyarli! Spelling · Imlo: ${answer}`;
     } else {
       mistakes.push(w); haptic("error"); input.classList.add("bad"); animate(input, "shake");
-      note.textContent = `${timedOut ? "⏰ Time's up!" : giveUp ? "👉" : "❌"} The answer is: ${answer}`;
+      note.textContent = `${timedOut ? "⏰ Time's up! · Vaqt tugadi!" : giveUp ? "👉" : "❌"} Answer · Javob: ${answer}`;
     }
     setTimeout(() => {
       if (!input.isConnected) return; // left the screen
@@ -971,15 +1063,16 @@ function writeIt() {
     }, result === "right" ? 900 : 2200);
   };
 
+  const leave = () => confirmLeave(backToUnits(game));
   mount(h("div", {},
-    topBar(`✍️ ${unitTitle()}`, level, scoreEl),
+    topBar(`✍️ ${unitTitle()}`, leave, scoreEl),
     h("div", { class: "bar" }, barFill),
     timer.el,
     h("div", { class: "card" }, flag, prompt, h("div", { class: "hint" }, d.ask)),
     input,
     note,
     h("div", { class: "row" }, checkBtn, skipBtn)
-  ), level);
+  ), leave);
   show();
 }
 
@@ -1062,8 +1155,8 @@ function threeForms() {
     input.addEventListener("focus", () => { if (n !== k && !done) boxes[k].input.focus(); });
     return { input, fix, row: h("div", { class: "formrow" }, h("div", { class: "fnum" }, n + 1), h("div", { class: "fbox" }, input, fix)) };
   });
-  const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, "✔ Check");
-  const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, "🤷 I don't know");
+  const checkBtn = h("button", { class: "btn green", onclick: () => submit() }, ...bi("✔ Check", "Tekshirish"));
+  const skipBtn = h("button", { class: "btn light", onclick: () => submit(true) }, ...bi("🤷 I don't know", "Bilmayman"));
   const timer = makeTimer(FORM_SECONDS, () => submit(true, true));
   timer.el.classList.add("ontop");
   const right = () => marks.flat().filter(m => m.ok).length;
@@ -1124,15 +1217,18 @@ function threeForms() {
     formsResults({ game, qs, marks, score, total, nf });
   };
 
+  const leave = () => confirmLeave(level);
+  // ❓ opens "How to play" (after asking, because it leaves the game)
+  const help = h("button", { class: "qbtn", "aria-label": "How to play · Qanday oʻynaladi", onclick: () => confirmLeave(() => intro(game)) }, "?");
   mount(h("div", {},
-    topBar(`🔁 ${levelLabel(state.level)} · Irregular verbs`, level, scoreEl),
+    topBar(`🔁 ${levelLabel(state.level)} · Irregular verbs`, leave, h("div", { style: "display:flex;gap:8px" }, help, scoreEl)),
     h("div", { class: "bar" }, barFill),
     timer.el,
-    h("div", { class: "card" }, h("div", { class: "flag" }, `🇺🇿 OʻZBEKCHA → 🇬🇧 ${nf} FORMS`), prompt,
+    h("div", { class: "card" }, h("div", { class: "flag" }, flagText(`🇺🇿 OʻZBEKCHA → 🇬🇧 ${nf} FORMS`)), prompt,
       h("div", { class: "hint" }, `Write the ${nf} forms · ${nf} ta shaklini yozing`)),
     h("div", { class: "forms" }, boxes.map(b => b.row)),
     h("div", { class: "row" }, checkBtn, skipBtn)
-  ), level);
+  ), leave);
   show();
 }
 
@@ -1141,7 +1237,7 @@ function formsResults({ game, qs, marks, score, total, nf }) {
   const won = saveBest(game.id, stars);
   haptic(stars >= 2 ? "success" : "warning");
   if (stars === 3) confetti();
-  const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
+  const cheer = CHEERS[stars];
   const byForm = FORM_NAMES.slice(0, nf).map((name, f) => h("div", { class: "fstat" },
     h("b", {}, `${marks.filter(m => m[f].ok).length}/${qs.length}`), h("span", {}, name)));
   const rows = qs.map((v, n) => {
@@ -1157,13 +1253,14 @@ function formsResults({ game, qs, marks, score, total, nf }) {
     h("div", { class: "card res" },
       h("div", { class: "stars" }, "⭐".repeat(stars) + "☆".repeat(3 - stars)),
       h("div", { class: "big" }, `${score}/${total}`),
-      h("div", { class: "hint" }, `verb forms right · ${Math.round(100 * score / total)}% · ${cheer}`),
+      h("div", { class: "hint" }, `verb forms right · toʻgʻri shakl · ${Math.round(100 * score / total)}%`),
+      h("div", { class: "hint" }, cheer),
       starNote(won, stars),
       h("div", { class: "fstats", style: `grid-template-columns:repeat(${nf},1fr)` }, byForm),
       h("div", { class: "vlist" }, rows),
       h("div", { class: "row" },
-        h("button", { class: "btn", onclick: game.run }, "🔁 Play again"),
-        h("button", { class: "btn light", onclick: level }, "⬅️ Back")))
+        h("button", { class: "btn", onclick: game.run }, ...bi("🔁 Play again", "Yana oʻynash")),
+        h("button", { class: "btn light", onclick: level }, ...bi("⬅️ Games", "Oʻyinlar"))))
   ), level);
 }
 
@@ -1197,7 +1294,8 @@ const TUTORIALS = {
     ["❗", "Spelling must be exact (bought ≠ brought)", "Imlo aniq boʻlishi kerak (bought ≠ brought)"],
   ],
 };
-function intro(game) {
+// Shown automatically the first time; later only from ❓ (helpOnly: "Got it" goes back instead of starting)
+function intro(game, helpOnly) {
   const n = game.verbs ? Math.min(FORMS_LENGTH, levelVerbs().length)
     : Math.min(QUIZ_LENGTH, unitWords().length);
   const steps = (TUTORIALS[game.id] || (() => []))(n);
@@ -1205,18 +1303,20 @@ function intro(game) {
   const demo = () => h("div", { class: "demo" },
     h("span", { class: "duz" }, "bormoq"), h("span", { class: "darr" }, "→"),
     ["go", "went", "gone"].slice(0, verbForms()).map((w, i) => h("span", { class: "dbox", style: `animation-delay:${0.8 + i * 0.6}s` }, w)));
-  const back = game.verbs ? level : () => direction(game);
+  const back = backToUnits(game);
   mount(h("div", {},
-    topBar(`${game.icon} ${game.verbs ? levelLabel(state.level) + " · Irregular verbs" : unitTitle()}`, back),
+    topBar(`${game.icon} ${game.verbs ? levelLabel(state.level) + " · Irregular verbs" : helpOnly ? levelLabel(state.level) : unitTitle()}`, back),
     h("div", { class: "card tut" },
       h("div", { class: "tut-ic" }, game.icon),
       h("div", { class: "big" }, gameName(game)),
       h("div", { class: "hint" }, "How to play · Qanday oʻynaladi"),
-      game.verbs ? null : h("div", { class: "flag", style: "margin-top:10px" }, d.label),
+      game.verbs || helpOnly ? null : h("div", { class: "flag", style: "margin-top:10px" }, flagText(d.label)),
       h("ol", { class: "steps" }, steps.map(([ic, en, uz, extra], i) => h("li", { style: `animation-delay:${0.1 + i * 0.12}s` },
         h("span", { class: "sic" }, ic),
         h("div", {}, h("b", {}, en), h("div", { class: "uz" }, uz), extra === "demo" ? demo() : null))))),
-    h("button", { class: "btn go", onclick: () => { haptic("success"); game.run(); } }, "▶ Start · Boshlash")
+    helpOnly
+      ? h("button", { class: "btn go", onclick: () => { haptic("tap"); markSeen(game.id); back(); } }, "👍 Got it · Tushunarli")
+      : h("button", { class: "btn go", onclick: () => { haptic("success"); markSeen(game.id); game.run(); } }, "▶ Start · Boshlash")
   ), back);
 }
 
@@ -1277,6 +1377,8 @@ function grammarTopics() {
   mount(h("div", {},
     topBar(`📘 Grammar · ${levelLabel(state.level)}`, level, h("div", { class: "score" }, gameStars(game))),
     h("div", { class: "maphint" }, "⭐ Up to 3 stars in every topic — only your best result counts · Har bir mavzuda 3 tagacha yulduz"),
+    nextTopic(null) ? h("button", { class: "btn go gstart", onclick: () => { haptic("tap"); grammarTopic(nextTopic(null)); } },
+      ...bi(`▶ ${nextTopic(null).id} · ${nextTopic(null).title}`, "Navbatdagi mavzu")) : null,
     units.map(u => [
       h("div", { class: "label" }, `UNIT ${u} · ${u}-BOʻLIM`),
       topics.filter(t => t.unit === u).map(t => h("button", {
@@ -1287,11 +1389,18 @@ function grammarTopics() {
   ), level);
 }
 
+// The next topic to do: the first one after "after" (or from the start) that doesn't have 3 stars yet
+function nextTopic(after) {
+  const ts = gramTopics();
+  const from = after ? ts.findIndex(x => x.id === after.id) + 1 : 0;
+  return ts.slice(from).find(x => bestOf("grammar", x.id) < 3) || (after ? ts[from] : null) || null;
+}
 function grammarTopic(t) {
   const table = t.table && t.table.length ? h("table", { class: "gtable" },
     t.table.map((row, i) => h("tr", {}, row.map(c => h(i ? "td" : "th", {}, c))))) : null;
   mount(h("div", {},
     topBar(`📘 ${t.id} · ${t.title}`, grammarTopics, h("div", { class: "score" }, starRow(bestOf("grammar", t.id)))),
+    h("button", { class: "btn go gstart", onclick: () => { haptic("success"); grammarPlay(t); } }, "▶ Start · Boshlash"),
     h("div", { class: "card grule" },
       h("div", { class: "flag" }, "📖 RULE · QOIDA"),
       h("div", { class: "gtitle" }, t.title),
@@ -1326,8 +1435,8 @@ function grammarPlay(t) {
   const note = h("div", { class: "feedback" });
   const input = h("input", { class: "answer", type: "text", autocomplete: "off", autocorrect: "off",
     autocapitalize: "none", spellcheck: "false", enterkeyhint: "done", placeholder: "Type here · Shu yerga yozing" });
-  const checkBtn = h("button", { class: "btn green" }, "✔ Check");
-  const skipBtn = h("button", { class: "btn light" }, "🤷 I don't know");
+  const checkBtn = h("button", { class: "btn green" }, ...bi("✔ Check", "Tekshirish"));
+  const skipBtn = h("button", { class: "btn light" }, ...bi("🤷 I don't know", "Bilmayman"));
   const fillBox = h("div", {}, input, h("div", { class: "row" }, checkBtn, skipBtn));
   let fillSubmit = () => {};
   input.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); fillSubmit(); } });
@@ -1352,7 +1461,7 @@ function grammarPlay(t) {
       haptic("error");
       wrong.push({ type, answer: shown });
       note.className = "feedback bad";
-      note.textContent = `${timedOut ? "⏰ Time's up! " : "❌ "}${shown}`;
+      note.textContent = `${timedOut ? "⏰ Time's up! · Vaqt tugadi! " : "❌ "}${shown}`;
     }
     scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
     setTimeout(() => {
@@ -1488,7 +1597,8 @@ function grammarPlay(t) {
       mistakes: wrong.map(w => w.answer.replace(/,/g, ";")), items });
     haptic(stars >= 2 ? "success" : "warning");
     if (stars === 3) confetti();
-    const cheer = ["Keep practising! 💪", "Good try! 🙂", "Well done! Barakalla! 👏", "Excellent! Ajoyib! 🏆"][stars];
+    const cheer = CHEERS[stars];
+    const ts = gramTopics(), nx = ts[ts.findIndex(x => x.id === t.id) + 1];
     mount(h("div", {},
       topBar(`📘 ${t.id} · ${t.title}`, grammarTopics),
       h("div", { class: "card res" },
@@ -1498,36 +1608,42 @@ function grammarPlay(t) {
         starNote(won, stars),
         h("div", { class: "fstats", style: "grid-template-columns:repeat(4,1fr)" }, Object.entries(G_TYPES).map(([type, cfg]) =>
           h("div", { class: "fstat" }, h("b", {}, perType[type] ? `${perType[type][0]}/${perType[type][1]}` : "–"), h("span", {}, cfg.icon)))),
+        nx ? h("div", { class: "row" },
+          h("button", { class: "btn green", style: "flex:1", onclick: () => { haptic("tap"); grammarTopic(nx); } },
+            ...bi(`▶ ${nx.id} · ${nx.title}`, "Keyingi mavzu"))) : null,
+        h("div", { class: "row" },
+          h("button", { class: "btn" + (nx ? " light" : ""), onclick: () => grammarPlay(t) }, ...bi("🔁 Play again", "Yana oʻynash")),
+          h("button", { class: "btn light", onclick: () => grammarTopic(t) }, ...bi("📖 Rule", "Qoida"))),
+        h("button", { class: "helplink", onclick: grammarTopics }, "⬅️ All topics · Barcha mavzular"),
         wrong.length ? h("div", { class: "list" },
           h("div", { style: "font-weight:800" }, "📌 Correct answers · Toʻgʻri javoblar:"),
-          wrong.map(w => h("div", {}, `${G_TYPES[w.type].icon} ${w.answer}`))) : null,
-        h("div", { class: "row" },
-          h("button", { class: "btn", onclick: () => grammarPlay(t) }, "🔁 Play again"),
-          h("button", { class: "btn light", onclick: () => grammarTopic(t) }, "📖 Rule"),
-          h("button", { class: "btn light", onclick: grammarTopics }, "⬅️ Topics")))
+          wrong.map(w => h("div", {}, `${G_TYPES[w.type].icon} ${w.answer}`))) : null)
     ), grammarTopics);
   };
 
+  const leave = () => confirmLeave(grammarTopics);
   mount(h("div", {},
-    topBar(`📘 ${t.id} · ${t.title}`, grammarTopics, scoreEl),
+    topBar(`📘 ${t.id} · ${t.title}`, leave, scoreEl),
     h("div", { class: "bar" }, barFill),
     timerSlot,
     h("div", { class: "card gq" }, typeEl, promptEl),
     area,
     note
-  ), grammarTopics);
+  ), leave);
   show();
 }
 
 // ------------------------------------------------------------ start
 (async function start() {
-  const [data, verbs, best, old, name, grammar, group] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars"), Store.get("name"), loadGrammar(), Store.get("group")]);
+  const [data, verbs, best, old, name, grammar, group, seenS, dir] = await Promise.all([loadWords(), loadVerbs(), Store.get("best"), Store.get("stars"), Store.get("name"), loadGrammar(), Store.get("group"), Store.get("seen"), Store.get("dir")]);
   DATA = data;
   VERBS = verbs;
   GRAMMAR = grammar || {};
   try { BEST = JSON.parse(best || "{}") || {}; } catch (e) { BEST = {}; }
   OLD_STARS = parseInt(old, 10) || 0; // the old "stars" total is read, never changed
   state.stars = totalStars();
+  try { SEEN = JSON.parse(seenS || "[]") || []; } catch (e) { SEEN = []; }
+  if (DIRS[dir]) state.dir = dir;
   try { const n = JSON.parse(name || "null"); if (n && n.first) NAME = n; } catch (e) {}
   try { const g = JSON.parse(group || "null"); if (g && GROUPS.some(x => x[0] === g.key)) GROUP = g; } catch (e) {}
   // first time: name + group before anything else; students who already have a name are asked only for the group
