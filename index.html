@@ -274,19 +274,28 @@
   .mfix { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
   .mfix .opt { aspect-ratio: 1 / 1; max-height: 92px; padding: 6px; font-size: 18px; font-weight: 800; line-height: 1.15;
     display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
-  /* ❌ grammar: after a mistake the right answer slides up from the bottom and waits for "Next" */
-  .gsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: 520px; margin: 0 auto;
-    background: #fff5f3; border-top: 5px solid var(--red); border-radius: 26px 26px 0 0;
-    box-shadow: 0 -10px 30px rgba(120, 30, 20, .22); padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
-    animation: sheetUp .28s ease-out; text-align: left; }
-  @keyframes sheetUp { from { transform: translateY(100%); } }
-  .gsheet .ttl { font-size: 20px; font-weight: 900; color: #b23b2e; }
-  .gsheet .lbl { margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
-  .gsheet .ans { margin-top: 4px; font-size: 21px; font-weight: 900; color: #08734f; line-height: 1.35;
-    background: #dff8ef; border: 2px solid var(--green); border-radius: 14px; padding: 10px 12px; }
-  .gsheet .yours { margin-top: 4px; font-size: 16px; font-weight: 700; color: #b23b2e; text-decoration: line-through; text-decoration-thickness: 2px; }
-  .gsheet .btn { display: block; width: 100%; margin-top: 16px; font-size: 18px; padding: 15px; background: var(--red); }
-  body.sheet #app { padding-bottom: 340px; }
+  /* ❌ grammar: after a mistake the right answer shows right under the student's answer, then the game goes on by itself */
+  .gfix { margin-top: 14px; text-align: left; background: #fff5f3; border: 2px solid #f5b7b0; border-left: 6px solid var(--red);
+    border-radius: 18px; padding: 12px 14px; animation: pop .3s; scroll-margin-bottom: 16px; }
+  .gfix .ttl { font-size: 17px; font-weight: 900; color: #b23b2e; }
+  .gfix .lbl { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+  .gfix .ans { margin-top: 3px; font-size: 20px; font-weight: 900; color: #08734f; line-height: 1.35;
+    background: #dff8ef; border: 2px solid var(--green); border-radius: 12px; padding: 8px 10px; }
+  .gfix .yours { margin-top: 3px; font-size: 17px; font-weight: 800; color: #b23b2e; line-height: 1.35;
+    background: #fde4e1; border: 2px solid #f5b7b0; border-radius: 12px; padding: 8px 10px; }
+  /* the key word (the word they had to write, the mistake, or its fix): coloured, not underlined */
+  .gfix u, .wl u { text-decoration: none; padding: 0 3px; border-radius: 6px; }
+  .gfix .ans u, .wl .wr u { background: #b6efd9; }
+  .gfix .yours u, .wl .wm u { background: #fbc9c2; }
+  /* results: every mistake = ❌ their answer + ✅ the correct one */
+  .wlist { text-align: left; margin-top: 16px; }
+  .wlist .wh { font-weight: 900; font-size: 17px; margin: 0 2px 8px; }
+  .wl { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; margin-bottom: 10px; }
+  .wl .wt { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+  .wl .wm, .wl .wr { display: flex; gap: 8px; margin-top: 6px; font-size: 16px; font-weight: 700; line-height: 1.4; border-radius: 10px; padding: 6px 8px; }
+  .wl .wm { background: #fff1ef; color: #9a2f24; }
+  .wl .wr { background: #e9faf3; color: #08734f; }
+  .wl .wm > b, .wl .wr > b { flex: none; }
   .feedback.good { color: #08734f; }
   .feedback.bad { color: #b23b2e; }
   /* Bilingual buttons: English on top, Uzbek small underneath */
@@ -1374,13 +1383,20 @@ const G_TYPES = {
   choose: { icon: "👆", label: "Choose the answer", uz: "Toʻgʻri javobni tanlang", n: 4, sec: 12 },
   order: { icon: "🧩", label: "Put the words in order", uz: "Soʻzlarni tartib bilan qoʻying", n: 3, sec: 30 },
   fill: { icon: "✍️", label: "Write the missing word", uz: "Tushib qolgan soʻzni yozing", n: 3, sec: 20 },
-  mistake: { icon: "🔍", label: "Find and fix the mistake", uz: "Xatoni toping va tuzating", n: 2, sec: 25 },
+  mistake: { icon: "🔍", label: "Find and fix the mistake", uz: "Xatoni toping va tuzating", n: 2, sec: 30 },
 };
 // A1 (beginners) get a few more seconds on every timer
 const gSec = cfg => cfg.sec + (state.level === "A1" ? 5 : 0);
 const gnorm = v => String(v).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s*([.?!])+\s*$/, "")
   .replace(/\s+/g, " ").replace(/\s+'/g, "'").trim();
 const capFirst = v => v.replace(/\p{L}/u, c => c.toUpperCase()); // first letter (a sentence may start with 👉)
+// parts: a list of text pieces; a piece in [brackets] is the key word, shown underlined
+const marked = parts => parts.map(p => Array.isArray(p) ? h("u", {}, p[0]) : p);
+const blankParts = (sentence, ans) => { // the sentence filled in, with the filled word as the key word
+  const full = fillIn(sentence, ans), at = sentence.indexOf("___");
+  return at < 0 || !ans ? [full] : [full.slice(0, at), [full.slice(at, at + ans.length)], full.slice(at + ans.length)];
+};
+const wordParts = (words, k, punct) => words.flatMap((w, j) => [j ? " " : "", j === k ? [w] : w]).concat(punct);
 const fillIn = (sentence, ans) => capFirst(sentence.replace(/([.?!] (?:[–-] )?)___/, (m, p) => p + capFirst(ans)).replace("___", ans)); // capital after ". " and "? – "
 const blankify = sentence => sentence.split("___").flatMap((part, k) => k ? [h("span", { class: "gblank" }, "?"), part] : [part]);
 // Word tiles for "put in order": the first word loses its capital letter (except I / I'm …, or when marked with ^)
@@ -1465,7 +1481,8 @@ function grammarPlay(t) {
   checkBtn.addEventListener("click", () => fillSubmit());
   skipBtn.addEventListener("click", () => fillSubmit(true));
 
-  const finishQ = (ok, shown, timedOut, given, question) => {
+  // view: how to show the answer · right/mine = results list, box/boxMine = the box under the answer (parts, see marked)
+  const finishQ = (ok, shown, timedOut, given, question, view) => {
     if (done) return;
     done = true;
     if (timer) timer.stop();
@@ -1481,37 +1498,34 @@ function grammarPlay(t) {
       note.textContent = "✅ Correct! · Toʻgʻri!";
     } else {
       haptic("error");
-      wrong.push({ type, answer: shown });
+      const v = view || {}, skipped = given === "(I don't know)";
+      // answer: the text for the teacher's sheet (as before); right/mine: the results list
+      wrong.push({ type, answer: shown, right: v.right || [shown], mine: timedOut || skipped ? null : v.mine || [String(given || "")],
+        why: timedOut ? "⏰ No answer · Javob yoʻq" : skipped ? "🤷 I don't know · Bilmayman" : "" });
       note.className = "feedback bad";
       note.textContent = `${timedOut ? "⏰ Time's up! · Vaqt tugadi! " : "❌ "}${shown}`;
     }
     scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
     const next = () => {
       if (!promptEl.isConnected) return; // left the screen
-      closeSheet();
       i++;
       if (i < qs.length) show(); else finish();
     };
     if (ok) return setTimeout(next, 1100);
-    // ❌ a mistake: show the right answer in a big box and wait, so the student can read and understand it
-    note.textContent = "";
-    const yours = String(given == null ? "" : given).trim();
-    const last = i + 1 >= qs.length;
-    const nextBtn = h("button", { class: "btn", onclick: () => { haptic("tap"); next(); } },
-      ...bi(last ? "See my result ▶" : "Next question ▶", last ? "Natijani koʻrish" : "Keyingi savol"));
-    sheet = h("div", { class: "gsheet", role: "alertdialog", "aria-live": "assertive" },
+    // ❌ a mistake: the right answer shows under the student's answer for 8 seconds, then the next question comes
+    const v = view || {}, last = wrong[wrong.length - 1];
+    const boxMine = v.boxMine || (last.mine && type !== "mistake" ? last.mine : null);
+    note.className = "feedback";
+    note.replaceChildren(h("div", { class: "gfix", role: "alert" },
       h("div", { class: "ttl" }, timedOut ? "⏰ Time's up! · Vaqt tugadi!" : "❌ Not quite · Notoʻgʻri"),
+      boxMine ? [h("div", { class: "lbl" }, type === "mistake" ? "❌ The mistake · Xato" : "❌ Your answer · Sizning javobingiz"),
+        h("div", { class: "yours" }, marked(boxMine))] : null,
       h("div", { class: "lbl" }, "✅ Correct answer · Toʻgʻri javob"),
-      h("div", { class: "ans" }, shown),
-      yours && yours !== "(I don't know)" && !timedOut ? [h("div", { class: "lbl" }, "Your answer · Sizning javobingiz"), h("div", { class: "yours" }, yours)] : null,
-      nextBtn);
-    try { input.blur(); } catch (e) {} // close the phone keyboard so the box is in full view
-    promptEl.parentNode.parentNode.append(sheet);
-    document.body.classList.add("sheet");
-    setTimeout(() => { try { nextBtn.focus({ preventScroll: true }); } catch (e) {} }, 300); // Enter also goes on (computer)
+      h("div", { class: "ans" }, marked(v.box || last.right))));
+    try { input.blur(); } catch (e) {} // close the phone keyboard so the answer is in full view
+    setTimeout(() => { try { note.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 80);
+    setTimeout(next, 8000);
   };
-  let sheet = null;
-  const closeSheet = () => { if (sheet) sheet.remove(); sheet = null; document.body.classList.remove("sheet"); };
 
   const RENDER = {
     choose([sentence, opts]) {
@@ -1524,7 +1538,8 @@ function grammarPlay(t) {
         btns.find(b => b.textContent === right).classList.add("good");
         const ok = o === right;
         if (btn) { if (ok) animate(btn, "pop"); else { btn.classList.add("bad"); animate(btn, "shake"); } }
-        finishQ(ok, fillIn(sentence, right), !btn, o || "", sentence);
+        finishQ(ok, fillIn(sentence, right), !btn, o || "", sentence,
+          { box: [[right]], boxMine: o ? [[o]] : null, right: blankParts(sentence, right), mine: o ? blankParts(sentence, o) : null });
       };
       onTimeout = () => pick(null, null);
       area.replaceChildren(h("div", { class: "opts" }, btns));
@@ -1575,27 +1590,34 @@ function grammarPlay(t) {
         checkBtn.disabled = skipBtn.disabled = true;
         input.classList.add(ok ? "good" : "bad");
         animate(input, ok ? "pop" : "shake");
-        finishQ(ok, shown, timedOut, giveUp && !timedOut ? "(I don't know)" : input.value.trim(), sentence + (hint ? ` (${hint})` : ""));
+        finishQ(ok, shown, timedOut, giveUp && !timedOut ? "(I don't know)" : input.value.trim(), sentence + (hint ? ` (${hint})` : ""),
+          { right: blankParts(sentence, answers[0]), mine: blankParts(sentence, input.value.trim()) });
       };
       onTimeout = () => fillSubmit(true, true);
     },
     mistake([sentence, idx, fix, opts]) {
       const punct = sentence.slice(-1), words = sentence.slice(0, -1).split(" ");
       const corrected = words.map((w, k) => k === idx ? fix : w).join(" ") + punct;
-      let firstOk = null, tapped = null;
+      let firstOk = null, tapped = null, found = false; const missed = []; // missed: words tapped before finding the mistake
       promptEl.replaceChildren(h("span", { class: "ghelp" }, "1️⃣ Tap the wrong word · Notoʻgʻri soʻzni bosing"));
       const fixBox = h("div", { class: "opts mfix" });
       const wordBtns = words.map((w, k) => h("button", { class: "mword", onclick: () => tapWord(k) }, w));
       const tapWord = k => {
-        if (done || firstOk !== null) return;
-        firstOk = k === idx; tapped = words[k];
+        if (done || found) return;
+        if (firstOk === null) { firstOk = k === idx; tapped = words[k]; }
+        if (k !== idx) { // not here: mark the word red and let them try again
+          haptic("error"); missed.push(words[k]);
+          wordBtns[k].classList.add("bad"); wordBtns[k].disabled = true; animate(wordBtns[k], "shake");
+          promptEl.replaceChildren(h("span", { class: "ghelp" }, "❌ Not this word. Try again! · Bu soʻz emas. Yana urinib koʻring!"));
+          return;
+        }
+        found = true;
         wordBtns.forEach(b => b.disabled = true);
         wordBtns[idx].classList.add("target");
-        if (firstOk) { haptic("success"); animate(wordBtns[k], "pop"); }
-        else { haptic("error"); wordBtns[k].classList.add("bad"); animate(wordBtns[k], "shake"); }
+        haptic("success"); animate(wordBtns[k], "pop");
         promptEl.replaceChildren(h("span", { class: "ghelp" }, firstOk
           ? "2️⃣ Good! Now choose the right word · Endi toʻgʻri soʻzni tanlang"
-          : "2️⃣ The mistake is here 👆 Choose the right word · Toʻgʻri soʻzni tanlang"));
+          : "2️⃣ You found it! Now choose the right word · Topdingiz! Endi toʻgʻri soʻzni tanlang"));
         fixBox.replaceChildren(...shuffle(opts).map(o => h("button", { class: "opt", onclick: e => pickFix(e.currentTarget, o) }, o)));
         try { fixBox.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {}
       };
@@ -1605,11 +1627,17 @@ function grammarPlay(t) {
         if (btn && o !== fix) { btn.classList.add("bad"); animate(btn, "shake"); }
         wordBtns[idx].textContent = fix;
         wordBtns[idx].classList.add(o === fix ? "fixed" : "bad");
+        const tappedAt = words.indexOf(tapped);
         finishQ(firstOk === true && o === fix, corrected, !btn,
-          (tapped && !firstOk ? `tapped "${tapped}" → ` : "") + (o || ""), sentence);
+          (missed.length ? `tapped "${missed.join('", "')}" → ` : "") + (o || ""), sentence, {
+            boxMine: wordParts(words, idx, punct), // where the mistake was
+            right: wordParts(words.map((w, k) => k === idx ? fix : w), idx, punct),
+            // the student's sentence: the word they wrongly tapped, or the wrong fix they chose
+            mine: !firstOk && tappedAt >= 0 ? wordParts(words, tappedAt, punct)
+              : o ? wordParts(words.map((w, k) => k === idx ? o : w), idx, punct) : null });
       };
       onTimeout = () => {
-        if (firstOk === null) { firstOk = false; wordBtns.forEach(b => b.disabled = true); wordBtns[idx].classList.add("target"); }
+        if (!found) { if (firstOk === null) firstOk = false; found = true; wordBtns.forEach(b => b.disabled = true); wordBtns[idx].classList.add("target"); }
         pickFix(null, null);
       };
       area.replaceChildren(h("div", { class: "mline" }, wordBtns, h("span", { class: "opunct" }, punct)), fixBox);
@@ -1632,7 +1660,6 @@ function grammarPlay(t) {
   };
 
   const finish = () => {
-    closeSheet();
     const total = qs.length;
     const stars = starsFor(score / total);
     const won = saveBest("grammar", stars, t.id);
@@ -1658,13 +1685,16 @@ function grammarPlay(t) {
           h("button", { class: "btn" + (nx ? " light" : ""), onclick: () => grammarPlay(t) }, ...bi("🔁 Play again", "Yana oʻynash")),
           h("button", { class: "btn light", onclick: () => grammarTopic(t) }, ...bi("📖 Rule", "Qoida"))),
         h("button", { class: "helplink", onclick: grammarTopics }, "⬅️ All topics · Barcha mavzular"),
-        wrong.length ? h("div", { class: "list" },
-          h("div", { style: "font-weight:800" }, "📌 Correct answers · Toʻgʻri javoblar:"),
-          wrong.map(w => h("div", {}, `${G_TYPES[w.type].icon} ${w.answer}`))) : null)
+        wrong.length ? h("div", { class: "wlist" },
+          h("div", { class: "wh" }, "📌 Your mistakes · Xatolaringiz"),
+          wrong.map(w => h("div", { class: "wl" },
+            h("div", { class: "wt" }, `${G_TYPES[w.type].icon} ${G_TYPES[w.type].label}`),
+            h("div", { class: "wm" }, h("b", {}, "❌"), h("span", {}, w.mine ? marked(w.mine) : w.why)),
+            h("div", { class: "wr" }, h("b", {}, "✅"), h("span", {}, marked(w.right)))))) : null)
     ), grammarTopics);
   };
 
-  const leave = () => confirmLeave(() => { closeSheet(); grammarTopics(); });
+  const leave = () => confirmLeave(grammarTopics);
   mount(h("div", {},
     topBar(`📘 ${t.id} · ${t.title}`, leave, scoreEl),
     h("div", { class: "bar" }, barFill),
