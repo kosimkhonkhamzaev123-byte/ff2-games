@@ -274,6 +274,19 @@
   .mfix { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
   .mfix .opt { aspect-ratio: 1 / 1; max-height: 92px; padding: 6px; font-size: 18px; font-weight: 800; line-height: 1.15;
     display: flex; align-items: center; justify-content: center; text-align: center; overflow-wrap: anywhere; }
+  /* ❌ grammar: after a mistake the right answer slides up from the bottom and waits for "Next" */
+  .gsheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; max-width: 520px; margin: 0 auto;
+    background: #fff5f3; border-top: 5px solid var(--red); border-radius: 26px 26px 0 0;
+    box-shadow: 0 -10px 30px rgba(120, 30, 20, .22); padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
+    animation: sheetUp .28s ease-out; text-align: left; }
+  @keyframes sheetUp { from { transform: translateY(100%); } }
+  .gsheet .ttl { font-size: 20px; font-weight: 900; color: #b23b2e; }
+  .gsheet .lbl { margin-top: 12px; font-size: 13px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .3px; }
+  .gsheet .ans { margin-top: 4px; font-size: 21px; font-weight: 900; color: #08734f; line-height: 1.35;
+    background: #dff8ef; border: 2px solid var(--green); border-radius: 14px; padding: 10px 12px; }
+  .gsheet .yours { margin-top: 4px; font-size: 16px; font-weight: 700; color: #b23b2e; text-decoration: line-through; text-decoration-thickness: 2px; }
+  .gsheet .btn { display: block; width: 100%; margin-top: 16px; font-size: 18px; padding: 15px; background: var(--red); }
+  body.sheet #app { padding-bottom: 340px; }
   .feedback.good { color: #08734f; }
   .feedback.bad { color: #b23b2e; }
   /* Bilingual buttons: English on top, Uzbek small underneath */
@@ -1367,8 +1380,8 @@ const G_TYPES = {
 const gSec = cfg => cfg.sec + (state.level === "A1" ? 5 : 0);
 const gnorm = v => String(v).toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s*([.?!])+\s*$/, "")
   .replace(/\s+/g, " ").replace(/\s+'/g, "'").trim();
-const capFirst = v => v.charAt(0).toUpperCase() + v.slice(1);
-const fillIn = (sentence, ans) => capFirst(sentence.replace(/([.?!] )___/, (m, p) => p + capFirst(ans)).replace("___", ans));
+const capFirst = v => v.replace(/\p{L}/u, c => c.toUpperCase()); // first letter (a sentence may start with 👉)
+const fillIn = (sentence, ans) => capFirst(sentence.replace(/([.?!] (?:[–-] )?)___/, (m, p) => p + capFirst(ans)).replace("___", ans)); // capital after ". " and "? – "
 const blankify = sentence => sentence.split("___").flatMap((part, k) => k ? [h("span", { class: "gblank" }, "?"), part] : [part]);
 // Word tiles for "put in order": the first word loses its capital letter (except I / I'm …, or when marked with ^)
 function orderParts(sentence) {
@@ -1473,12 +1486,32 @@ function grammarPlay(t) {
       note.textContent = `${timedOut ? "⏰ Time's up! · Vaqt tugadi! " : "❌ "}${shown}`;
     }
     scoreEl.textContent = `${i + 1}/${qs.length} · ✅ ${score}`;
-    setTimeout(() => {
+    const next = () => {
       if (!promptEl.isConnected) return; // left the screen
+      closeSheet();
       i++;
       if (i < qs.length) show(); else finish();
-    }, ok ? 1100 : 2800);
+    };
+    if (ok) return setTimeout(next, 1100);
+    // ❌ a mistake: show the right answer in a big box and wait, so the student can read and understand it
+    note.textContent = "";
+    const yours = String(given == null ? "" : given).trim();
+    const last = i + 1 >= qs.length;
+    const nextBtn = h("button", { class: "btn", onclick: () => { haptic("tap"); next(); } },
+      ...bi(last ? "See my result ▶" : "Next question ▶", last ? "Natijani koʻrish" : "Keyingi savol"));
+    sheet = h("div", { class: "gsheet", role: "alertdialog", "aria-live": "assertive" },
+      h("div", { class: "ttl" }, timedOut ? "⏰ Time's up! · Vaqt tugadi!" : "❌ Not quite · Notoʻgʻri"),
+      h("div", { class: "lbl" }, "✅ Correct answer · Toʻgʻri javob"),
+      h("div", { class: "ans" }, shown),
+      yours && yours !== "(I don't know)" && !timedOut ? [h("div", { class: "lbl" }, "Your answer · Sizning javobingiz"), h("div", { class: "yours" }, yours)] : null,
+      nextBtn);
+    try { input.blur(); } catch (e) {} // close the phone keyboard so the box is in full view
+    promptEl.parentNode.parentNode.append(sheet);
+    document.body.classList.add("sheet");
+    setTimeout(() => { try { nextBtn.focus({ preventScroll: true }); } catch (e) {} }, 300); // Enter also goes on (computer)
   };
+  let sheet = null;
+  const closeSheet = () => { if (sheet) sheet.remove(); sheet = null; document.body.classList.remove("sheet"); };
 
   const RENDER = {
     choose([sentence, opts]) {
@@ -1599,6 +1632,7 @@ function grammarPlay(t) {
   };
 
   const finish = () => {
+    closeSheet();
     const total = qs.length;
     const stars = starsFor(score / total);
     const won = saveBest("grammar", stars, t.id);
@@ -1630,7 +1664,7 @@ function grammarPlay(t) {
     ), grammarTopics);
   };
 
-  const leave = () => confirmLeave(grammarTopics);
+  const leave = () => confirmLeave(() => { closeSheet(); grammarTopics(); });
   mount(h("div", {},
     topBar(`📘 ${t.id} · ${t.title}`, leave, scoreEl),
     h("div", { class: "bar" }, barFill),
