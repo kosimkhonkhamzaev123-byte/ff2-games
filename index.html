@@ -262,6 +262,7 @@
   .otile.in { background: #f1efff; border-color: var(--purple); }
   .otile.used { visibility: hidden; }
   .opunct { font-size: 22px; font-weight: 900; }
+  .oline .opunct:only-child { margin-left: auto; font-size: 28px; color: var(--muted); padding-right: 6px; } /* empty line: the "." or "?" waits at the end */
   .mline { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-bottom: 14px; }
   .mword:disabled { opacity: 1; color: var(--ink); }
   .mword.target { border-color: #e0b100; background: #fff3cd; }
@@ -1561,7 +1562,7 @@ function grammarPlay(t) {
       const draw = () => {
         line.replaceChildren(...built.map((k, j) => h("button", {
           class: "otile in", onclick: () => { if (done) return; built.splice(j, 1); draw(); },
-        }, tiles[k])), h("span", { class: "opunct" }, built.length === tiles.length ? punct : ""));
+        }, tiles[k])), h("span", { class: "opunct" }, punct)); // the "." or "?" shows from the start, so students know if it is a question
         Object.entries(bankBtns).forEach(([k, b]) => b.classList.toggle("used", built.includes(+k)));
         if (built.length === tiles.length && !done) {
           const typed = built.map(k => tiles[k]).join(" ");
