@@ -999,7 +999,7 @@ function quiz() {
 // Answers are checked kindly: capitals, apostrophes (oʻ / o' / o), brackets and "to" before
 // verbs don't matter, any one of several meanings ("xola, amma") is accepted, and one wrong
 // letter in a longer word counts as "almost" (still correct, with the right spelling shown).
-const squash = s => s.toLowerCase().normalize("NFC")
+const squash = s => s.toLowerCase().normalize("NFC").replace(/é/g, "e")
   .replace(/[ʻʼ'‘’`´]/g, "").replace(/…/g, " ").replace(/[.!?]/g, "").replace(/\s+/g, " ").trim()
   .replace(/^to /, "");
 function acceptedAnswers(answer) {
@@ -1008,6 +1008,7 @@ function acceptedAnswers(answer) {
   const forms = s => { add(s); add(s.replace(/\([^)]*\)/g, " ")); add(s.replace(/[()]/g, " ")); };
   forms(answer);
   answer.split(/[,;\/]/).forEach(forms);
+  for (const m of answer.matchAll(/\(([A-Z]{2,})\)/g)) add(m[1]); // short forms: (RSI), (PA)
   return out;
 }
 function oneTypo(a, b) {

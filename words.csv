@@ -1487,7 +1487,7 @@ B1,1,cloudy,bulutli
 B1,1,coffee,qahva
 B1,1,cold,sovuq
 B1,1,computer game,kompyuter oʻyini
-B1,1,damp,"nam, rutubatli"
+B1,1,damp,"nam, zax"
 B1,1,dream,tush (uyqudagi)
 B1,1,early,erta
 B1,1,equal,teng
@@ -1501,7 +1501,7 @@ B1,1,gym,sport zali
 B1,1,homework,uy vazifasi
 B1,1,hot,issiq
 B1,1,housework,uy yumushlari
-B1,1,humid,nam (dim havo)
+B1,1,humid,dim (havosi nam)
 B1,1,indoors,uy ichida
 B1,1,karate,karate
 B1,1,late,kech
@@ -1547,7 +1547,7 @@ B1,2,CCTV camera,kuzatuv kamerasi
 B1,2,chest of drawers,tortmali komod
 B1,2,cloth,latta (mato)
 B1,2,collect,yigʻmoq
-B1,2,crowded,odam gavjum
+B1,2,crowded,odam koʻp (tiqilinch)
 B1,2,destroy,vayron qilmoq
 B1,2,dull,"zerikarli, xira"
 B1,2,dustpan and brush,xokandoz va supurgi
@@ -1573,13 +1573,14 @@ B1,2,on public transport,jamoat transportida
 B1,2,on the internet,internetda
 B1,2,on the way,yoʻlda
 B1,2,on time,oʻz vaqtida
+B1,2,on TV,televizorda
 B1,2,pan,"kastryulka, tova"
 B1,2,parking space,mashina qoʻyish joyi
 B1,2,pavement artist,trotuar rassomi
 B1,2,pedestrian area,piyodalar hududi
 B1,2,play area,bolalar maydonchasi
 B1,2,project,loyiha
-B1,2,publisher,nashriyot
+B1,2,publisher,noshir (nashriyotchi)
 B1,2,rage,gʻazab
 B1,2,recycle,qayta ishlamoq
 B1,2,robot,robot
@@ -1606,8 +1607,8 @@ B1,2,wardrobe,kiyim shkafi
 B1,2,wash basin,qoʻl yuvgich (rakovina)
 B1,3,achievement,yutuq
 B1,3,angrily,jahl bilan
-B1,3,angry,jahldor (jahli chiqqan)
-B1,3,anxious,xavotirli
+B1,3,angry,jahli chiqqan
+B1,3,anxious,"xavotirlangan, tashvishlangan"
 B1,3,avoid,qochmoq (chetlab oʻtmoq)
 B1,3,backwards,orqaga
 B1,3,balloon,havo shari
@@ -1640,17 +1641,17 @@ B1,3,land,qoʻnmoq
 B1,3,lift (v),koʻtarmoq
 B1,3,lift (n),lift
 B1,3,loudly,baland ovozda
-B1,3,nervous,"asabiy, hayajonli"
+B1,3,nervous,asabiylashgan
 B1,3,nicely,yoqimli tarzda
 B1,3,nightmare,dahshatli tush
 B1,3,out of,… dan tashqariga
-B1,3,over,… ga tomon (ustidan)
-B1,3,parachute,parashyut
+B1,3,over,… ustidan (… oldiga)
+B1,3,parachute,parashyutda tushmoq
 B1,3,pleased,mamnun
 B1,3,politely,xushmuomalalik bilan
 B1,3,pull out,tortib chiqarmoq
 B1,3,quickly,tez
-B1,3,reader,kitobxon (oʻquvchi)
+B1,3,reader,kitobxon
 B1,3,rescue team,qutqaruv guruhi
 B1,3,round and round,aylanib-aylanib
 B1,3,runner,yuguruvchi
@@ -1687,24 +1688,29 @@ B1,4,engaged,unashtirilgan
 B1,4,get married,turmush qurmoq
 B1,4,go online,internetga kirmoq
 B1,4,go to,… ga bormoq
-B1,4,have a baby / children,farzand koʻrmoq
+B1,4,have a baby,farzand koʻrmoq (chaqaloqli boʻlmoq)
+B1,4,have children,farzandli boʻlmoq (bolalari boʻlmoq)
 B1,4,in (your) late twenties,yigirma yoshlarning oxirida
 B1,4,in (your) sixties,oltmish yoshlarda
 B1,4,learn to swim,suzishni oʻrganmoq
-B1,4,leave home / school,uydan ketmoq / maktabni bitirmoq
+B1,4,leave home,uydan ketmoq
+B1,4,leave school,maktabni bitirmoq
+B1,4,listen to the news,yangiliklarni tinglamoq
 B1,4,live with,… bilan yashamoq
-B1,4,log on / out,tizimga kirmoq / chiqmoq
+B1,4,log on,tizimga kirmoq
+B1,4,log out,tizimdan chiqmoq
 B1,4,mid,… ning oʻrtasida (mid-twenties)
 B1,4,middle-aged,oʻrta yoshli
 B1,4,moment,lahza
-B1,4,move house or flat,uy koʻchmoq
-B1,4,obtain,olmoq (qoʻlga kiritmoq)
-B1,4,pass your exams / driving test,imtihondan / haydovchilik imtihonidan oʻtmoq
+B1,4,move house,boshqa uyga koʻchmoq
+B1,4,obtain,qoʻlga kiritmoq
+B1,4,pass your driving test,haydovchilik imtihonidan oʻtmoq
+B1,4,pass your exams,imtihonlardan oʻtmoq
 B1,4,perform,ijro etmoq
 B1,4,pianist,pianinochi
 B1,4,present,sovgʻa
-B1,4,read / listen to the news,yangiliklarni oʻqimoq / tinglamoq
-B1,4,receive,olmoq
+B1,4,read the news,yangiliklarni oʻqimoq
+B1,4,receive,olmoq (qabul qilmoq)
 B1,4,repetitive strain injury (RSI),takroriy zoʻriqish jarohati
 B1,4,retire,nafaqaga chiqmoq
 B1,4,review,taqriz (sharh)
@@ -1723,13 +1729,13 @@ B1,4,vase,guldon
 B1,4,vegetarian cookbook,vegetarian taomlar kitobi
 B1,5,advice,maslahat
 B1,5,afford,… ga puli yetmoq
-B1,5,antique,antiqa
+B1,5,antique,qadimiy (antikvar)
 B1,5,balance,balans (hisobdagi pul)
 B1,5,bank account,bank hisobi
 B1,5,benefit,foyda
 B1,5,bill,hisob
-B1,5,borrowed,qarzga olingan
-B1,5,brand new,yangi (mutlaqo)
+B1,5,borrowed,qarzga olgan
+B1,5,brand new,yap-yangi
 B1,5,bright,yorqin
 B1,5,buyer,xaridor
 B1,5,change,mayda pul
@@ -1754,12 +1760,12 @@ B1,5,enjoy,zavqlanmoq
 B1,5,enjoyable,yoqimli (zavqli)
 B1,5,equip,jihozlamoq (tayyorlamoq)
 B1,5,essential,juda zarur
-B1,5,fashionable,zamonaviy (moda)
+B1,5,fashionable,"urfdagi, modali"
 B1,5,fee,toʻlov
 B1,5,heavy,ogʻir
 B1,5,large,katta
 B1,5,leather,charm
-B1,5,lent,qarzga berilgan
+B1,5,lent,qarzga bergan
 B1,5,metal,metall
 B1,5,minimalist,minimalist (oddiy)
 B1,5,mosquito,chivin
@@ -1771,7 +1777,7 @@ B1,5,personal,shaxsiy
 B1,5,plastic,plastmassa
 B1,5,possess,ega boʻlmoq
 B1,5,possessions,mol-mulk
-B1,5,purse,hamyon (ayollar)
+B1,5,purse,ayollar hamyoni
 B1,5,refund,pulni qaytarish
 B1,5,rent,ijara haqi
 B1,5,repellent,qaytaruvchi vosita
@@ -1780,7 +1786,7 @@ B1,5,save up,pul yigʻmoq
 B1,5,scooter,skuter
 B1,5,shiny,yaltiroq
 B1,5,special,alohida (maxsus)
-B1,5,statistic,statistika
+B1,5,statistic,statistik maʼlumot
 B1,5,stress (n),stress
 B1,5,stress (v),taʼkidlamoq
 B1,5,stressful,asabiylashtiruvchi
@@ -1790,7 +1796,7 @@ B1,5,time capsule,vaqt kapsulasi
 B1,5,transfer,oʻtkazmoq (pul)
 B1,5,useful,foydali
 B1,5,valuable,qimmatbaho
-B1,5,wallet,hamyon
+B1,5,wallet,erkaklar hamyoni (kartmon)
 B1,6,adopt,asrab olmoq
 B1,6,bad manners,odobsizlik
 B1,6,best-selling,eng koʻp sotilgan
@@ -1798,16 +1804,16 @@ B1,6,characteristic,xususiyat
 B1,6,confident,oʻziga ishongan
 B1,6,couple,juftlik (er-xotin)
 B1,6,creative,ijodkor
-B1,6,dishonest,insofsiz
-B1,6,disorganized,tartibsiz
+B1,6,dishonest,"nohalol, yolgʻonchi"
+B1,6,disorganized,uyushmagan (tartibsiz)
 B1,6,extrovert,ekstrovert (kirishimli)
 B1,6,fair,adolatli
 B1,6,father-in-law,qaynota
 B1,6,flatmate,kvartiradosh
-B1,6,friendly,samimiy
+B1,6,friendly,doʻstona (samimiy)
 B1,6,get divorced,ajrashmoq
 B1,6,hard-working,mehnatkash
-B1,6,honest,halol
+B1,6,honest,"halol, rostgoʻy"
 B1,6,impatient,sabrsiz
 B1,6,impolite,qoʻpol (odobsiz)
 B1,6,impossible,imkonsiz
@@ -1820,19 +1826,21 @@ B1,6,related,qarindosh
 B1,6,romantic,romantik
 B1,6,separate,ajralmoq
 B1,6,shy,uyatchan
-B1,6,slurp,shaltillatib ichmoq
+B1,6,slurp,xoʻrillatib ichmoq
 B1,6,smart,aqlli
 B1,6,sociable,kirishimli
+B1,6,stepfather,oʻgay ota
+B1,6,stepmother,oʻgay ona
 B1,6,stupid,ahmoq
 B1,6,twins,egizaklar
 B1,6,unfair,adolatsiz
-B1,6,unfriendly,nosamimiy
-B1,6,unkind,beshafqat (mehrsiz)
+B1,6,unfriendly,doʻstona emas (sovuq)
+B1,6,unkind,mehrsiz (qoʻpol)
 B1,6,unlucky,omadsiz
 B1,6,unnecessary,keraksiz
 B1,6,unpleasant,yoqimsiz
 B1,6,unsociable,odamovi
-B1,6,untidy,tartibsiz (ozoda emas)
+B1,6,untidy,ozoda emas (yigʻishtirilmagan)
 B1,6,usual,odatiy
 B1,6,workplace,ish joyi
 B1,7,accommodation,turar joy
@@ -1870,7 +1878,7 @@ B1,7,hire,ijaraga olmoq
 B1,7,hostel,yotoqxona (xostel)
 B1,7,in advance,oldindan
 B1,7,insurance,sugʻurta
-B1,7,last minute,soʻnggi daqiqa
+B1,7,last minute,soʻnggi daqiqadagi
 B1,7,line,yoʻnalish (liniya)
 B1,7,luggage,yuk (bagaj)
 B1,7,main road,katta yoʻl
@@ -1902,7 +1910,7 @@ B1,8,art,sanʼat
 B1,8,atmosphere,muhit
 B1,8,blossom,gul (daraxt guli)
 B1,8,communication skills,muloqot koʻnikmalari
-B1,8,connection,bogʻliqlik
+B1,8,connection,"aloqa (telefon, internet)"
 B1,8,course,kurs
 B1,8,creatively,ijodiy tarzda
 B1,8,decision,qaror
@@ -1932,11 +1940,11 @@ B1,8,next of kin,eng yaqin qarindosh
 B1,8,organ,aʼzo (tana aʼzosi)
 B1,8,organize,tashkil qilmoq
 B1,8,PE,jismoniy tarbiya
-B1,8,photocopy,nusxa koʻchirmoq
+B1,8,photocopy,nusxa (fotonusxa)
 B1,8,practical skills,amaliy koʻnikmalar
 B1,8,private school,xususiy maktab
 B1,8,probably,ehtimol
-B1,8,promotion,lavozim oshishi
+B1,8,promotion,"aksiya (chegirma, reklama)"
 B1,8,psychology,psixologiya
 B1,8,qualification,malaka
 B1,8,remember,eslamoq
@@ -1950,8 +1958,8 @@ B1,8,strict,qattiqqoʻl
 B1,8,study,tadqiqot
 B1,8,success,muvaffaqiyat
 B1,8,system,tizim
-B1,8,take care,gʻamxoʻrlik qilmoq
-B1,8,tell jokes,hazil aytmoq
+B1,8,take care of,… ga gʻamxoʻrlik qilmoq
+B1,8,tell jokes,latifa aytmoq
 B1,8,terrible,juda yomon (noqobil)
 B1,8,train,tahsil olmoq (oʻqimoq)
 B1,8,understand,tushunmoq
@@ -1974,7 +1982,7 @@ B1,9,cycling,velosipedda yurish
 B1,9,depend (on),(… ga) bogʻliq boʻlmoq
 B1,9,depressed,tushkun
 B1,9,diabetes,qand kasalligi
-B1,9,diet,parhez
+B1,9,diet,"ovqatlanish tarzi, parhez"
 B1,9,disease,kasallik
 B1,9,dream of,… ni orzu qilmoq
 B1,9,easy,oson
@@ -2006,7 +2014,7 @@ B1,9,peace,tinchlik
 B1,9,philosophy,falsafa
 B1,9,press,bosmoq
 B1,9,reserve,band qilmoq
-B1,9,respect,hurmat
+B1,9,respect,hurmat qilmoq
 B1,9,ridiculous,kulgili (bemaʼni)
 B1,9,rude,qoʻpol
 B1,9,shake hands,qoʻl berib koʻrishmoq
@@ -2027,7 +2035,7 @@ B1,10,alcoholic drink,spirtli ichimlik
 B1,10,apple juice,olma sharbati
 B1,10,bake,pishirmoq (pechda)
 B1,10,best before,… gacha isteʼmol qilish tavsiya etiladi
-B1,10,bitter,achchiq (taxir)
+B1,10,bitter,taxir
 B1,10,boiled,qaynatilgan
 B1,10,bottle,shisha
 B1,10,box,quti
@@ -2042,11 +2050,11 @@ B1,10,dessert,shirinlik (desert)
 B1,10,different,turli
 B1,10,dish,taom
 B1,10,doggy bag,ortgan ovqat uchun paket
-B1,10,figure,raqam
-B1,10,flavour,taʼm (lazzat)
+B1,10,figure,raqam; qomat
+B1,10,flavour,"maza, lazzat"
 B1,10,frozen,muzlatilgan
 B1,10,fry,qovurmoq
-B1,10,funny,gʻalati (kulgili)
+B1,10,funny,kulgili; gʻalati
 B1,10,herb,koʻkat (ziravor oʻt)
 B1,10,honey,asal
 B1,10,jar,shisha idish (banka)
@@ -2076,7 +2084,7 @@ B1,10,spicy,achchiq (ziravorli)
 B1,10,spinach,ismaloq
 B1,10,stew,dimlama
 B1,10,strawberry,qulupnay
-B1,10,tagine,tajin (marokash taomi)
+B1,10,tagine,tajin (Marokash taomi)
 B1,10,taste,taʼm
 B1,10,taste buds,taʼm bilish soʻrgʻichlari
 B1,10,texture,tuzilish (teksturasi)
@@ -2123,7 +2131,7 @@ B1,11,milestone,muhim bosqich
 B1,11,natural disaster,tabiiy ofat
 B1,11,powerful,kuchli
 B1,11,put down,qoʻymoq (yerga)
-B1,11,put on,semirmoq (vazn qoʻshmoq)
+B1,11,put on weight,semirmoq (vazn qoʻshmoq)
 B1,11,reach,yetib bormoq
 B1,11,report,xabar bermoq
 B1,11,robbery,talonchilik
@@ -2134,7 +2142,7 @@ B1,11,spread,tarqalmoq
 B1,11,steal,oʻgʻirlamoq
 B1,11,strike,ish tashlash
 B1,11,telegraph,telegraf
-B1,11,up to date,zamonaviy (yangi)
+B1,11,up to date,"eng soʻnggi, yangilangan"
 B1,11,weekly,har hafta
 B1,11,wire,sim (kabel)
 B1,12,accountant,buxgalter
@@ -2144,11 +2152,11 @@ B1,12,arm wrestle,bilak kuchi bellashuvi
 B1,12,building site,qurilish maydoni
 B1,12,business,ish (faoliyat)
 B1,12,candidate,nomzod
-B1,12,client,mijoz
+B1,12,client,mijoz (xizmat oluvchi)
 B1,12,construction,qurilish
 B1,12,corporate,korporativ
 B1,12,court,sud
-B1,12,customer,mijoz (xaridor)
+B1,12,customer,xaridor
 B1,12,day-to-day,kundalik
 B1,12,engineering,muhandislik
 B1,12,enquiry,soʻrov
@@ -2176,7 +2184,7 @@ B1,12,personal assistant (PA),shaxsiy yordamchi
 B1,12,politics,siyosat
 B1,12,positive,ijobiy
 B1,12,presentation,taqdimot
-B1,12,productivity,samaradorlik
+B1,12,productivity,unumdorlik (mehnat unumi)
 B1,12,profession,kasb
 B1,12,real-life,real hayotdagi
 B1,12,recruit,ishga olmoq
