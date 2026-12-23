@@ -496,7 +496,7 @@ function starNote({ old, gained }, stars) {
 let NAME = null; // { first, last, changes }
 const fullName = () => NAME ? `${NAME.first} ${NAME.last}`.trim() : "";
 // 👥 the student's class group (asked once, can be changed once; the teacher can correct it in the Sheet)
-const GROUPS = [["GE-1", "GE-1 (A2)", "A2"], ["GE-4", "GE-4 (A1)", "A1"]]; // key, label, the group's level
+const GROUPS = [["GE-1", "GE-1 (B1)", "B1"], ["GE-4", "GE-4 (A1)", "A1"]]; // key, label, the group's level
 const groupLevel = () => GROUP ? (GROUPS.find(g => g[0] === GROUP.key) || [])[2] : null;
 let GROUP = null; // { key, changes }
 const groupLabel = () => GROUP ? (GROUPS.find(g => g[0] === GROUP.key) || [, GROUP.key])[1] : "";
