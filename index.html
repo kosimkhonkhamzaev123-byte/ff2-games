@@ -71,6 +71,8 @@
   .flag { font-size: 14px; font-weight: 800; color: var(--muted); letter-spacing: .5px; }
   .big { font-size: 34px; font-weight: 800; margin: 10px 0 4px; word-break: break-word; }
   .hint { color: var(--muted); font-size: 14px; }
+  .ipa { font-family: "Segoe UI", Roboto, "Noto Sans", system-ui, sans-serif; font-size: 20px; font-weight: 500; color: var(--muted); margin-bottom: 8px; text-align: center; }
+  .backf .ipa { color: #fff; opacity: .95; }
   .opts { display: grid; gap: 10px; margin-top: 16px; }
   .opt { background: var(--card); padding: 16px; border-radius: 16px; font-size: 19px; font-weight: 700;
     box-shadow: var(--shadow); border: 3px solid transparent; }
@@ -86,7 +88,7 @@
   .flip-in { position: relative; width: 100%; height: 100%; transition: transform .45s; transform-style: preserve-3d; }
   .flip.on .flip-in { transform: rotateY(180deg); }
   .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; border-radius: 26px; box-shadow: var(--shadow); padding: 20px; }
+    align-items: center; justify-content: center; border-radius: 26px; box-shadow: var(--shadow); padding: 20px; text-align: center; }
   .face.front { background: var(--card); }
   .face.backf { background: linear-gradient(135deg, var(--teal), var(--blue)); color: #fff; transform: rotateY(180deg); }
   .face.backf .flag { color: rgba(255,255,255,.85); }
@@ -613,7 +615,7 @@ function parseCSV(text) {
     return out.map(s => s.trim());
   };
   const head = split(lines[0]).map(s => s.toLowerCase());
-  const il = head.indexOf("level"), iu = head.indexOf("unit"), ie = head.indexOf("english"), iz = head.indexOf("uzbek");
+  const il = head.indexOf("level"), iu = head.indexOf("unit"), ie = head.indexOf("english"), iz = head.indexOf("uzbek"), ip = head.indexOf("ipa");
   const data = new Map();
   if (ie < 0 || iz < 0) return data;
   for (const line of lines.slice(1)) {
@@ -628,7 +630,7 @@ function parseCSV(text) {
       u = { name: unit, words: [], title: !unit ? "All words" : /^(unit|starter|lesson)/i.test(unit) ? unit : "Unit " + unit };
       units.push(u);
     }
-    u.words.push({ en, uz });
+    u.words.push({ en, uz, ipa: (ip >= 0 && f[ip]) || "" });
   }
   return data;
 }
@@ -922,11 +924,12 @@ function flashcards() {
   let order = words.map((_, i) => i), pos = 0;
   const render = () => {
     const w = words[order[pos]];
+    const ipa = side => side === "en" && w.ipa ? h("div", { class: "ipa" }, `/${w.ipa}/`) : null; // transcription, always under the English word
     const flip = h("div", { class: "flip", onclick: () => { haptic("tap"); flip.classList.toggle("on"); } },
       h("div", { class: "flip-in" },
-        h("div", { class: "face front" }, h("div", { class: "flag" }, flagText(d.fromName)), h("div", { class: "big" }, w[d.from]),
+        h("div", { class: "face front" }, h("div", { class: "flag" }, flagText(d.fromName)), h("div", { class: "big" }, w[d.from]), ipa(d.from),
           h("div", { class: "hint" }, "Tap to flip · Aylantirish uchun bosing")),
-        h("div", { class: "face backf" }, h("div", { class: "flag" }, flagText(d.toName)), h("div", { class: "big" }, w[d.to]),
+        h("div", { class: "face backf" }, h("div", { class: "flag" }, flagText(d.toName)), h("div", { class: "big" }, w[d.to]), ipa(d.to),
           h("div", { style: "opacity:.85" }, w[d.from]))));
     const go = n => { haptic("tap"); pos = (pos + n + order.length) % order.length; render(); };
     const back = backToUnits(GAMES[0]);
